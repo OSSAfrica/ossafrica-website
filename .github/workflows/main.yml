@@ -1,0 +1,30 @@
+name: Main Workflow
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  codeql-analysis:
+    uses: ./.github/workflows/codeql.yml
+
+  build-application:
+    uses: ./.github/workflows/build-app.yml
+    with:
+      node-version: '22'
+      pnpm-version: '10'
+
+  deploy-cloudflare:
+    needs: build-application
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    uses: ./.github/workflows/deploy-cloudflare.yml
+    with:
+      cloudflare-pages-project-name: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME }}
+      branch: ${{ github.ref_name }}
+    secrets: inherit
