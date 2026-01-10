@@ -7,7 +7,7 @@ export const Route = createFileRoute('/')({
 function App() {
   return (
     <div className="text-center">
-    <h1>Hello</h1>
+    <h1>Hello World</h1>
     </div>
   )
 }
