@@ -1,0 +1,39 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  workflow_call:
+    inputs:
+      cloudflare-pages-project-name:
+        description: 'Cloudflare Pages Project Name'
+        required: true
+        type: string
+      branch:
+        description: 'Branch to deploy to'
+        required: true
+        type: string
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+        description: 'Cloudflare API Token with permissions to deploy to Pages'
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+        description: 'Cloudflare Account ID'
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: dist/
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: |
+            pages deploy dist --project-name=${{ inputs.cloudflare-pages-project-name }} --branch=${{ inputs.branch }}
