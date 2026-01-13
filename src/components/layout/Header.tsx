@@ -1,14 +1,14 @@
-import { ArrowUpRight,Menu, X  } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import transparentLogo from "@/assets/images/logo-transparent.png";
 import { useState } from "react";
 
 const NavLinks = [
-		{ name: "About Us", href: "/about-us" },
-		{ name: "Projects", href: "/projects" },
-		{ name: "Community", href: "/community" },
-		{ name: "Resources", href: "/resources" },
-		{ name: "Events", href: "/events" },
+	{ name: "About Us", href: "/about-us" },
+	{ name: "Projects", href: "/projects" },
+	{ name: "Community", href: "/community" },
+	{ name: "Resources", href: "/resources" },
+	{ name: "Events", href: "/events" },
 ];
 
 function NavList() {
@@ -26,15 +26,15 @@ function NavList() {
 function MobileNav() {
 	return (
 		<div className="absolute flex gap-5 flex-col bg-background z-100 w-full p-7 top-16 lg:hidden">
-		<ul className="space-y-5">
-			{NavLinks.map((item) => (
-				<li key={item.name}>
-					<Link to={item.href}>{item.name}</Link>
-				</li>
-			))}
-		</ul>
-        <JoinOurNetwork/>
-        </div>
+			<ul className="space-y-5">
+				{NavLinks.map((item) => (
+					<li key={item.name}>
+						<Link to={item.href}>{item.name}</Link>
+					</li>
+				))}
+			</ul>
+			<JoinOurNetwork />
+		</div>
 	);
 }
 
@@ -50,7 +50,7 @@ function JoinOurNetwork() {
 }
 
 export default function Header() {
-    const [open, setOpen] = useState(false);
+	const [open, setOpen] = useState(false);
 	return (
 		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono mt-3 relative">
 			<div>

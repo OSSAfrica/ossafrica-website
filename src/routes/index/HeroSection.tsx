@@ -2,12 +2,12 @@ import { Shield } from "lucide-react";
 
 export default function HeroSection() {
 	return (
-		<section className={`font-ibm-plex-mono flex flex-col gap-10 justify-center lg:min-h-screen leading-normal`}>
+		<section
+			className={`font-ibm-plex-mono flex flex-col gap-10 justify-center lg:min-h-screen leading-normal`}
+		>
 			<div className="relative group">
 				{/* Hero Glow Effect - More Pronounced */}
-				<div 
-					className="absolute -inset-x-20 top-1/2 -translate-y-1/2 h-full bg-[#d78941] opacity-20 blur-[100px] rounded-full -z-10 pointer-events-none"
-				/>
+				<div className="absolute -inset-x-20 top-1/2 -translate-y-1/2 h-full bg-[#d78941] opacity-20 blur-[100px] rounded-full -z-10 pointer-events-none" />
 				<h1 className="sm:text-6xl sm:mt-20 md:text-7xl text-5xl md:max-w-4xl max-w-xl mt-10 lg:mt-[-30px] lg:text-[6rem] lg:max-w-280">
 					Uniting Africa through{" "}
 					<span className="font-medium bg-linear-to-b from-[#d78941] via-[#b56d2b] to-[#78350f] bg-clip-text text-transparent">
@@ -21,7 +21,9 @@ export default function HeroSection() {
 				infrastructure.
 			</p>
 			<div className="flex gap-4">
-				<a href="" className="bg-primary text-primary-foreground px-4 py-4">Start Contributing</a>
+				<a href="" className="bg-primary text-primary-foreground px-4 py-4">
+					Start Contributing
+				</a>
 				<a href="" className="flex items-center px-4 py-4 bg-white outline-">
 					<Shield size={14} />
 					Explore Security
