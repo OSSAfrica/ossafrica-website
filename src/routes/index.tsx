@@ -1,13 +1,27 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
+import HeroSection from "@/routes/index/HeroSection";
+import Container from "@/components/primitives/Container";
+import OSSAfricaLogo from "@/assets/images/ossafrica-logo.png";
 
-export const Route = createFileRoute('/')({
-  component: App,
-})
+export const Route = createFileRoute("/")({
+	component: Homepage,
+});
 
-function App() {
-  return (
-    <div className="text-center">
-    <h1>Hello World</h1>
-    </div>
-  )
+export default function Homepage() {
+	return (
+		<div className="lg:min-h-screen relative overflow-hidden">
+			{/* Transparent Background Logo */}
+			<div
+				className="absolute inset-0 z-0 bg-size-[90%] md:bg-size-[50%] bg-top md:bg-right bg-no-repeat opacity-20 pointer-events-none"
+				style={{ backgroundImage: `url(${OSSAfricaLogo})` }}
+			/>
+
+			{/* Content */}
+			<div className="relative z-10">
+				<Container>
+					<HeroSection />
+				</Container>
+			</div>
+		</div>
+	);
 }
