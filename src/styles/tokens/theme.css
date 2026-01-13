@@ -1,0 +1,24 @@
+.dark {
+  --background: var(--secondary-700);
+  --foreground: var(--neutral-100);
+  --card: var(--secondary-800);
+  --card-foreground: var(--neutral-100);
+  --popover: var(--secondary-800);
+  --popover-foreground: var(--neutral-100);
+  --primary: var(--primary-500);
+  --primary-foreground: var(--neutral-100);
+  --secondary: var(--secondary-600);
+  --secondary-foreground: var(--neutral-100);
+  --muted: var(--secondary-800);
+  --muted-foreground: var(--secondary-100);
+  --border: var(--secondary-600);
+  --input: var(--secondary-600);
+  --sidebar: var(--secondary-800);
+  --sidebar-foreground: var(--neutral-100);
+  --sidebar-primary: var(--primary-500);
+  --sidebar-primary-foreground: var(--neutral-100);
+  --sidebar-accent: var(--secondary-600);
+  --sidebar-accent-foreground: var(--neutral-100);
+  --sidebar-border: var(--secondary-600);
+  --sidebar-ring: var(--primary-500);
+}

@@ -1,0 +1,34 @@
+:root {
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-1000);
+  --card: var(--neutral-100);
+  --card-foreground: var(--neutral-1000);
+  --popover: var(--neutral-100);
+  --popover-foreground: var(--neutral-1000);
+
+  --primary: var(--primary-500);
+  --primary-foreground: var(--neutral-100);
+  --secondary: var(--secondary-700);
+  --secondary-foreground: var(--neutral-100);
+  --accent: var(--primary-500);
+  --accent-foreground: var(--neutral-100);
+  --destructive: var(--error-500);
+  --destructive-foreground: var(--neutral-100);
+
+  --border: var(--neutral-300);
+  --input: var(--neutral-300);
+  --ring: var(--primary-500);
+
+  --muted: var(--neutral-200);
+  --muted-foreground: var(--neutral-600);
+
+  --radius: 0.625rem;
+  --sidebar: var(--neutral-100);
+  --sidebar-foreground: var(--neutral-1000);
+  --sidebar-primary: var(--primary-500);
+  --sidebar-primary-foreground: var(--neutral-100);
+  --sidebar-accent: var(--neutral-200);
+  --sidebar-accent-foreground: var(--neutral-1000);
+  --sidebar-border: var(--neutral-300);
+  --sidebar-ring: var(--primary-500);
+}
