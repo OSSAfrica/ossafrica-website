@@ -46,7 +46,7 @@ export default function WhatWeAre() {
 	}, []);
 
 	return (
-		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pb-10">
+		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-25 pb-10">
 			<div className="lg:w-2/5 flex flex-col gap-8">
 				<h2 className="font-ibm-plex-mono text-4xl text-collab-heading-color font-medium mb-2">
 					What is{" "}
