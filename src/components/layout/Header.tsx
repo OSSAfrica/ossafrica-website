@@ -41,7 +41,7 @@ function MobileNav() {
 function JoinOurNetwork() {
 	return (
 		<a
-			href=""
+			href="/"
 			className="bg-primary/10 text-primary px-4 py-2 outline outline-primary inline-flex max-content items-center gap-2"
 		>
 			Join Our Network <ArrowUpRight size={14} />
@@ -70,7 +70,7 @@ export default function Header() {
 
 			{open && <MobileNav />}
 
-			<button onClick={() => setOpen(!open)} className="lg:hidden ml-auto">
+			<button type="button" onClick={() => setOpen(!open)} className="lg:hidden ml-auto">
 				{open ? (
 					<X size={30} className="text-primary" />
 				) : (

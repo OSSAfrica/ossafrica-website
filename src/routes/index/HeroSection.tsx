@@ -21,10 +21,10 @@ export default function HeroSection() {
 				infrastructure.
 			</p>
 			<div className="flex gap-4">
-				<a href="" className="bg-primary text-primary-foreground px-4 py-4">
+				<a href="/" className="bg-primary text-primary-foreground px-4 py-4">
 					Start Contributing
 				</a>
-				<a href="" className="flex items-center px-4 py-4 bg-white outline-">
+				<a href="/" className="flex items-center px-4 py-4 bg-white outline-">
 					<Shield size={14} />
 					Explore Security
 				</a>
