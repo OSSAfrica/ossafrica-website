@@ -28,7 +28,9 @@ export default function Homepage() {
 			</div>
 			<div className="relative">
 				{/* Diagonal Background Decoration */}
-				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-ring/15 blur-[120px] -z-10 -rotate-12 rounded-full" />
+				<div className="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
+					<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-ring/15 blur-[120px] -rotate-12 rounded-full" />
+				</div>
 				
 			<PartnersCollaborators />
 				<Container>
