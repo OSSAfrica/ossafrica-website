@@ -35,7 +35,7 @@ export default function PartnersCollaborators() {
 	return (
 		<section className="py-10 pb-30">
 			<Container>
-				<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-collab-heading-color mb-15">
+				<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-medium text-collab-heading-color mb-15">
 					Our Partners &{" "}
 					<span className="text-white bg-collab-heading-color px-2 py-0">
 						Collaborators

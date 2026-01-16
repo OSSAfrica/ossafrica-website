@@ -15,31 +15,86 @@ export default function WhatWeAre() {
 		return () => clearInterval(interval);
 	}, [images.length]);
 
+	const [activeItem, setActiveItem] = useState<number>(0);
+
+	const accordionItems = [
+		{
+			title: "Pan-African Community",
+			content:
+				"Open Source & Security Africa (OSSAfrica) is a pan-African community of communities focused on advancing open-source collaboration and secure development practices across the continent.",
+		},
+		{
+			title: "Our Mission",
+			content:
+				"We foster collaboration, education, and advocacy by connecting contributors, community leaders, and practitioners, enabling knowledge sharing and collective action around open source and security. Our aim is to empower people across Africa to participate meaningfully in the global open-source ecosystem while addressing real challenges within local contexts.",
+		},
+		{
+			title: "Driving Impact",
+			content:
+				"Through community building, education and awareness, cross-community collaboration, and advocacy, OSSAfrica creates space for learning, contribution, and long-term impact across Africa.",
+		},
+	];
+
+	// Auto-advance accordion
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setActiveItem((prev) => (prev + 1) % accordionItems.length);
+		}, 12000); // 12 seconds per item
+		return () => clearInterval(interval);
+	}, [activeItem, accordionItems.length]);
+
 	return (
-		<section className="flex flex-col-reverse lg:flex-row gap-10 items-start">
-			<div className="lg:w-2/5">
-				<h2 className="font-ibm-plex-mono text-3xl lg:text-4xl text-collab-heading-color font-bold mb-5">
-					What is OSSAfrica
+		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
+			<div className="lg:w-2/5 flex flex-col gap-8">
+				<h2 className="font-ibm-plex-mono text-4xl text-collab-heading-color font-medium mb-2">
+					What is{" "}
+					<span className="text-white bg-collab-heading-color px-2 py-0">
+						OSSAfrica?
+					</span>
 				</h2>
-				<div className="font-inter text-muted-foreground space-y-4 text-xl">
-					<p>
-						We are a pan-African community focused on advancing open source
-						collaboration and secure software practices
-					</p>
-					<p>
-						We are dedicated to advancing open-source software and secure
-						development practices on the continent. We believe in the power of
-						collaboration, knowledge sharing, and building technology solutions
-						that address real African challenges.
-					</p>
+
+				<div className="flex flex-col">
+					{accordionItems.map((item, index) => (
+						<div
+							key={item.title}
+							onClick={() => setActiveItem(index)}
+							onKeyDown={(e) => e.key === "Enter" && setActiveItem(index)}
+							className={`relative py-6 cursor-pointer group transition-all duration-300 ${
+								activeItem === index
+									? "opacity-100"
+									: "opacity-60 hover:opacity-80 border-b border-border"
+							}`}
+						>
+							<h3 className="font-ibm-plex-mono text-xl font-medium mb-3 flex items-center justify-between">
+								{item.title}
+							</h3>
+							<div
+								className={`font-inter text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
+									activeItem === index
+										? "max-h-96 opacity-100 mt-2"
+										: "max-h-0 opacity-0"
+								}`}
+							>
+								<p className="leading-relaxed">{item.content}</p>
+							</div>
+
+							{/* Progress Bar for Active Item */}
+							{activeItem === index && (
+								<div className="absolute bottom-0 left-0 w-full h-[2px] bg-border overflow-hidden">
+									<div className="h-full bg-collab-heading-color w-full animate-[progress_12s_linear_forwards] origin-left" />
+								</div>
+							)}
+						</div>
+					))}
 				</div>
 			</div>
-			<div className="w-full lg:w-3/5 relative overflow-hidden">
+
+			<div className="w-full lg:w-3/5 relative lg:sticky lg:top-32 self-start shadow-2xl aspect-4/3 lg:aspect-auto lg:h-[600px]">
 				{/* Ghost image to maintain aspect ratio */}
 				<img
 					src={images[0]}
 					alt="Spacer"
-					className="w-full h-auto invisible relative z-0"
+					className="w-full h-full invisible relative z-0 object-cover"
 				/>
 				{images.map((image, index) => (
 					<img
