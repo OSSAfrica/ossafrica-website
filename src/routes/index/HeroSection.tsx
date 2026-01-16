@@ -20,7 +20,7 @@ export default function HeroSection() {
 				Africa. We bridge the gap between open collaboration and secure
 				infrastructure.
 			</p>
-			<div className="flex gap-4 w-fit flex-col">
+			<div className="flex gap-4 w-fit flex-col sm:flex-row">
 				<a href="/" className="bg-primary text-primary-foreground px-4 py-4">
 					Start Contributing
 				</a>
