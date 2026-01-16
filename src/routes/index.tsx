@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import HeroSection from "@/routes/index/HeroSection";
+import PartnersCollaborators from "@/routes/index/PartnersCollaborators";
 import Container from "@/components/primitives/Container";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo.png";
 
@@ -22,6 +23,7 @@ export default function Homepage() {
 					<HeroSection />
 				</Container>
 			</div>
+			<PartnersCollaborators />
 		</div>
 	);
 }
