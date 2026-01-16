@@ -3,6 +3,7 @@ import HeroSection from "@/routes/index/HeroSection";
 import PartnersCollaborators from "@/routes/index/PartnersCollaborators";
 import Container from "@/components/primitives/Container";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo.png";
+import WhatWeAre from "@/routes/index/WhatWeAre";
 
 export const Route = createFileRoute("/")({
 	component: Homepage,
@@ -25,7 +26,15 @@ export default function Homepage() {
 					</Container>
 				</div>
 			</div>
+			<div className="relative">
+				{/* Diagonal Background Decoration */}
+				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-ring/15 blur-[120px] -z-10 -rotate-12 rounded-full" />
+				
 			<PartnersCollaborators />
+				<Container>
+					<WhatWeAre />
+				</Container>
+			</div>
 		</>
 	);
 }

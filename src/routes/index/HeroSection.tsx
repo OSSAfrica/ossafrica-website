@@ -15,7 +15,7 @@ export default function HeroSection() {
 					</span>
 				</h1>
 			</div>
-			<p className="text-xl sm:max-w-xl md:max-w-xl text-muted-foreground lg:max-w-2xl leading-normal font-sans">
+			<p className="text-xl sm:max-w-xl md:max-w-xl text-muted-foreground lg:max-w-2xl leading-normal font-inter">
 				An emerging ecosystem of communities building the digital future of
 				Africa. We bridge the gap between open collaboration and secure
 				infrastructure.
