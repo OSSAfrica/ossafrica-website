@@ -10,20 +10,22 @@ export const Route = createFileRoute("/")({
 
 export default function Homepage() {
 	return (
-		<div className="lg:min-h-screen relative overflow-x-hidden  py-15">
-			{/* Transparent Background Logo */}
-			<div
-				className="absolute inset-0 z-0 bg-size-[90%] md:bg-size-[50%] bg-top md:bg-right bg-no-repeat opacity-20 pointer-events-none"
-				style={{ backgroundImage: `url(${OSSAfricaLogo})` }}
-			/>
+		<>
+			<div className="lg:min-h-screen relative overflow-x-hidden  py-15">
+				{/* Transparent Background Logo */}
+				<div
+					className="absolute inset-0 z-0 bg-size-[90%] md:bg-size-[50%] bg-top md:bg-right bg-no-repeat opacity-20 pointer-events-none"
+					style={{ backgroundImage: `url(${OSSAfricaLogo})` }}
+				/>
 
-			{/* Content */}
-			<div className="relative z-10">
-				<Container>
-					<HeroSection />
-				</Container>
+				{/* Content */}
+				<div className="relative z-10">
+					<Container>
+						<HeroSection />
+					</Container>
+				</div>
 			</div>
 			<PartnersCollaborators />
-		</div>
+		</>
 	);
 }
