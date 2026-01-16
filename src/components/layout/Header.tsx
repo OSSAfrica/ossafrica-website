@@ -70,7 +70,11 @@ export default function Header() {
 
 			{open && <MobileNav />}
 
-			<button type="button" onClick={() => setOpen(!open)} className="lg:hidden ml-auto">
+			<button
+				type="button"
+				onClick={() => setOpen(!open)}
+				className="lg:hidden ml-auto"
+			>
 				{open ? (
 					<X size={30} className="text-primary" />
 				) : (

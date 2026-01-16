@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 
 export default function Homepage() {
 	return (
-		<div className="lg:min-h-screen relative overflow-hidden">
+		<div className="lg:min-h-screen relative overflow-x-hidden  py-15">
 			{/* Transparent Background Logo */}
 			<div
 				className="absolute inset-0 z-0 bg-size-[90%] md:bg-size-[50%] bg-top md:bg-right bg-no-repeat opacity-20 pointer-events-none"

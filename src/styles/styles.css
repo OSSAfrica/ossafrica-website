@@ -69,5 +69,8 @@ code {
 
 @theme {
 	--font-ibm-plex-mono: "IBM Plex Mono", monospace;
+	--font-sans:
+		"Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	--max-width-container-wide: 100rem;
 }
