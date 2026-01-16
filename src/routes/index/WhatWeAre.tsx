@@ -84,8 +84,8 @@ export default function WhatWeAre() {
 							{activeItem === index && (
 								<div className="absolute bottom-0 left-0 w-full h-[2px] bg-border overflow-hidden">
 									<div 
-										className="h-full bg-collab-heading-color w-full origin-left" 
-										style={{ animation: `progress ${ACCORDION_DURATION}ms linear forwards` }}
+										className="h-full bg-collab-heading-color w-full origin-left animate-progress" 
+										style={{ animationDuration: `${ACCORDION_DURATION}ms` }}
 									/>
 								</div>
 							)}
