@@ -1,17 +1,15 @@
-import claudeLogo from "@/assets/partners/claude.png"
-import googleLogo from "@/assets/partners/google.png"
-import microsoftLogo from "@/assets/partners/microsoft.png"
-import openaiLogo from "@/assets/partners/openai.png"
-import openssfLogo from "@/assets/partners/openssf.png"
-
+import AutoScroll from "embla-carousel-auto-scroll";
+import claudeLogo from "@/assets/partners/claude.png";
+import googleLogo from "@/assets/partners/google.png";
+import microsoftLogo from "@/assets/partners/microsoft.png";
+import openaiLogo from "@/assets/partners/openai.png";
+import openssfLogo from "@/assets/partners/openssf.png";
 import Container from "@/components/primitives/Container";
-
 import {
 	Carousel,
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
-import AutoScroll from "embla-carousel-auto-scroll";
 
 interface Partner {
 	id: string;
@@ -58,7 +56,10 @@ export default function PartnersCollaborators() {
 			>
 				<CarouselContent className="items-center">
 					{partners.map((partner) => (
-						<CarouselItem key={partner.id} className="basis-1/2 md:basis-1/4 lg:basis-1/6 pl-10">
+						<CarouselItem
+							key={partner.id}
+							className="basis-1/2 md:basis-1/4 lg:basis-1/6 pl-10"
+						>
 							<div className="flex justify-center items-center h-20 grayscale brightness-70 hover:grayscale-0 hover:brightness-100 transition-all duration-300">
 								<img
 									src={partner.logo}

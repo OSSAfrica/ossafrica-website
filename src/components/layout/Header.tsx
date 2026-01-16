@@ -1,7 +1,7 @@
-import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import transparentLogo from "@/assets/images/logo-transparent.png";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import transparentLogo from "@/assets/images/logo-transparent.png";
 
 const NavLinks = [
 	{ name: "About Us", href: "/about-us" },
