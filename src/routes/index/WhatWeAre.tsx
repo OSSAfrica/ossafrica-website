@@ -35,16 +35,18 @@ export default function WhatWeAre() {
 		},
 	];
 
+	const ACCORDION_DURATION = 10000; // 12 seconds per item
+
 	// Auto-advance accordion
 	useEffect(() => {
 		const interval = setInterval(() => {
 			setActiveItem((prev) => (prev + 1) % accordionItems.length);
-		}, 12000); // 12 seconds per item
+		}, ACCORDION_DURATION);
 		return () => clearInterval(interval);
-	}, [activeItem, accordionItems.length]);
+	}, []);
 
 	return (
-		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
+		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pb-10">
 			<div className="lg:w-2/5 flex flex-col gap-8">
 				<h2 className="font-ibm-plex-mono text-4xl text-collab-heading-color font-medium mb-2">
 					What is{" "}
@@ -55,11 +57,11 @@ export default function WhatWeAre() {
 
 				<div className="flex flex-col">
 					{accordionItems.map((item, index) => (
-						<div
+						<button
 							key={item.title}
+							type="button"
 							onClick={() => setActiveItem(index)}
-							onKeyDown={(e) => e.key === "Enter" && setActiveItem(index)}
-							className={`relative py-6 cursor-pointer group transition-all duration-300 ${
+							className={`w-full text-left relative py-6 cursor-pointer group transition-all duration-300 ${
 								activeItem === index
 									? "opacity-100"
 									: "opacity-60 hover:opacity-80 border-b border-border"
@@ -81,10 +83,13 @@ export default function WhatWeAre() {
 							{/* Progress Bar for Active Item */}
 							{activeItem === index && (
 								<div className="absolute bottom-0 left-0 w-full h-[2px] bg-border overflow-hidden">
-									<div className="h-full bg-collab-heading-color w-full animate-[progress_12s_linear_forwards] origin-left" />
+									<div 
+										className="h-full bg-collab-heading-color w-full origin-left" 
+										style={{ animation: `progress ${ACCORDION_DURATION}ms linear forwards` }}
+									/>
 								</div>
 							)}
-						</div>
+						</button>
 					))}
 				</div>
 			</div>
