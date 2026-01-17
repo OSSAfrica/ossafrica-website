@@ -28,7 +28,7 @@ export default function VideoRevealSection() {
 	const videoId = "EdbWL9yeP9Y";
 
 	return (
-		<div ref={containerRef} className="relative h-[300vh]">
+		<div ref={containerRef} className="relative h-[200vh] md:h-[300vh]">
 			<div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-background">
 				<motion.div
 					style={{ 
@@ -47,7 +47,7 @@ export default function VideoRevealSection() {
 							<div className="w-full h-full relative animate-in fade-in duration-700">
 								<iframe
 									className="w-full h-full"
-									src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${videoId}&showinfo=0&rel=0&modestbranding=1`}
+									src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${videoId}&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
 									allow="autoplay; encrypted-media; gyroscope; picture-in-picture"
 									allowFullScreen
 									title="OSSAfrica Video"
@@ -56,7 +56,7 @@ export default function VideoRevealSection() {
 								<button
 									type="button"
 									onClick={handleClose}
-									className="absolute top-8 right-8 z-50 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 cursor-pointer"
+									className="absolute top-4 right-4 md:top-8 md:right-8 z-50 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 cursor-pointer"
 									aria-label="Close Video"
 								>
 									<X className="w-8 h-8" />
@@ -64,20 +64,29 @@ export default function VideoRevealSection() {
 							</div>
 						) : (
 							// BACKGROUND LOOP: Muted, No Controls, Pointer Events None
-							<div className="relative w-full h-full">
-								<div className="absolute inset-0 overflow-hidden">
+						<div className="relative w-full h-full">
+							<div className="absolute inset-0 overflow-hidden">
+								<div 
+									className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+									style={{
+										aspectRatio: '16/9',
+										width: 'max(100vw, calc(100vh * 16 / 9))',
+										height: 'max(100vh, calc(100vw * 9 / 16))',
+									}}
+								>
 									<iframe
-										className="absolute top-1/2 left-1/2 w-[300%] h-[150%] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-										src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&modestbranding=1`}
+										className="absolute inset-0 w-full h-full pointer-events-none"
+										src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&modestbranding=1&playsinline=1`}
 										allow="autoplay; encrypted-media"
 										title="OSSAfrica Background Video"
 										style={{ filter: "brightness(0.6)" }}
 									/>
 								</div>
+							</div>
 								
 								{/* Content Overlay (Title + Play Button) */}
 								<div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center px-4 max-w-4xl mx-auto">
-									<h2 className="font-ibm-plex-mono text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight drop-shadow-lg">
+									<h2 className="font-ibm-plex-mono text-3xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight drop-shadow-lg">
 										What we are about
 									</h2>
 									
