@@ -4,16 +4,7 @@ import communityImage2 from "@/assets/community/images/image-2.jpg";
 import communityImage3 from "@/assets/community/images/image-3.jpg";
 
 export default function WhatWeAre() {
-	const [currentImageIndex, setCurrentImageIndex] = useState(0);
 	const images = [communityImage1, communityImage2, communityImage3];
-
-	useEffect(() => {
-		const interval = setInterval(() => {
-			setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-		}, 10000); // Change image every 4 seconds
-
-		return () => clearInterval(interval);
-	}, [images.length]);
 
 	const [activeItem, setActiveItem] = useState<number>(0);
 
@@ -37,13 +28,13 @@ export default function WhatWeAre() {
 
 	const ACCORDION_DURATION = 10000; // 12 seconds per item
 
-	// Auto-advance accordion
+	// Auto-advance accordion and images together
 	useEffect(() => {
 		const interval = setInterval(() => {
 			setActiveItem((prev) => (prev + 1) % accordionItems.length);
 		}, ACCORDION_DURATION);
 		return () => clearInterval(interval);
-	}, []);
+	}, [accordionItems.length]);
 
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-2 pb-10">
@@ -61,7 +52,7 @@ export default function WhatWeAre() {
 							key={item.title}
 							type="button"
 							onClick={() => setActiveItem(index)}
-							className={`w-full text-left relative py-6 cursor-pointer group transition-all duration-300 border-b ${
+							className={`w-full text-left relative py-4 cursor-pointer group transition-all duration-300 border-b ${
 								activeItem === index
 									? "opacity-100 border-transparent"
 									: "opacity-60 hover:opacity-80 border-border"
@@ -73,8 +64,8 @@ export default function WhatWeAre() {
 							<div
 								className={`font-inter text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
 									activeItem === index
-										? "h-48 opacity-100 mt-2"
-										: "h-0 opacity-0"
+										? "max-h-48 opacity-100 pb-4"
+										: "max-h-0 opacity-0"
 								}`}
 							>
 								<p className="leading-relaxed">{item.content}</p>
@@ -107,7 +98,7 @@ export default function WhatWeAre() {
 						src={image}
 						alt={`OSSAfrica Community ${index + 1}`}
 						className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 z-10 ${
-							index === currentImageIndex ? "opacity-100" : "opacity-0"
+							index === activeItem ? "opacity-100" : "opacity-0"
 						}`}
 					/>
 				))}
