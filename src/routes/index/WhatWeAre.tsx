@@ -47,7 +47,7 @@ export default function WhatWeAre() {
 
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-2 pb-10">
-			<div className="lg:w-2/5 flex flex-col gap-8">
+			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
 				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl text-collab-heading-color font-medium mb-2">
 					What is{" "}
 					<span className="inline-block text-white bg-collab-heading-color px-2 py-0 mt-2">
@@ -61,10 +61,10 @@ export default function WhatWeAre() {
 							key={item.title}
 							type="button"
 							onClick={() => setActiveItem(index)}
-							className={`w-full text-left relative py-6 cursor-pointer group transition-all duration-300 ${
+							className={`w-full text-left relative py-6 cursor-pointer group transition-all duration-300 border-b ${
 								activeItem === index
-									? "opacity-100"
-									: "opacity-60 hover:opacity-80 border-b border-border"
+									? "opacity-100 border-transparent"
+									: "opacity-60 hover:opacity-80 border-border"
 							}`}
 						>
 							<h3 className="font-ibm-plex-mono text-xl font-medium mb-3 flex items-center justify-between">
@@ -73,8 +73,8 @@ export default function WhatWeAre() {
 							<div
 								className={`font-inter text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
 									activeItem === index
-										? "max-h-96 opacity-100 mt-2"
-										: "max-h-0 opacity-0"
+										? "h-48 opacity-100 mt-2"
+										: "h-0 opacity-0"
 								}`}
 							>
 								<p className="leading-relaxed">{item.content}</p>
