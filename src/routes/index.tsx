@@ -42,5 +42,6 @@ export default function Homepage() {
 			</div>
 			<VideoRevealSection />
 		</>
+
 	);
 }
