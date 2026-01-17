@@ -3,28 +3,30 @@ import communityImage1 from "@/assets/community/images/image-1.jpg";
 import communityImage2 from "@/assets/community/images/image-2.jpg";
 import communityImage3 from "@/assets/community/images/image-3.jpg";
 
+const accordionItems = [
+	{
+		title: "Pan-African Community",
+		content:
+			"Open Source & Security Africa (OSSAfrica) is a pan-African community of communities focused on advancing open-source collaboration and secure development practices across the continent.",
+	},
+	{
+		title: "Our Mission",
+		content:
+			"We foster collaboration, education, and advocacy by connecting contributors, community leaders, and practitioners, enabling knowledge sharing and collective action around open source and security. Our aim is to empower people across Africa to participate meaningfully in the global open-source ecosystem while addressing real challenges within local contexts.",
+	},
+	{
+		title: "Driving Impact",
+		content:
+			"Through community building, education and awareness, cross-community collaboration, and advocacy, OSSAfrica creates space for learning, contribution, and long-term impact across Africa.",
+	},
+];
+
 export default function WhatWeAre() {
 	const images = [communityImage1, communityImage2, communityImage3];
 
 	const [activeItem, setActiveItem] = useState<number>(0);
 
-	const accordionItems = [
-		{
-			title: "Pan-African Community",
-			content:
-				"Open Source & Security Africa (OSSAfrica) is a pan-African community of communities focused on advancing open-source collaboration and secure development practices across the continent.",
-		},
-		{
-			title: "Our Mission",
-			content:
-				"We foster collaboration, education, and advocacy by connecting contributors, community leaders, and practitioners, enabling knowledge sharing and collective action around open source and security. Our aim is to empower people across Africa to participate meaningfully in the global open-source ecosystem while addressing real challenges within local contexts.",
-		},
-		{
-			title: "Driving Impact",
-			content:
-				"Through community building, education and awareness, cross-community collaboration, and advocacy, OSSAfrica creates space for learning, contribution, and long-term impact across Africa.",
-		},
-	];
+	// const accordionItems = ... (moved outside)
 
 	const ACCORDION_DURATION = 10000; // 12 seconds per item
 
@@ -34,7 +36,7 @@ export default function WhatWeAre() {
 			setActiveItem((prev) => (prev + 1) % accordionItems.length);
 		}, ACCORDION_DURATION);
 		return () => clearInterval(interval);
-	}, [accordionItems.length]);
+	}, []);
 
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-2 pb-10">
