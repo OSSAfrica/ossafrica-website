@@ -5,7 +5,7 @@ import Container from "@/components/primitives/Container";
 export default function MainLayout() {
 	return (
 		<div className="">
-			<div className="">
+			<div className="bg-background relative z-50 pt-3">
 				<Container>
 					<Header />
 				</Container>

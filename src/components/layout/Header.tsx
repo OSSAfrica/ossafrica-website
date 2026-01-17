@@ -52,7 +52,7 @@ function JoinOurNetwork() {
 export default function Header() {
 	const [open, setOpen] = useState(false);
 	return (
-		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono mt-3 relative">
+		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono relative z-50 h-20">
 			<div>
 				<img
 					src={transparentLogo}
