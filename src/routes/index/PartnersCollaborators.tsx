@@ -52,7 +52,7 @@ export default function PartnersCollaborators() {
 						stopOnMouseEnter: true,
 					}),
 				]}
-				className="w-full min-h-[5rem]"
+				className="w-full min-h-20"
 			>
 				<CarouselContent className="items-center">
 					{partners.map((partner) => (

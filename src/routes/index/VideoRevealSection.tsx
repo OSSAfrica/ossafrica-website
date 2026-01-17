@@ -34,6 +34,7 @@ export default function VideoRevealSection() {
 							/>
 							{/* Close Button */}
 							<button
+								type="button"
 								onClick={handleClose}
 								className="absolute top-8 right-8 z-50 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 cursor-pointer"
 								aria-label="Close Video"
@@ -68,6 +69,7 @@ export default function VideoRevealSection() {
 				</h2>
 				
 				<button
+					type="button"
 					onClick={handlePlay}
 					className="group relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-white/10 hover:bg-collab-heading-color backdrop-blur-sm rounded-full border border-white/30 transition-all duration-300 hover:scale-110 cursor-pointer shadow-2xl"
 					aria-label="Play Video"
