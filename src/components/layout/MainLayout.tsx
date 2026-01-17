@@ -1,6 +1,7 @@
 import { Outlet } from "@tanstack/react-router";
 import Header from "@/components/layout/Header";
 import Container from "@/components/primitives/Container";
+import Footer from "@/components/layout/Footer";
 
 export default function MainLayout() {
 	return (
@@ -13,6 +14,7 @@ export default function MainLayout() {
 			<main>
 				<Outlet />
 			</main>
+			<Footer />
 		</div>
 	);
 }

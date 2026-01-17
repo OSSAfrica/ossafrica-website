@@ -41,9 +41,9 @@ export default function WhatWeAre() {
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-2 pb-10">
 			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl text-collab-heading-color font-medium mb-2">
+				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl text-dirt-color font-medium mb-2">
 					What is{" "}
-					<span className="inline-block text-white bg-collab-heading-color px-2 py-0 mt-2">
+					<span className="inline-block text-white bg-dirt-color px-2 py-0 mt-2">
 						OSSAfrica?
 					</span>
 				</h2>
@@ -76,8 +76,8 @@ export default function WhatWeAre() {
 							{/* Progress Bar for Active Item */}
 							{activeItem === index && (
 								<div className="absolute bottom-0 left-0 w-full h-[2px] bg-border overflow-hidden">
-									<div 
-										className="h-full bg-collab-heading-color w-full origin-left animate-progress" 
+									<div
+										className="h-full bg-collab-heading-color w-full origin-left animate-progress"
 										style={{ animationDuration: `${ACCORDION_DURATION}ms` }}
 									/>
 								</div>

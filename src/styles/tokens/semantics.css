@@ -6,7 +6,8 @@
 	--popover: var(--neutral-100);
 	--popover-foreground: var(--neutral-1000);
 	--nav-text-color: var(--neutral-800);
-	--collab-heading-color: var(--primary-900);
+	--dirt-color: var(--primary-900);
+	--footer-ossafrica: var(--primary-100);
 
 	--primary: var(--primary-500);
 	--primary-foreground: var(--neutral-100);
