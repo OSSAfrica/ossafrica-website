@@ -2,7 +2,19 @@ import { Play, X } from "lucide-react";
 import { useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-export default function VideoRevealSection() {
+interface VideoData {
+	videoId: string;
+	title?: string;
+	subtitle?: string;
+}
+
+export interface VideoRevealSectionProps {
+	videoData?: VideoData;
+}
+
+export type { VideoData };
+
+export default function VideoRevealSection({ videoData }: VideoRevealSectionProps) {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
 
@@ -24,8 +36,10 @@ export default function VideoRevealSection() {
 		setIsPlaying(false);
 	};
 
-	// Video ID
-	const videoId = "EdbWL9yeP9Y";
+	// Default values if no videoData is provided
+	const videoId = videoData?.videoId || "EdbWL9yeP9Y";
+	const title = videoData?.title || "What we are about";
+	const subtitle = videoData?.subtitle || "Watch the film";
 
 	return (
 		<div ref={containerRef} className="relative h-[200vh] md:h-[300vh]">
@@ -84,10 +98,18 @@ export default function VideoRevealSection() {
 								</div>
 							</div>
 								
+								{/* Dark overlay for text contrast */}
+								<div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/40 pointer-events-none" />
+								
 								{/* Content Overlay (Title + Play Button) */}
 								<div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center px-4 max-w-4xl mx-auto">
-									<h2 className="font-ibm-plex-mono text-3xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight drop-shadow-lg">
-										What we are about
+									<h2 
+										className="font-ibm-plex-mono text-3xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight"
+										style={{ 
+											textShadow: '0 4px 12px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 0, 0, 0.5)'
+										}}
+									>
+										{title}
 									</h2>
 									
 									<button
@@ -100,8 +122,15 @@ export default function VideoRevealSection() {
 										<Play className="w-8 h-8 md:w-10 md:h-10 text-white fill-current ml-1" />
 									</button>
 									
-									<p className="mt-6 text-white/80 font-inter text-sm md:text-base tracking-widest uppercase opacity-0 animate-pulse" style={{ animationDelay: "1s", animationFillMode: "forwards" }}>
-										Watch the film
+									<p 
+										className="mt-6 text-white/90 font-inter text-sm md:text-base tracking-widest uppercase opacity-0 animate-pulse" 
+										style={{ 
+											animationDelay: "1s", 
+											animationFillMode: "forwards",
+											textShadow: '0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9)'
+										}}
+									>
+										{subtitle}
 									</p>
 								</div>
 							</div>
