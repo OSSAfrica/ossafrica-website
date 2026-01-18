@@ -52,6 +52,7 @@ export default function VideoRevealSection({
 	const subtitle = videoData?.subtitle || "Watch the film";
 
 	return (
+		// biome-ignore lint/correctness/useUniqueElementIds: ID used by MainLayout intersection observer
 		<div
 			id="video-reveal-section"
 			ref={containerRef}
