@@ -31,12 +31,13 @@ export default function WhatWeAre() {
 	const ACCORDION_DURATION = 10000; // 12 seconds per item
 
 	// Auto-advance accordion and images together
+	// Auto-advance accordion and images together
 	useEffect(() => {
 		const interval = setInterval(() => {
 			setActiveItem((prev) => (prev + 1) % accordionItems.length);
 		}, ACCORDION_DURATION);
 		return () => clearInterval(interval);
-	}, []);
+	}, [activeItem]);
 
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-2 pb-10">
@@ -66,7 +67,7 @@ export default function WhatWeAre() {
 							<div
 								className={`font-inter text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
 									activeItem === index
-										? "max-h-48 opacity-100 pb-4"
+										? "max-h-[500px] opacity-100 pb-4"
 										: "max-h-0 opacity-0"
 								}`}
 							>
@@ -77,7 +78,7 @@ export default function WhatWeAre() {
 							{activeItem === index && (
 								<div className="absolute bottom-0 left-0 w-full h-[2px] bg-border overflow-hidden">
 									<div
-										className="h-full bg-collab-heading-color w-full origin-left animate-progress"
+										className="h-full bg-dirt-color w-full origin-left animate-progress"
 										style={{ animationDuration: `${ACCORDION_DURATION}ms` }}
 									/>
 								</div>
