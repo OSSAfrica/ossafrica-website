@@ -45,7 +45,7 @@ export default function Footer() {
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 mb-20 justify-between">
 					{/* Brand Column */}
 					<div className="flex flex-col gap-6 max-w-md">
-						<div className="">
+						<div className="bg-white w-fit p-4 rounded-sm">
 							<img
 								src={ossAfricaLogo}
 								alt="OSSAfrica Logo"
