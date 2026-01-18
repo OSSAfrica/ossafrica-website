@@ -32,6 +32,7 @@ export default function WhatWeAre() {
 
 	// Auto-advance accordion and images together
 	// Auto-advance accordion and images together
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Timer should reset when activeItem changes
 	useEffect(() => {
 		const interval = setInterval(() => {
 			setActiveItem((prev) => (prev + 1) % accordionItems.length);

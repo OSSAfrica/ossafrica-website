@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 export default function MainLayout() {
 	return (
 		<div className="">
-			<div className="bg-background relative z-50 pt-3">
+			<div className="sticky top-0 z-50 pt-3 pb-3 border-b border-border/10 bg-background">
 				<Container>
 					<Header />
 				</Container>
