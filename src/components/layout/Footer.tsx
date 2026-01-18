@@ -45,7 +45,7 @@ export default function Footer() {
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 mb-20 justify-between">
 					{/* Brand Column */}
 					<div className="flex flex-col gap-6 max-w-md">
-						<div className="p-4 rounded-sm mb-4">
+						<div className="">
 							<img
 								src={ossAfricaLogo}
 								alt="OSSAfrica Logo"
@@ -53,8 +53,7 @@ export default function Footer() {
 							/>
 						</div>
 						<p className="font-inter text-white/80 leading-relaxed">
-							Empowering African developers through open source contribution and
-							security awareness.
+							Building a Secure and Open Future for Africa.
 						</p>
 						<button
 							type="button"
