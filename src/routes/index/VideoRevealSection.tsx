@@ -52,7 +52,11 @@ export default function VideoRevealSection({
 	const subtitle = videoData?.subtitle || "Watch the film";
 
 	return (
-		<div ref={containerRef} className="relative h-[200vh] md:h-[300vh]">
+		<div
+			id="video-reveal-section"
+			ref={containerRef}
+			className="relative h-[200vh] md:h-[300vh]"
+		>
 			<div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-background">
 				<motion.div
 					style={{
