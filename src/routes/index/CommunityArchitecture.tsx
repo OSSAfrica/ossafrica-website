@@ -1,4 +1,5 @@
 import Container from "@/components/primitives/Container";
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { IoCodeSlashOutline } from "react-icons/io5";
 
@@ -36,10 +37,10 @@ export default function CommunityArchitecture() {
 							<p className="text-text-primary font-inter mb-6">
 								Promoting transparency and collaboration. We support projects that solve critical infrastructure challenges across the continent using open technologies.
 							</p>
-							<a href="#" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
+							<Link to="/" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
 								Read More
 								<ArrowUpRight size={20} />
-							</a>
+							</Link>
 						</div>
 
 						{/* Card 2 */}
@@ -51,10 +52,10 @@ export default function CommunityArchitecture() {
 							<p className="text-text-primary font-inter mb-6">
 								Educating the next generation of InfoSec professionals. From penetration testing to secure coding practices.
 							</p>
-							<a href="#" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
+							<Link to="/" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
 								Read More
 								<ArrowUpRight size={20} />
-							</a>
+							</Link>
 						</div>
 					</div>
 
@@ -69,10 +70,10 @@ export default function CommunityArchitecture() {
 							<p className="text-text-primary font-inter mb-6">
 								A network of networks. Connecting disjointed tech communities into a cohesive force.
 							</p>
-							<a href="#" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
+							<Link to="/" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
 								Read More
 								<ArrowUpRight size={20} />
-							</a>
+							</Link>
 						</div>
 
 						{/* Card 4 */}
@@ -84,10 +85,10 @@ export default function CommunityArchitecture() {
 							<p className="text-text-primary font-inter mb-6">
 								Workshops, hackathons, and mentorship programs designed to elevate the skill level of African developers.
 							</p>
-							<a href="#" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
+							<Link to="/" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
 								See Our Events
 								<ArrowUpRight size={20} />
-							</a>
+							</Link>
 						</div>
 					</div>
 				</div>
