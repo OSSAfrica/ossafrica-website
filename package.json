@@ -45,5 +45,10 @@
     "vite": "^7.1.7",
     "vitest": "^3.0.5",
     "web-vitals": "^5.1.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "seroval": "^1.4.2"
+    }
   }
 }
