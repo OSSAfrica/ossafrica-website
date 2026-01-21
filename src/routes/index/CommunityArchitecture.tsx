@@ -1,6 +1,9 @@
 import Container from "@/components/primitives/Container";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight} from "lucide-react";
+import { FaCodePullRequest } from "react-icons/fa6";
+import { IoShieldSharp } from "react-icons/io5";
+import { BsPeopleFill } from "react-icons/bs";
 import { IoCodeSlashOutline } from "react-icons/io5";
 
 
@@ -29,7 +32,8 @@ export default function CommunityArchitecture() {
 					{/* Row 1 */}
 					<div className="flex flex-col lg:flex-row gap-6 w-full">
 						{/* Card 1 */}
-						<div className="bg-white p-8 flex-1 xl:flex-2 flex flex-col">
+						<div className="bg-white p-8 flex-1 xl:flex-2 flex flex-col relative">
+							<FaCodePullRequest className="size-30 text-primary/10 absolute top-5 right-5" />
 							<div className="px-4 py-2 border-primary border inline-block mb-6 bg-primary/10 w-fit">
 								<IoCodeSlashOutline className="text-primary size-10" />
 							</div>
@@ -44,7 +48,8 @@ export default function CommunityArchitecture() {
 						</div>
 
 						{/* Card 2 */}
-						<div className="bg-white p-8 flex-1 flex flex-col">
+						<div className="bg-white p-8 flex-1 flex flex-col relative">
+							<IoShieldSharp className="size-30 text-primary/10 absolute top-5 right-5" />
 							<div className="px-4 py-2 border-primary border inline-block mb-6 bg-primary/10 w-fit">
 								<IoCodeSlashOutline className="text-primary size-10" />
 							</div>
@@ -52,17 +57,18 @@ export default function CommunityArchitecture() {
 							<p className="text-text-primary font-inter mb-6">
 								Educating the next generation of InfoSec professionals. From penetration testing to secure coding practices.
 							</p>
-							<Link to="/" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
+							{/* <Link to="/" className="text-primary font-bold font-ibm-plex-mono border-primary border px-8 py-4 mt-auto flex items-center gap-2 w-fit">
 								Read More
 								<ArrowUpRight size={20} />
-							</Link>
+							</Link> */}
 						</div>
 					</div>
 
 					{/* Row 2 */}
 					<div className="flex flex-col lg:flex-row gap-6 w-full">
 						{/* Card 3 */}
-						<div className="bg-white p-8 flex-1 xl:flex-2 flex flex-col">
+						<div className="bg-white p-8 flex-1 xl:flex-2 flex flex-col relative">
+							<BsPeopleFill className="size-30 text-primary/10 absolute top-5 right-5" />
 							<div className="px-4 py-2 border-primary border inline-block mb-6 bg-primary/10 w-fit">
 								<IoCodeSlashOutline className="text-primary size-10" />
 							</div>
