@@ -17,6 +17,7 @@
 	--accent-foreground: var(--neutral-100);
 	--destructive: var(--error-500);
 	--destructive-foreground: var(--neutral-100);
+	--text-primary: var(--stone-600);
 
 	--border: var(--neutral-300);
 	--input: var(--neutral-300);
