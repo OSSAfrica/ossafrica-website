@@ -139,9 +139,9 @@ export default function Projects() {
 			<div className="w-full overflow-hidden mt-10 pl-6">
 				<Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
 					<CarouselContent className="overflow-visible -ml-6">
-						{projects.map((project, index) => (
+						{projects.map((project) => (
 							<CarouselItem
-								key={index}
+								key={project.title}
 								className="pl-6 basis-[90%] md:basis-[500px]"
 							>
 								<ProjectCard project={project} />
