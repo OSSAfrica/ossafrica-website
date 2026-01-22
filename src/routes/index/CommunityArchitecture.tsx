@@ -6,7 +6,7 @@ import { IoShieldSharp } from "react-icons/io5";
 import { BsPeopleFill } from "react-icons/bs";
 
 // 1. Define the Data Object
-// We organize the cards into Rows to maintain the specific Flex layout 
+// We organize the cards into Rows to maintain the specific Flex layout
 // (where some cards are wider than others using Tailwind's flex-2 or flex-3).
 const ARCHITECTURE_DATA = [
 	{
@@ -51,7 +51,6 @@ const ARCHITECTURE_DATA = [
 ];
 
 export default function CommunityArchitecture() {
-
 	return (
 		<section className="bg-secondary py-24 text-white overflow-hidden">
 			<Container>
