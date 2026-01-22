@@ -10,8 +10,10 @@ import { BsPeopleFill } from "react-icons/bs";
 // (where some cards are wider than others using Tailwind's flex-2 or flex-3).
 const ARCHITECTURE_DATA = [
 	{
+		id: "row-1",
 		cards: [
 			{
+				id: "advocacy",
 				Icon: FaCodePullRequest,
 				title: "Open Source Advocacy",
 				description:
@@ -20,6 +22,7 @@ const ARCHITECTURE_DATA = [
 				flexClass: "flex-1 xl:flex-2",
 			},
 			{
+				id: "security",
 				Icon: IoShieldSharp,
 				title: "Security First",
 				description:
@@ -29,8 +32,10 @@ const ARCHITECTURE_DATA = [
 		],
 	},
 	{
+		id: "row-2",
 		cards: [
 			{
+				id: "community-hub",
 				Icon: BsPeopleFill,
 				title: "Community Hub",
 				description:
@@ -39,6 +44,7 @@ const ARCHITECTURE_DATA = [
 				flexClass: "flex-1 xl:flex-2",
 			},
 			{
+				id: "knowledge-exchange",
 				Icon: FaCalendarDays,
 				title: "Knowledge Exchange",
 				description:
@@ -72,17 +78,17 @@ export default function CommunityArchitecture() {
 				{/* Flex Grid Container */}
 				<div className="flex flex-col gap-6">
 					{/* We map through each row in our data */}
-					{ARCHITECTURE_DATA.map((row, rowIndex) => (
+					{ARCHITECTURE_DATA.map((row) => (
 						<div
-							key={rowIndex}
+							key={row.id}
 							className="flex flex-col lg:flex-row gap-6 w-full"
 						>
 							{/* Then we map through each card within that row */}
-							{row.cards.map((card, cardIndex) => {
+							{row.cards.map((card) => {
 								const { Icon, title, description, link, flexClass } = card;
 								return (
 									<div
-										key={cardIndex}
+										key={card.id}
 										className={`bg-white p-8 lg:p-13 flex flex-col relative overflow-hidden group ${flexClass}`}
 									>
 										{/* Background Large Icon - using the absolute positioning and low opacity */}
