@@ -47,6 +47,7 @@ code {
 	--color-footer-ossafrica: var(--footer-ossafrica);
 	--color-text-primary: var(--text-primary);
 	--color-dirt-color: var(--dirt-color);
+	--color-success-500: var(--success-500);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
