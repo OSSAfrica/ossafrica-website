@@ -7,6 +7,7 @@ import WhatWeAre from "@/routes/index/WhatWeAre";
 import VideoRevealSection from "@/routes/index/VideoRevealSection";
 import CommunityArchitecture from "@/routes/index/CommunityArchitecture";
 import Projects from "@/routes/index/Projects";
+import Events from "@/routes/index/Events";
 
 export const Route = createFileRoute("/")({
 	component: Homepage,
@@ -45,6 +46,7 @@ export default function Homepage() {
 			<VideoRevealSection />
 			<CommunityArchitecture />
 			<Projects />
+				<Events />
 		</>
 	);
 }
