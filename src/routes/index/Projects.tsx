@@ -87,10 +87,18 @@ export default function Projects() {
 	const [api, setApi] = React.useState<CarouselApi>();
 
 	return (
-		<>
+		<div className="bg-background shadow-2xl relative z-10 py-10 pb-30 overflow-hidden">
+			{/* Diagonal Background Decoration */}
+			<div className="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
+				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-dirt-color/10 blur-[100px] -rotate-12 rounded-full" />
+			</div>
+
 			<Container>
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight text-dirt-color mt-20 bg-background">
-					<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">Open Source</span> Projects
+				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight text-dirt-color mt-20">
+					<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
+						Open Source
+					</span>{" "}
+					Projects
 				</h2>
 				<div className="flex flex-col gap-2 items-start justify-between md:flex-row lg:items-center mt-5">
 					<p className="text-text-primary font-inter text-lg md:max-w-[60%]">
@@ -128,7 +136,7 @@ export default function Projects() {
 			</Container>
 
 			{/* Edge-to-Edge Carousel Wrapper */}
-			<div className="w-full overflow-hidden mt-10 mb-20">
+			<div className="w-full overflow-hidden mt-10 pl-6">
 				<Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
 					<CarouselContent className="overflow-visible -ml-6">
 						{projects.map((project, index) => (
@@ -142,6 +150,6 @@ export default function Projects() {
 					</CarouselContent>
 				</Carousel>
 			</div>
-		</>
+		</div>
 	);
 }
