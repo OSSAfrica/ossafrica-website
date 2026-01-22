@@ -41,7 +41,7 @@ export default function WhatWeAre() {
 	}, [activeItem]);
 
 	return (
-		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start pt-2 pb-10">
+		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start py-12 md:py-20">
 			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
 				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl text-dirt-color font-medium mb-2">
 					What is{" "}
@@ -62,7 +62,7 @@ export default function WhatWeAre() {
 									: "opacity-60 hover:opacity-80 border-border"
 							}`}
 						>
-							<h3 className="font-ibm-plex-mono text-xl font-medium mb-3 flex items-center justify-between">
+							<h3 className="font-ibm-plex-mono text-lg md:text-xl lg:text-2xl font-medium mb-3 flex items-center justify-between">
 								{item.title}
 							</h3>
 							<div

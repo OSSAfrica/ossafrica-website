@@ -15,18 +15,21 @@ export default function HeroSection() {
 					</span>
 				</h1>
 			</div>
-			<p className="text-xl sm:max-w-xl md:max-w-xl text-muted-foreground lg:max-w-2xl leading-normal font-inter">
+			<p className="text-base md:text-lg lg:text-xl sm:max-w-xl md:max-w-xl text-muted-foreground lg:max-w-2xl leading-normal font-inter">
 				An emerging ecosystem of communities building the digital future of
 				Africa. We bridge the gap between open collaboration and secure
 				infrastructure.
 			</p>
 			<div className="flex gap-4 w-fit flex-col sm:flex-row">
-				<a href="/" className="bg-primary text-primary-foreground px-4 py-4">
+				<a
+					href="/"
+					className="bg-primary text-primary-foreground px-4 py-3 md:py-4 text-sm md:text-base font-bold hover:bg-dirt-color transition-colors duration-300"
+				>
 					Start Contributing
 				</a>
 				<a
 					href="/"
-					className="flex items-center px-4 py-4 bg-white outline-muted outline-1"
+					className="flex items-center px-4 py-3 md:py-4 text-sm md:text-base font-bold bg-white outline-muted outline-1 hover:bg-primary hover:text-white transition-colors duration-300"
 				>
 					<Shield size={20} className="mr-3" />
 					Explore Security

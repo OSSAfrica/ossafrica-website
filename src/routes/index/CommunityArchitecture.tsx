@@ -58,7 +58,7 @@ const ARCHITECTURE_DATA = [
 
 export default function CommunityArchitecture() {
 	return (
-		<section className="bg-secondary py-24 text-white overflow-hidden">
+		<section className="bg-secondary py-16 md:py-24 text-white overflow-hidden">
 			<Container>
 				{/* Header Section */}
 				<div className="flex flex-col gap-6 mb-16 max-w-3xl">
@@ -89,7 +89,7 @@ export default function CommunityArchitecture() {
 								return (
 									<div
 										key={card.id}
-										className={`bg-white p-8 lg:p-13 flex flex-col relative overflow-hidden group ${flexClass}`}
+										className={`bg-white p-6 md:p-10 lg:p-12 flex flex-col relative overflow-hidden group ${flexClass}`}
 									>
 										{/* Background Large Icon - using the absolute positioning and low opacity */}
 										<Icon className="size-30 text-primary/10 absolute top-5 right-0 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
@@ -99,7 +99,7 @@ export default function CommunityArchitecture() {
 											<Icon className="text-primary size-7" />
 										</div>
 
-										<h3 className="text-dirt-color font-ibm-plex-mono font-semibold text-xl mb-2 relative z-10">
+										<h3 className="text-dirt-color font-ibm-plex-mono font-semibold text-lg md:text-xl lg:text-2xl mb-2 relative z-10">
 											{title}
 										</h3>
 										<p className="text-text-primary font-inter mb-6 relative z-10">

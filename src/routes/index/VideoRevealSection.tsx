@@ -119,7 +119,7 @@ export default function VideoRevealSection({
 								{/* Content Overlay (Title + Play Button) */}
 								<div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center px-4 max-w-4xl mx-auto">
 									<h2
-										className="font-ibm-plex-mono text-3xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight"
+										className="font-ibm-plex-mono text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight"
 										style={{
 											textShadow:
 												"0 4px 12px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 0, 0, 0.5)",
