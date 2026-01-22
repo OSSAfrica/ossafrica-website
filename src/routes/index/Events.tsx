@@ -115,7 +115,7 @@ function EventCard({ event }: { event: Event }) {
 					<MapPin size={16} className="text-primary" />
 					<span className="font-medium">{event.venue}</span>
 				</div>
-				<h3 className="text-white font-ibm-plex-mono text-2xl font-bold leading-tight mb-8">
+				<h3 className="text-white font-ibm-plex-mono text-xl md:text-2xl font-bold leading-tight mb-8">
 					{event.title}
 				</h3>
 				<Link

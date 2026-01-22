@@ -62,7 +62,7 @@ function ProjectCard({ project }: { project: Project }) {
 				<Settings className="text-[#D47E53]" size={32} />
 			</div>
 			<div className="space-y-4">
-				<h3 className="font-ibm-plex-mono text-2xl font-bold text-dirt-color">
+				<h3 className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color">
 					{project.title}
 				</h3>
 				<p className="text-[#666666] font-inter text-base leading-relaxed">
@@ -87,14 +87,14 @@ export default function Projects() {
 	const [api, setApi] = React.useState<CarouselApi>();
 
 	return (
-		<div className="bg-background shadow-2xl relative z-10 py-10 pb-30 overflow-hidden">
+		<div className="bg-background shadow-2xl relative z-10 py-12 md:py-16 pb-20 md:pb-32 overflow-hidden">
 			{/* Diagonal Background Decoration */}
-		<div className="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
-						<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-ring/15 blur-[120px] -rotate-12 rounded-full" />
-					</div>
+			<div className="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
+				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-ring/15 blur-[120px] -rotate-12 rounded-full" />
+			</div>
 
 			<Container>
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight text-dirt-color mt-20">
+				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight text-dirt-color mt-12 md:mt-20">
 					<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
 						Open Source
 					</span>{" "}
