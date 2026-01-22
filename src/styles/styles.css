@@ -74,7 +74,7 @@ code {
 @theme {
 	--font-ibm-plex-mono: "IBM Plex Mono", monospace;
 	--font-inter: "Inter", sans-serif;
-	--max-width-container-wide: 90rem;
+	--max-width-container-wide: 100rem;
 
 	--animate-progress: progress 12s linear forwards;
 
