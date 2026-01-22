@@ -6,6 +6,7 @@ import PartnersCollaborators from "@/routes/index/PartnersCollaborators";
 import WhatWeAre from "@/routes/index/WhatWeAre";
 import VideoRevealSection from "@/routes/index/VideoRevealSection";
 import CommunityArchitecture from "@/routes/index/CommunityArchitecture";
+import Projects from "@/routes/index/Projects";
 
 export const Route = createFileRoute("/")({
 	component: Homepage,
@@ -43,6 +44,7 @@ export default function Homepage() {
 			</div>
 			<VideoRevealSection />
 			<CommunityArchitecture />
+			<Projects />
 		</>
 	);
 }
