@@ -92,8 +92,8 @@ export default function Projects() {
 				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight text-dirt-color mt-20 bg-background">
 					<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">Open Source</span> Projects
 				</h2>
-				<div className="flex items-center justify-between mt-5">
-					<p className="text-text-primary font-inter text-lg">
+				<div className="flex flex-col gap-2 items-start justify-between md:flex-row lg:items-center mt-5">
+					<p className="text-text-primary font-inter text-lg md:max-w-[60%]">
 						Some ongoing open source project our community is actively working
 						on.
 					</p>
@@ -105,7 +105,7 @@ export default function Projects() {
 						<ArrowUpRight size={20} />
 					</Link>
 				</div>
-				<div className="flex justify-end mt-4 gap-2">
+				<div className="flex justify-end mt-10 gap-2 mb-20">
 					<Button
 						variant="ghost"
 						size="icon"
