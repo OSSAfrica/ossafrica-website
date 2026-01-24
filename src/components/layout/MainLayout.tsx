@@ -2,6 +2,7 @@ import { Outlet } from "@tanstack/react-router";
 import Header from "@/components/layout/Header";
 import Container from "@/components/primitives/Container";
 import Footer from "@/components/layout/Footer";
+import DevelopmentBanner from "@/components/layout/DevelopmentBanner";
 import { useEffect, useState } from "react";
 
 export default function MainLayout() {
@@ -32,6 +33,7 @@ export default function MainLayout() {
 
 	return (
 		<div className="">
+			<DevelopmentBanner />
 			<div
 				className={`sticky top-0 z-50 pt-3 pb-3 border-b border-border/10 bg-background transition-transform duration-300 ease-in-out ${
 					isHeaderVisible ? "translate-y-0" : "-translate-y-full"
