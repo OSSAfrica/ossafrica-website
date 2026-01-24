@@ -6,6 +6,7 @@ import {
 	BsYoutube,
 	BsInstagram,
 	BsTiktok,
+	BsDiscord,
 } from "react-icons/bs";
 import ossAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
 import Container from "@/components/primitives/Container";
@@ -141,6 +142,14 @@ export default function Footer() {
 						Site Developed with Caution by OSSAfrica
 					</p>
 					<div className="flex items-center gap-6 text-white/60">
+						<a
+							href="https://discord.gg/xKaFkRGvxq"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="hover:text-white transition-colors"
+						>
+							<BsDiscord className="w-5 h-5" />
+						</a>
 						<a
 							href="https://x.com/ossafrica_org"
 							target="_blank"
