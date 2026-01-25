@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Home } from "lucide-react";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
 
-export const Route = createFileRoute("/$404")({
+export const Route = createFileRoute("/$")({
 	component: NotFound,
 });
 
