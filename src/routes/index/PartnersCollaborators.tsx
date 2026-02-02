@@ -1,34 +1,18 @@
 import AutoScroll from "embla-carousel-auto-scroll";
-import claudeLogo from "@/assets/partners/claude.png";
-import googleLogo from "@/assets/partners/google.png";
-import microsoftLogo from "@/assets/partners/microsoft.png";
-import openaiLogo from "@/assets/partners/openai.png";
-import openssfLogo from "@/assets/partners/openssf.png";
 import Container from "@/components/primitives/Container";
 import {
 	Carousel,
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
-
-interface Partner {
-	id: string;
-	name: string;
-	logo: string;
-}
+import { usePartners } from "@/hooks/usePartners";
 
 export default function PartnersCollaborators() {
-	// TODO: Replace with API call
-	const partners: Partner[] = [
-		{ id: "1", name: "Claude", logo: claudeLogo },
-		{ id: "2", name: "Google", logo: googleLogo },
-		{ id: "3", name: "Microsoft", logo: microsoftLogo },
-		{ id: "4", name: "OpenAI", logo: openaiLogo },
-		{ id: "5", name: "OpenSSF", logo: openssfLogo },
-		{ id: "6", name: "OpenSSF", logo: openssfLogo },
-		{ id: "7", name: "OpenSSF", logo: openssfLogo },
-		{ id: "8", name: "OpenSSF", logo: openssfLogo },
-	];
+	const { data, isLoading } = usePartners();
+	const partners = data?.data || [];
+
+	if (isLoading) return null; // Or a loading skeleton
+	if (!partners.length) return null;
 
 	return (
 		<section className="py-12 md:py-16 pb-16 md:pb-24">
@@ -60,13 +44,18 @@ export default function PartnersCollaborators() {
 							key={partner.id}
 							className="basis-1/2 md:basis-1/4 lg:basis-1/6 pl-10"
 						>
-							<div className="flex justify-center items-center h-20 grayscale brightness-70 hover:grayscale-0 hover:brightness-100 transition-all duration-300">
+							<a
+								href={partner.attributes.website_url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="flex justify-center items-center h-20 grayscale brightness-70 hover:grayscale-0 hover:brightness-100 transition-all duration-300"
+							>
 								<img
-									src={partner.logo}
-									alt={`${partner.name} logo`}
+									src={partner.attributes.logo}
+									alt={`${partner.attributes.name} logo`}
 									className="max-h-full max-w-full object-contain"
 								/>
-							</div>
+							</a>
 						</CarouselItem>
 					))}
 				</CarouselContent>
