@@ -45,9 +45,11 @@ jobs:
       - name: Lint Code
         run: pnpm lint
 
+      - name: Create .env file
+        run: |
+          echo "${{ secrets.VITE_API_BASE_URL }}" > .env
+
       - name: Build Project
-        env:
-          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
         run: pnpm build
 
       - name: Upload Build Artifacts
