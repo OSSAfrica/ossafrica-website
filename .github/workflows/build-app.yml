@@ -16,6 +16,10 @@ on:
         required: false
         type: boolean
         default: false
+    secrets:
+      VITE_API_BASE_URL:
+        required: true
+        description: 'Base URL for API requests'
 
 jobs:
   build:
@@ -42,6 +46,8 @@ jobs:
         run: pnpm lint
 
       - name: Build Project
+        env:
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
         run: pnpm build
 
       - name: Upload Build Artifacts
