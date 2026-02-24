@@ -4,6 +4,7 @@ import Container from "@/components/primitives/Container";
 import Footer from "@/components/layout/Footer";
 import DevelopmentBanner from "@/components/layout/DevelopmentBanner";
 import { useEffect, useState } from "react";
+import Contributors from "@/routes/index/Contributors";
 
 export default function MainLayout() {
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
