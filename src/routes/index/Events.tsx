@@ -22,7 +22,7 @@ const EVENTS_DATA: Event[] = [
 	{
 		id: "1",
 		title: "Open Source Foundation Conference",
-		date: "March 15, 2026",
+		date: "Mar 15, 2026",
 		time: "10:00 AM WAT",
 		venue: "Kigali Convention Centre, Rwanda",
 		status: "Upcoming",
@@ -31,7 +31,7 @@ const EVENTS_DATA: Event[] = [
 	{
 		id: "2",
 		title: "Security Africa Meetup 2026",
-		date: "January 22, 2026",
+		date: "Jan 22, 2026",
 		time: "2:00 PM WAT",
 		venue: "Lagos Tech Hub, Nigeria",
 		status: "Ongoing",
@@ -40,7 +40,7 @@ const EVENTS_DATA: Event[] = [
 	{
 		id: "3",
 		title: "African Open Source Summit",
-		date: "December 10, 2025",
+		date: "Dec 10, 2025",
 		time: "9:00 AM WAT",
 		venue: "Museum of Science, Nairobi",
 		status: "Past",
@@ -49,7 +49,7 @@ const EVENTS_DATA: Event[] = [
 	{
 		id: "4",
 		title: "Cyber Security Workshop",
-		date: "April 05, 2026",
+		date: "Apr 05, 2026",
 		time: "11:30 AM WAT",
 		venue: "Cape Town Innovation Lab, SA",
 		status: "Upcoming",
@@ -70,9 +70,9 @@ const getStatusColor = (status: EventStatus) => {
 	}
 };
 
-function EventCard({ event }: { event: Event }) {
+function EventCard({ event, className }: { event: Event; className?: string }) {
 	return (
-		<div className="relative group overflow-hidden h-[450px] border border-white/5">
+		<div className={cn("relative group overflow-hidden border border-white/5 min-h-[350px] md:min-h-[400px]", className)}>
 			<img
 				src={event.image}
 				alt={event.title}
@@ -82,7 +82,7 @@ function EventCard({ event }: { event: Event }) {
 			<div className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-black/70 to-transparent pointer-events-none" />
 
 			{/* Top Details (Status & Date) */}
-			<div className="absolute top-6 left-6 right-6 flex justify-between items-start z-20">
+			<div className="absolute top-5 left-5 right-5 md:top-6 md:left-6 md:right-6 flex justify-between items-start z-20">
 				<div className="flex items-center gap-2">
 					<span
 						className={cn(
@@ -100,27 +100,27 @@ function EventCard({ event }: { event: Event }) {
 					</span>
 				</div>
 				<div className="text-white text-right">
-					<p className="font-ibm-plex-mono text-lg leading-none font-bold">
+					<p className="font-ibm-plex-mono text-base md:text-lg leading-none font-bold">
 						{event.date}
 					</p>
-					<p className="font-inter text-sm opacity-70 mt-1.5 uppercase tracking-wider font-medium">
+					<p className="font-inter text-xs md:text-sm opacity-70 mt-1.5 uppercase tracking-wider font-medium">
 						{event.time}
 					</p>
 				</div>
 			</div>
 
 			{/* Bottom Content */}
-			<div className="absolute bottom-8 left-8 right-8 z-20">
-				<div className="flex items-center gap-1.5 text-white/80 text-sm mb-3 font-inter">
+			<div className="absolute bottom-5 left-5 right-5 md:bottom-6 md:left-6 md:right-6 z-20">
+				<div className="flex items-center gap-1.5 text-white/80 text-xs md:text-sm mb-2 font-inter">
 					<MapPin size={16} className="text-primary" />
 					<span className="font-medium">{event.venue}</span>
 				</div>
-				<h3 className="text-white font-ibm-plex-mono text-xl md:text-2xl font-bold leading-tight mb-8">
+				<h3 className="text-white font-ibm-plex-mono text-lg md:text-xl font-bold leading-tight mb-5 md:mb-6">
 					{event.title}
 				</h3>
 				<Link
 					to="/"
-					className="bg-white text-dirt-color px-6 py-3 text-sm font-bold font-ibm-plex-mono flex items-center gap-2 hover:bg-dirt-color hover:text-white transition-all duration-300 rounded-none w-fit"
+					className="bg-white text-dirt-color px-5 py-2.5 text-sm font-bold font-ibm-plex-mono flex items-center gap-2 hover:bg-dirt-color hover:text-white transition-all duration-300 rounded-none w-fit"
 				>
 					VIEW EVENT <ArrowUpRight size={18} />
 				</Link>
@@ -155,9 +155,13 @@ export default function Events() {
 					</Link>
 				</div>
 
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
 					{EVENTS_DATA.map((event) => (
-						<EventCard key={event.id} event={event} />
+						<EventCard
+							key={event.id}
+							event={event}
+							className="col-span-1"
+						/>
 					))}
 				</div>
 			</Container>
