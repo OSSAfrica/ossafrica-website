@@ -31,7 +31,7 @@ export default function PageHeader({ title, className }: PageHeaderProps) {
 			/>
 
 			<Container className="relative z-10">
-				<h1 className="text-6xl md:text-8xl font-ibm-plex-mono font-medium">
+				<h1 className="text-4xl md:text-6xl font-ibm-plex-mono font-medium">
 					{title}
 				</h1>
 			</Container>
