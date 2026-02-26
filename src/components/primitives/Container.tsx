@@ -1,3 +1,15 @@
-export default function Container({ children }: { children: React.ReactNode }) {
-	return <div className="mx-auto max-w-container-wide px-6">{children}</div>;
+import { cn } from "@/lib/utils";
+
+export default function Container({
+	children,
+	className,
+}: {
+	children: React.ReactNode;
+	className?: string;
+}) {
+	return (
+		<div className={cn("mx-auto max-w-container-wide px-6", className)}>
+			{children}
+		</div>
+	);
 }
