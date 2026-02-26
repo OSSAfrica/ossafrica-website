@@ -72,7 +72,12 @@ const getStatusColor = (status: EventStatus) => {
 
 function EventCard({ event, className }: { event: Event; className?: string }) {
 	return (
-		<div className={cn("relative group overflow-hidden border border-white/5 min-h-[350px] md:min-h-[400px]", className)}>
+		<div
+			className={cn(
+				"relative group overflow-hidden border border-white/5 min-h-[350px] md:min-h-[400px]",
+				className,
+			)}
+		>
 			<img
 				src={event.image}
 				alt={event.title}
@@ -157,11 +162,7 @@ export default function Events() {
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
 					{EVENTS_DATA.map((event) => (
-						<EventCard
-							key={event.id}
-							event={event}
-							className="col-span-1"
-						/>
+						<EventCard key={event.id} event={event} className="col-span-1" />
 					))}
 				</div>
 			</Container>
