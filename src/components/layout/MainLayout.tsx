@@ -35,7 +35,7 @@ export default function MainLayout() {
 		<div className="">
 			<DevelopmentBanner />
 			<div
-				className={`sticky top-0 z-50 pt-3 pb-3 border-b border-border/10 bg-background transition-transform duration-300 ease-in-out ${
+				className={`sticky top-0 z-50 pt-0 pb-0 border-b border-border/10 bg-background transition-transform duration-300 ease-in-out ${
 					isHeaderVisible ? "translate-y-0" : "-translate-y-full"
 				}`}
 			>
