@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import Contributors from "../index/Contributors";
 import PageHeader from "@/components/shared/PageHeader";
 import WhoWeAre from "./-WhoWeAre";
+import MissionVision from "./-MissionVision";
 
 export const Route = createFileRoute("/about-us/")({
 	component: RouteComponent,
@@ -21,6 +22,7 @@ function RouteComponent() {
 				}
 			/>
 			<WhoWeAre />
+			<MissionVision />
 			<Contributors />
 		</div>
 	);

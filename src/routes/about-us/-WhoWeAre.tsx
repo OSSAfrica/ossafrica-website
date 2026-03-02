@@ -14,7 +14,7 @@ export default function WhoWeAre() {
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
 					{/* Left — text content */}
 					<div className="lg:w-1/2 flex flex-col gap-8">
-						<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium text-dirt-color leading-tight">
+						<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium text-dirt-color leading-tight">
 							Who We Are
 						</h2>
 

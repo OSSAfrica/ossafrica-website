@@ -94,7 +94,7 @@ export default function Projects() {
 			</div>
 
 			<Container>
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium leading-tight text-dirt-color mt-12 md:mt-20">
+				<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium leading-tight text-dirt-color mt-12 md:mt-20">
 					<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
 						Open Source
 					</span>{" "}
