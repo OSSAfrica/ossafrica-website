@@ -1,4 +1,5 @@
 import Container from "@/components/primitives/Container";
+import OSSButton from "@/components/primitives/OSSButton";
 import { Button } from "@/components/ui/button";
 import {
 	Carousel,
@@ -6,8 +7,7 @@ import {
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Settings } from "lucide-react";
+import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
 import * as React from "react";
 
 interface Project {
@@ -105,13 +105,12 @@ export default function Projects() {
 						Some ongoing open source project our community is actively working
 						on.
 					</p>
-					<Link
-						to={"/"}
-						className="text-white bg-primary font-bold font-ibm-plex-mono border-primary border px-4 py-2 flex items-center gap-2"
+					<OSSButton
+						to="/"
+						className="text-white bg-primary border-primary border px-4 py-2"
 					>
 						See More
-						<ArrowUpRight size={20} />
-					</Link>
+					</OSSButton>
 				</div>
 				<div className="flex justify-end mt-10 gap-2 mb-20">
 					<Button

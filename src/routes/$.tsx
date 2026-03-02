@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Home } from "lucide-react";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
+import OSSButton from "@/components/primitives/OSSButton";
 
 export const Route = createFileRoute("/$")({
 	component: NotFound,
@@ -32,14 +33,6 @@ export default function NotFound() {
 			<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-warning-500 rounded-full mix-blend-multiply filter blur-[100px] opacity-10 animate-pulse delay-1000" />
 
 			<div className="max-w-3xl w-full text-center relative z-10">
-				{/* Decorative Top Border - African Pattern */}
-				<div className="flex justify-center gap-2 mb-12">
-					<div className="w-3 h-3 bg-primary rotate-45" />
-					<div className="w-3 h-3 bg-secondary rotate-45" />
-					<div className="w-3 h-3 bg-primary rotate-45" />
-					<div className="w-3 h-3 bg-secondary rotate-45" />
-					<div className="w-3 h-3 bg-primary rotate-45" />
-				</div>
 
 				{/* Logo with African-inspired frame */}
 				<div className="flex justify-center mb-12 relative">
@@ -75,38 +68,22 @@ export default function NotFound() {
 
 				{/* Action Buttons with African flair */}
 				<div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-12 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500">
-					<Link
+					<OSSButton
 						to="/"
-						className="group inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 font-ibm-plex-mono text-sm font-medium hover:bg-primary/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/30 relative overflow-hidden"
+						icon={false}
+						className="gap-3 justify-center w-full sm:w-48 bg-primary text-primary-foreground px-8 py-4 text-sm hover:bg-primary/90"
 					>
-						<div className="absolute inset-0 bg-linear-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
 						<Home className="w-5 h-5" />
 						Return Home
-					</Link>
-					<button
-						type="button"
+					</OSSButton>
+					<OSSButton
+						icon={false}
 						onClick={() => window.history.back()}
-						className="group inline-flex items-center gap-3 bg-transparent text-primary px-8 py-4 font-ibm-plex-mono text-sm font-medium border-2 border-primary/40 hover:bg-primary/10 hover:border-primary transition-all duration-300 hover:scale-105 relative overflow-hidden"
+						className="gap-3 justify-center w-full sm:w-48 text-primary px-8 py-4 text-sm border border-primary/40 hover:bg-primary/10 hover:border-primary"
 					>
-						<div className="absolute inset-0 bg-linear-to-r from-transparent via-primary/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
 						<ArrowLeft className="w-5 h-5" />
 						Go Back
-					</button>
-				</div>
-
-				{/* Decorative Bottom Pattern - African Motif */}
-				<div className="pt-16 flex justify-center gap-3 animate-in fade-in duration-700 delay-700">
-					<div className="flex gap-1">
-						<div className="w-2 h-8 bg-primary" />
-						<div className="w-2 h-8 bg-primary/60" />
-						<div className="w-2 h-8 bg-primary/30" />
-					</div>
-					<div className="w-8 h-8 border-2 border-primary rotate-45" />
-					<div className="flex gap-1">
-						<div className="w-2 h-8 bg-primary/30" />
-						<div className="w-2 h-8 bg-primary/60" />
-						<div className="w-2 h-8 bg-primary" />
-					</div>
+					</OSSButton>
 				</div>
 			</div>
 		</div>

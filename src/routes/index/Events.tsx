@@ -1,6 +1,6 @@
 import Container from "@/components/primitives/Container";
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import OSSButton from "@/components/primitives/OSSButton";
+import { MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import eventThumb1 from "@/assets/community/images/image-1.jpg";
 import eventThumb2 from "@/assets/community/images/image-2.jpg";
@@ -123,12 +123,12 @@ function EventCard({ event, className }: { event: Event; className?: string }) {
 				<h3 className="text-white font-ibm-plex-mono text-lg md:text-xl font-bold leading-tight mb-5 md:mb-6">
 					{event.title}
 				</h3>
-				<Link
+				<OSSButton
 					to="/"
-					className="bg-white text-dirt-color px-5 py-2.5 text-sm font-bold font-ibm-plex-mono flex items-center gap-2 hover:bg-dirt-color hover:text-white transition-all duration-300 rounded-none w-fit"
+					className="bg-white text-dirt-color px-5 py-2.5 text-sm hover:bg-dirt-color hover:text-white w-fit"
 				>
-					VIEW EVENT <ArrowUpRight size={18} />
-				</Link>
+					VIEW EVENT
+				</OSSButton>
 			</div>
 		</div>
 	);
@@ -151,13 +151,12 @@ export default function Events() {
 						Ongoing and Upcoming Open Source & Security Events our community is
 						building.
 					</p>
-					<Link
-						to={"/"}
-						className="text-secondary bg-white font-bold font-ibm-plex-mono border-primary border px-4 py-2 flex items-center gap-2 hover:bg-secondary hover:text-white transition-colors"
+					<OSSButton
+						to="/"
+						className="text-secondary bg-white border-primary border px-4 py-2 hover:bg-secondary hover:text-white"
 					>
 						See More
-						<ArrowUpRight size={20} />
-					</Link>
+					</OSSButton>
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
