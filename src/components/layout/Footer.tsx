@@ -17,7 +17,7 @@ export default function Footer() {
 			<Container>
 				{/* Newsletter Section */}
 				<div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-20 gap-8">
-					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium max-w-2xl leading-tight">
+					<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium max-w-2xl leading-tight">
 						Stay in the Loop <br /> with{" "}
 						<span className="bg-footer-ossafrica text-secondary px-2">
 							OSSAfrica

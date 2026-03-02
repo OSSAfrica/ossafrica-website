@@ -61,13 +61,13 @@ export default function CommunityArchitecture() {
 			<Container>
 				{/* Header Section */}
 				<div className="flex flex-col gap-6 mb-16 max-w-3xl">
-					<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight">
+					<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium leading-tight">
 						Architecture of Our <br />
 						<span className="bg-footer-ossafrica text-dirt-color px-3 py-1 inline-block mt-2">
 							Community
 						</span>
 					</h2>
-					<p className="font-inter text-lg opacity-80 leading-relaxed">
+					<p className="font-inter text-lg lg:text-xl opacity-80 leading-relaxed">
 						We are building a decentralised hub where security researchers,
 						developers, and open source enthusiasts converge to solve local
 						problems with global standards.
