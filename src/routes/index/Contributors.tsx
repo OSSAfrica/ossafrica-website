@@ -16,7 +16,7 @@ export default function Contributors() {
 					/>
 
 					{/* Content */}
-					<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium leading-tight text-dirt-color relative z-10">
+					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl font-medium leading-tight text-dirt-color relative z-10">
 						Grow as an Open Source <br />
 						<span className="bg-dirt-color text-white px-2 py-1 mt-2 inline-block">
 							Contributor

@@ -43,7 +43,7 @@ export default function WhatWeAre() {
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start py-12 md:py-20">
 			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl text-dirt-color font-medium mb-2">
+				<h2 className="font-ibm-plex-mono text-4xl md:text-5xl text-dirt-color font-medium mb-2">
 					What is{" "}
 					<span className="inline-block text-white bg-dirt-color px-2 py-0 mt-2">
 						OSSAfrica?

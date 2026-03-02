@@ -61,7 +61,7 @@ export default function CommunityArchitecture() {
 			<Container>
 				{/* Header Section */}
 				<div className="flex flex-col gap-6 mb-16 max-w-3xl">
-					<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium leading-tight">
+					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium leading-tight">
 						Architecture of Our <br />
 						<span className="bg-footer-ossafrica text-dirt-color px-3 py-1 inline-block mt-2">
 							Community

@@ -143,7 +143,7 @@ export default function Events() {
 			</div>
 
 			<Container>
-				<h2 className="font-ibm-plex-mono bg-footer-ossafrica text-secondary px-3 py-1 inline-block mt-2 text-5xl md:text-6xl lg:text-7xl font-medium leading-tight">
+				<h2 className="font-ibm-plex-mono bg-footer-ossafrica text-secondary px-3 py-1 inline-block mt-2 text-4xl md:text-5xl lg:text-6xl font-medium leading-tight">
 					Events
 				</h2>
 				<div className="flex flex-col gap-2 items-start justify-between md:flex-row lg:items-center mt-5 mb-16">
