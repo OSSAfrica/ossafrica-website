@@ -30,9 +30,7 @@ export default function Footer() {
 							placeholder="Enter your email"
 							className="flex-1 bg-transparent border border-white/30 p-4 text-white placeholder:text-white/40 focus:outline-none focus:border-white transition-colors rounded-sm font-ibm-plex-mono"
 						/>
-						<OSSButton
-							className="bg-primary hover:bg-primary/90 text-white px-8 py-4 justify-center shadow-lg whitespace-nowrap cursor-pointer"
-						>
+						<OSSButton className="bg-primary hover:bg-primary/90 text-white px-8 py-4 justify-center shadow-lg whitespace-nowrap cursor-pointer">
 							Subscribe
 						</OSSButton>
 					</div>

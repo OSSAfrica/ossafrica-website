@@ -55,13 +55,7 @@ function NavList() {
  * any CSS stacking context created by transform/transition on ancestor elements
  * (e.g. the sticky header wrapper's `transition-transform` in MainLayout).
  */
-function MobileMenu({
-	open,
-	onClose,
-}: {
-	open: boolean;
-	onClose: () => void;
-}) {
+function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 	const { location } = useRouterState();
 
 	// Close on Escape
@@ -76,8 +70,10 @@ function MobileMenu({
 
 	return createPortal(
 		<div
+			role="dialog"
 			aria-modal={open}
 			aria-hidden={!open}
+			aria-label="Navigation menu"
 			className={`fixed top-0 left-0 right-0 z-[9999] flex flex-col bg-background shadow-2xl font-ibm-plex-mono transition-all duration-300 ease-in-out lg:hidden ${
 				open
 					? "opacity-100 translate-y-0 pointer-events-auto"
@@ -105,7 +101,10 @@ function MobileMenu({
 					{NavLinks.map((item) => {
 						const isActive = location.pathname === item.href;
 						return (
-							<li key={item.name} className="border-b border-border/10 last:border-0">
+							<li
+								key={item.name}
+								className="border-b border-border/10 last:border-0"
+							>
 								<Link
 									to={item.href}
 									onClick={onClose}

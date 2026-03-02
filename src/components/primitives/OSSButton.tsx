@@ -1,6 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type {
+	AnchorHTMLAttributes,
+	ButtonHTMLAttributes,
+	ReactNode,
+} from "react";
 
 type BaseProps = {
 	children: ReactNode;
@@ -59,7 +63,12 @@ export default function OSSButton(props: OSSButtonProps) {
 	if ("to" in rest && rest.to) {
 		const { to, onClick, ...linkRest } = rest as AsLink;
 		return (
-			<Link to={to} onClick={onClick} className={baseClass} {...(linkRest as object)}>
+			<Link
+				to={to}
+				onClick={onClick}
+				className={baseClass}
+				{...(linkRest as object)}
+			>
 				{content}
 			</Link>
 		);
