@@ -33,7 +33,6 @@ export default function NotFound() {
 			<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-warning-500 rounded-full mix-blend-multiply filter blur-[100px] opacity-10 animate-pulse delay-1000" />
 
 			<div className="max-w-3xl w-full text-center relative z-10">
-
 				{/* Logo with African-inspired frame */}
 				<div className="flex justify-center mb-12 relative">
 					<div className="absolute inset-0 bg-linear-to-br from-primary/20 via-transparent to-secondary/20 rounded-full blur-2xl" />
