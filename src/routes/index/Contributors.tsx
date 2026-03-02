@@ -1,6 +1,6 @@
 import Container from "@/components/primitives/Container";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
-import { ArrowUpRight } from "lucide-react";
+import OSSButton from "@/components/primitives/OSSButton";
 
 export default function Contributors() {
 	return (
@@ -26,12 +26,12 @@ export default function Contributors() {
 						Learn, collaborate, contribute and build real-world projects with a
 						supportive African open-source community
 					</p>
-					<a
+					<OSSButton
 						href="/"
-						className="flex items-center gap-2 mt-10 md:mt-16 font-ibm-plex-mono font-bold bg-primary text-white w-fit py-3 px-6 hover:bg-dirt-color transition-colors relative z-10"
+						className="mt-10 md:mt-16 bg-primary text-white w-fit py-3 px-6 hover:bg-dirt-color relative z-10"
 					>
-						Join Our Network <ArrowUpRight size={20} />
-					</a>
+						Join Our Network
+					</OSSButton>
 				</div>
 			</Container>
 		</section>

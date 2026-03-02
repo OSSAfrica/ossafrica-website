@@ -1,4 +1,5 @@
 import { Shield } from "lucide-react";
+import OSSButton from "@/components/primitives/OSSButton";
 
 export default function HeroSection() {
 	return (
@@ -21,19 +22,21 @@ export default function HeroSection() {
 				infrastructure.
 			</p>
 			<div className="flex gap-4 w-fit flex-col sm:flex-row">
-				<a
+				<OSSButton
 					href="/"
-					className="bg-primary text-primary-foreground px-4 py-3 md:py-4 text-sm md:text-base font-bold hover:bg-dirt-color transition-colors duration-300"
+					icon={false}
+					className="bg-primary text-primary-foreground px-4 py-3 md:py-4 text-sm md:text-base hover:bg-dirt-color"
 				>
 					Start Contributing
-				</a>
-				<a
+				</OSSButton>
+				<OSSButton
 					href="/"
-					className="flex items-center px-4 py-3 md:py-4 text-sm md:text-base font-bold bg-white outline-muted outline-1 hover:bg-primary hover:text-white transition-colors duration-300"
+					icon={false}
+					className="px-4 py-3 md:py-4 text-sm md:text-base bg-white outline-muted outline-1 hover:bg-primary hover:text-white"
 				>
 					<Shield size={20} className="mr-3" />
 					Explore Security
-				</a>
+				</OSSButton>
 			</div>
 		</section>
 	);

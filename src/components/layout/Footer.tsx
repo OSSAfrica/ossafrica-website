@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import OSSButton from "@/components/primitives/OSSButton";
 import {
 	BsTwitterX,
 	BsGithub,
@@ -30,13 +30,11 @@ export default function Footer() {
 							placeholder="Enter your email"
 							className="flex-1 bg-transparent border border-white/30 p-4 text-white placeholder:text-white/40 focus:outline-none focus:border-white transition-colors rounded-sm font-ibm-plex-mono"
 						/>
-						<button
-							type="button"
-							className="bg-primary hover:bg-primary/90 text-white px-8 py-4 font-ibm-plex-mono font-medium flex items-center justify-center gap-2 transition-colors rounded-sm shadow-lg whitespace-nowrap cursor-pointer"
+						<OSSButton
+							className="bg-primary hover:bg-primary/90 text-white px-8 py-4 justify-center shadow-lg whitespace-nowrap cursor-pointer"
 						>
 							Subscribe
-							<ArrowUpRight className="w-5 h-5" />
-						</button>
+						</OSSButton>
 					</div>
 				</div>
 
@@ -56,13 +54,12 @@ export default function Footer() {
 						<p className="font-inter text-white/80 leading-relaxed">
 							Building a Secure and Open Future for Africa.
 						</p>
-						<button
-							type="button"
-							className="bg-primary hover:bg-primary/90 text-white px-8 py-4 font-ibm-plex-mono font-medium flex items-center gap-2 transition-colors rounded-sm shadow-lg w-fit mt-4 cursor-pointer"
+						<OSSButton
+							href="/"
+							className="bg-primary hover:bg-primary/90 text-white px-8 py-4 shadow-lg w-fit mt-4 cursor-pointer"
 						>
 							Join Our Network
-							<ArrowUpRight className="w-5 h-5" />
-						</button>
+						</OSSButton>
 					</div>
 
 					{/* Links Columns Wrapper */}

@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import transparentLogo from "@/assets/images/logo-transparent.png";
+import OSSButton from "@/components/primitives/OSSButton";
 
 const NavLinks = [
 	{ name: "About Us", href: "/about-us" },
@@ -14,13 +15,13 @@ const NavLinks = [
 
 function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 	return (
-		<a
+		<OSSButton
 			href="/"
 			onClick={onClick}
-			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary inline-flex items-center gap-2 hover:bg-primary/20 transition-colors font-ibm-plex-mono text-sm"
+			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary hover:bg-primary/20 text-sm"
 		>
-			Join Our Network <ArrowUpRight size={14} />
-		</a>
+			Join Our Network
+		</OSSButton>
 	);
 }
 

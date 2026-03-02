@@ -1,6 +1,5 @@
 import Container from "@/components/primitives/Container";
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import OSSButton from "@/components/primitives/OSSButton";
 import { FaCalendarDays, FaCodePullRequest } from "react-icons/fa6";
 import { IoShieldSharp } from "react-icons/io5";
 import { BsPeopleFill } from "react-icons/bs";
@@ -108,13 +107,12 @@ export default function CommunityArchitecture() {
 
 										{/* Conditional Link Rendering - only show if the link object exists */}
 										{link && (
-											<Link
+											<OSSButton
 												to={link.to}
-												className="text-primary font-bold font-ibm-plex-mono border-primary border px-4 py-2 mt-auto flex items-center gap-2 w-fit relative z-10 hover:bg-primary hover:text-white transition-colors"
+												className="text-primary font-ibm-plex-mono border-primary border px-4 py-2 mt-auto w-fit relative z-10 hover:bg-primary hover:text-white"
 											>
 												{link.text}
-												<ArrowUpRight size={20} />
-											</Link>
+											</OSSButton>
 										)}
 									</div>
 								);
