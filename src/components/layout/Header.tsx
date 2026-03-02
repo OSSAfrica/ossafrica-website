@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import transparentLogo from "@/assets/images/logo-transparent.png";
 
 const NavLinks = [
@@ -16,7 +17,7 @@ function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 		<a
 			href="/"
 			onClick={onClick}
-			className="bg-primary/10 text-primary px-4 py-2 outline outline-primary inline-flex items-center gap-2 hover:bg-primary/20 transition-colors"
+			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary inline-flex items-center gap-2 hover:bg-primary/20 transition-colors font-ibm-plex-mono text-sm"
 		>
 			Join Our Network <ArrowUpRight size={14} />
 		</a>
@@ -48,6 +49,11 @@ function NavList() {
 	);
 }
 
+/**
+ * Rendered via React Portal directly into document.body so it escapes
+ * any CSS stacking context created by transform/transition on ancestor elements
+ * (e.g. the sticky header wrapper's `transition-transform` in MainLayout).
+ */
 function MobileMenu({
 	open,
 	onClose,
@@ -56,81 +62,75 @@ function MobileMenu({
 	onClose: () => void;
 }) {
 	const { location } = useRouterState();
-	const menuRef = useRef<HTMLDivElement>(null);
 
-	// Lock scroll
-	useEffect(() => {
-		document.body.style.overflow = open ? "hidden" : "";
-		return () => {
-			document.body.style.overflow = "";
-		};
-	}, [open]);
-
-	// Close on outside click
+	// Close on Escape
 	useEffect(() => {
 		if (!open) return;
-		const handler = (e: MouseEvent) => {
-			if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-				onClose();
-			}
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === "Escape") onClose();
 		};
-		document.addEventListener("mousedown", handler);
-		return () => document.removeEventListener("mousedown", handler);
+		document.addEventListener("keydown", onKey);
+		return () => document.removeEventListener("keydown", onKey);
 	}, [open, onClose]);
 
-	return (
-		<>
-			{/* Backdrop */}
-			<div
-				aria-hidden="true"
-				onClick={onClose}
-				className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
-					open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-				}`}
-			/>
-
-			{/* Dropdown panel */}
-			<div
-				ref={menuRef}
-				className={`
-					absolute left-0 right-0 top-full z-50
-					bg-background border-b border-border/20 shadow-2xl
-					overflow-hidden transition-all duration-300 ease-in-out
-					lg:hidden
-					${open ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}
-				`}
-			>
-				<nav className="px-6 py-2">
-					<ul>
-						{NavLinks.map((item) => {
-							const isActive = location.pathname === item.href;
-							return (
-								<li key={item.name} className="border-b border-border/10 last:border-0">
-									<Link
-										to={item.href}
-										onClick={onClose}
-										className={`flex items-center justify-between py-4 text-[15px] font-medium transition-colors duration-150 ${
-											isActive
-												? "text-primary"
-												: "text-nav-text hover:text-primary"
-										}`}
-									>
-										{item.name}
-										{isActive && (
-											<span className="h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-										)}
-									</Link>
-								</li>
-							);
-						})}
-					</ul>
-				</nav>
-
-				<div className="px-6 pb-6 pt-3">
-					<JoinOurNetwork onClick={onClose} />
-				</div>
+	return createPortal(
+		<div
+			aria-modal={open}
+			aria-hidden={!open}
+			className={`fixed top-0 left-0 right-0 z-[9999] flex flex-col bg-background shadow-2xl font-ibm-plex-mono transition-all duration-300 ease-in-out lg:hidden ${
+				open
+					? "opacity-100 translate-y-0 pointer-events-auto"
+					: "opacity-0 -translate-y-2 pointer-events-none"
+			}`}
+		>
+			{/* Header row — mirrors the real header */}
+			<div className="flex items-center justify-between px-6 h-20 border-b border-border/15 shrink-0">
+				<Link to="/" onClick={onClose} className="shrink-0">
+					<img src={transparentLogo} alt="OSSAfrica logo" width="100px" />
+				</Link>
+				<button
+					type="button"
+					onClick={onClose}
+					aria-label="Close menu"
+					className="p-2 rounded-md hover:bg-primary/10 transition-colors duration-200"
+				>
+					<X size={24} className="text-primary" />
+				</button>
 			</div>
-		</>
+
+			{/* Nav links */}
+			<nav className="flex-1 overflow-y-auto">
+				<ul className="px-6">
+					{NavLinks.map((item) => {
+						const isActive = location.pathname === item.href;
+						return (
+							<li key={item.name} className="border-b border-border/10 last:border-0">
+								<Link
+									to={item.href}
+									onClick={onClose}
+									className={`flex items-center justify-between py-5 text-sm tracking-wide transition-colors duration-150 ${
+										isActive
+											? "text-primary"
+											: "text-nav-text hover:text-primary"
+									}`}
+								>
+									<span>{item.name}</span>
+									{isActive && (
+										<span className="h-2 w-2 rounded-full bg-primary shrink-0" />
+									)}
+								</Link>
+							</li>
+						);
+					})}
+				</ul>
+			</nav>
+
+			{/* CTA */}
+			<div className="px-6 pb-8 pt-4 border-t border-border/10 shrink-0">
+				<JoinOurNetwork onClick={onClose} />
+			</div>
+		</div>,
+		document.body,
 	);
 }
 
@@ -141,11 +141,7 @@ export default function Header() {
 		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono relative z-50 h-20">
 			{/* Logo */}
 			<Link to="/" className="shrink-0">
-				<img
-					src={transparentLogo}
-					alt="OSSAfrica logo"
-					width="100px"
-				/>
+				<img src={transparentLogo} alt="OSSAfrica logo" width="100px" />
 			</Link>
 
 			{/* Desktop nav */}
@@ -158,23 +154,17 @@ export default function Header() {
 				<JoinOurNetwork />
 			</div>
 
-			{/* Mobile hamburger */}
+			{/* Hamburger */}
 			<button
 				type="button"
-				onClick={() => setOpen((v) => !v)}
-				aria-label={open ? "Close menu" : "Open menu"}
+				onClick={() => setOpen(true)}
+				aria-label="Open menu"
 				aria-expanded={open}
-				aria-controls="mobile-menu"
 				className="lg:hidden ml-auto p-2 rounded-md hover:bg-primary/10 transition-colors duration-200"
 			>
-				{open ? (
-					<X size={26} className="text-primary" />
-				) : (
-					<Menu size={26} className="text-primary" />
-				)}
+				<Menu size={26} className="text-primary" />
 			</button>
 
-			{/* Mobile dropdown */}
 			<MobileMenu open={open} onClose={() => setOpen(false)} />
 		</header>
 	);
