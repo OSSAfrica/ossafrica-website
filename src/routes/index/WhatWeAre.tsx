@@ -43,7 +43,7 @@ export default function WhatWeAre() {
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start py-12 md:py-20">
 			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl text-dirt-color font-medium mb-2">
+				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl text-dirt-color font-medium mb-2">
 					What is{" "}
 					<span className="inline-block text-white bg-dirt-color px-2 py-0 mt-2">
 						OSSAfrica?
@@ -66,7 +66,7 @@ export default function WhatWeAre() {
 								{item.title}
 							</h3>
 							<div
-								className={`font-inter text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
+								className={`font-inter text-base lg:text-lg text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
 									activeItem === index
 										? "max-h-[500px] opacity-100 pb-4"
 										: "max-h-0 opacity-0"

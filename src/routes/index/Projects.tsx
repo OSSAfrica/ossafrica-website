@@ -94,14 +94,14 @@ export default function Projects() {
 			</div>
 
 			<Container>
-				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl font-medium leading-tight text-dirt-color mt-12 md:mt-20">
+				<h2 className="font-ibm-plex-mono text-5xl md:text-6xl lg:text-7xl font-medium leading-tight text-dirt-color mt-12 md:mt-20">
 					<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
 						Open Source
 					</span>{" "}
 					Projects
 				</h2>
 				<div className="flex flex-col gap-2 items-start justify-between md:flex-row lg:items-center mt-5">
-					<p className="text-text-primary font-inter text-lg md:max-w-[60%]">
+					<p className="text-text-primary font-inter text-lg lg:text-xl md:max-w-[60%]">
 						Some ongoing open source project our community is actively working
 						on.
 					</p>
