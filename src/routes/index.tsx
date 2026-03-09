@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo.png";
 import Container from "@/components/primitives/Container";
+import CommunityArchitecture from "@/routes/index/CommunityArchitecture";
+import Contributors from "@/routes/index/Contributors";
+import Events from "@/routes/index/Events";
 import HeroSection from "@/routes/index/HeroSection";
 import PartnersCollaborators from "@/routes/index/PartnersCollaborators";
-import WhatWeAre from "@/routes/index/WhatWeAre";
-import VideoRevealSection from "@/routes/index/VideoRevealSection";
-import CommunityArchitecture from "@/routes/index/CommunityArchitecture";
 import Projects from "@/routes/index/Projects";
-import Events from "@/routes/index/Events";
-import Contributors from "@/routes/index/Contributors";
+import VideoRevealSection from "@/routes/index/VideoRevealSection";
+import WhatWeAre from "@/routes/index/WhatWeAre";
 
 export const Route = createFileRoute("/")({
 	component: Homepage,

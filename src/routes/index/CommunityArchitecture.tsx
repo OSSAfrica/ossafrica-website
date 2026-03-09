@@ -1,8 +1,8 @@
-import Container from "@/components/primitives/Container";
-import OSSButton from "@/components/primitives/OSSButton";
+import { BsPeopleFill } from "react-icons/bs";
 import { FaCalendarDays, FaCodePullRequest } from "react-icons/fa6";
 import { IoShieldSharp } from "react-icons/io5";
-import { BsPeopleFill } from "react-icons/bs";
+import Container from "@/components/primitives/Container";
+import OSSButton from "@/components/primitives/OSSButton";
 
 // 1. Define the Data Object
 // We organize the cards into Rows to maintain the specific Flex layout

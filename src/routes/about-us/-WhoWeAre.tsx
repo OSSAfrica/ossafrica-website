@@ -1,8 +1,8 @@
-import communityImage2 from "@/assets/community/images/image-2.jpg";
-import OSSButton from "@/components/primitives/OSSButton";
-import Container from "@/components/primitives/Container";
 import { Play } from "lucide-react";
 import { useState } from "react";
+import communityImage2 from "@/assets/community/images/image-2.jpg";
+import Container from "@/components/primitives/Container";
+import OSSButton from "@/components/primitives/OSSButton";
 
 export default function WhoWeAre() {
 	const [isPlaying, setIsPlaying] = useState(false);

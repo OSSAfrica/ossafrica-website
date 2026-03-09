@@ -1,9 +1,9 @@
 import { Outlet } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import DevelopmentBanner from "@/components/layout/DevelopmentBanner";
+import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Container from "@/components/primitives/Container";
-import Footer from "@/components/layout/Footer";
-import DevelopmentBanner from "@/components/layout/DevelopmentBanner";
-import { useEffect, useState } from "react";
 
 export default function MainLayout() {
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);

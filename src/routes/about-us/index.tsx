@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Contributors from "../index/Contributors";
 import PageHeader from "@/components/shared/PageHeader";
-import WhoWeAre from "./-WhoWeAre";
+import Contributors from "../index/Contributors";
 import MissionVision from "./-MissionVision";
+import WhoWeAre from "./-WhoWeAre";
 
 export const Route = createFileRoute("/about-us/")({
 	component: RouteComponent,

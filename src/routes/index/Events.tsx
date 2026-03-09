@@ -1,10 +1,10 @@
-import Container from "@/components/primitives/Container";
-import OSSButton from "@/components/primitives/OSSButton";
 import { MapPin } from "lucide-react";
-import { cn } from "@/lib/utils";
 import eventThumb1 from "@/assets/community/images/image-1.jpg";
 import eventThumb2 from "@/assets/community/images/image-2.jpg";
 import eventThumb3 from "@/assets/community/images/image-3.jpg";
+import Container from "@/components/primitives/Container";
+import OSSButton from "@/components/primitives/OSSButton";
+import { cn } from "@/lib/utils";
 
 type EventStatus = "Upcoming" | "Ongoing" | "Past";
 

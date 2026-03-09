@@ -1,15 +1,15 @@
-import OSSButton from "@/components/primitives/OSSButton";
 import {
-	BsTwitterX,
-	BsGithub,
-	BsLinkedin,
-	BsYoutube,
-	BsInstagram,
-	BsTiktok,
 	BsDiscord,
+	BsGithub,
+	BsInstagram,
+	BsLinkedin,
+	BsTiktok,
+	BsTwitterX,
+	BsYoutube,
 } from "react-icons/bs";
 import ossAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
 import Container from "@/components/primitives/Container";
+import OSSButton from "@/components/primitives/OSSButton";
 
 export default function Footer() {
 	return (

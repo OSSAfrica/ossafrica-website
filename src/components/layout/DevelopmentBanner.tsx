@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function DevelopmentBanner() {
 	const [isVisible, setIsVisible] = useState(true);
