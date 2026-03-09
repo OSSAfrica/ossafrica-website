@@ -1,6 +1,6 @@
-import { Play, X } from "lucide-react";
-import { useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { Play, X } from "lucide-react";
+import { useRef, useState } from "react";
 
 interface VideoData {
 	videoId: string;

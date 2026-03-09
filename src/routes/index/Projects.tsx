@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
+import * as React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import { Button } from "@/components/ui/button";
@@ -7,8 +9,6 @@ import {
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
-import * as React from "react";
 
 interface Project {
 	title: string;
