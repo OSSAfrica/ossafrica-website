@@ -16,7 +16,7 @@ const NavLinks = [
 function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 	return (
 		<OSSButton
-			href="/"
+			href="https://discord.gg/PfqjfXxYzh"
 			onClick={onClick}
 			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary hover:bg-primary/20 text-sm"
 		>

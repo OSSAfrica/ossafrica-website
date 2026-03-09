@@ -11,11 +11,7 @@ export default function MissionVision() {
 							Our Mission
 						</h2>
 						<p className="font-inter text-base md:text-lg lg:text-xl text-text-primary leading-relaxed">
-							We are dedicated to fostering collaboration, education, and
-							innovation in open source software and cybersecurity throughout
-							Africa. Our goal is to empower African developers, security
-							professionals, and enthusiasts to contribute to and benefit from
-							the global open source ecosystem.
+							To build a safer, more collaborative open source ecosystem across Africa by empowering individuals and communities with the knowledge, tools, and connections they need to contribute meaningfully to global open source security.
 						</p>
 					</div>
 
@@ -25,11 +21,7 @@ export default function MissionVision() {
 							Our Vision
 						</h2>
 						<p className="font-inter text-base md:text-lg lg:text-xl text-text-primary leading-relaxed">
-							We are dedicated to fostering collaboration, education, and
-							innovation in open source software and cybersecurity throughout
-							Africa. Our goal is to empower African developers, security
-							professionals, and enthusiasts to contribute to and benefit from
-							the global open source ecosystem.
+							A future where Africa is not just a consumer of open source technology but an active, secure, and influential contributor to it and an ecosystem  where the next generation of African developers build with confidence, collaboration, and security at the core.
 						</p>
 					</div>
 				</div>

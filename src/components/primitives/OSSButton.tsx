@@ -77,7 +77,7 @@ export default function OSSButton(props: OSSButtonProps) {
 	if ("href" in rest && rest.href) {
 		const { ...anchorRest } = rest as AsAnchor;
 		return (
-			<a className={baseClass} {...anchorRest}>
+			<a className={baseClass} {...anchorRest} target="_blank">
 				{content}
 			</a>
 		);

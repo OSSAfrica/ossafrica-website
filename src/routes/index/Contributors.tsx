@@ -27,7 +27,7 @@ export default function Contributors() {
 						supportive African open-source community
 					</p>
 					<OSSButton
-						href="/"
+						href="https://discord.gg/PfqjfXxYzh"
 						className="mt-10 md:mt-16 bg-primary text-white w-fit py-3 px-6 hover:bg-dirt-color relative z-10"
 					>
 						Join Our Network

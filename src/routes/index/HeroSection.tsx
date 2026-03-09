@@ -10,16 +10,15 @@ export default function HeroSection() {
 				{/* Hero Glow Effect - More Pronounced */}
 				<div className="absolute -inset-x-20 top-1/2 -translate-y-1/2 h-full bg-[#d78941] opacity-20 blur-[100px] rounded-full -z-10 pointer-events-none" />
 				<h1 className="sm:text-6xl sm:mt-20 md:text-7xl text-5xl md:max-w-4xl max-w-xl lg:mt-[-30px] lg:text-[6rem] lg:max-w-280">
-					Uniting Africa through{" "}
+					Africa's {" "}
 					<span className="font-medium bg-linear-to-b from-[#d78941] via-[#b56d2b] to-[#78350f] bg-clip-text text-transparent">
-						Open Source & Security.
+						Open Source & Security {" "}
 					</span>
+					Community
 				</h1>
 			</div>
 			<p className="text-base md:text-lg lg:text-xl sm:max-w-xl md:max-w-xl text-muted-foreground lg:max-w-2xl leading-normal font-inter">
-				An emerging ecosystem of communities building the digital future of
-				Africa. We bridge the gap between open collaboration and secure
-				infrastructure.
+				OSSAfrica connects developers, security professionals, and open-source enthusiasts across Africa to collaborate, build, and strengthen a more secure open-source ecosystem.
 			</p>
 			<div className="flex gap-4 w-fit flex-col sm:flex-row">
 				<OSSButton
