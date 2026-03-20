@@ -19,6 +19,8 @@ jobs:
     with:
       node-version: '22'
       pnpm-version: '10'
+      upload-artifacts: ${{ github.ref == 'refs/heads/staging' }}
+    secrets: inherit
 
   deploy-cloudflare:
     needs: build-application

@@ -1,12 +1,6 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-
-import Header from '../components/Header'
+import { createRootRoute } from "@tanstack/react-router";
+import MainLayout from "@/components/layout/MainLayout";
 
 export const Route = createRootRoute({
-  component: () => (
-    <>
-      <Header />
-      <Outlet />
-    </>
-  ),
-})
+	component: MainLayout,
+});

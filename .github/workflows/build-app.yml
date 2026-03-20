@@ -11,6 +11,15 @@ on:
         description: 'pnpm version to use'
         required: true
         type: string
+      upload-artifacts:
+        description: 'Whether to upload build artifacts'
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      VITE_API_BASE_URL:
+        required: true
+        description: 'Base URL for API requests'
 
 jobs:
   build:
@@ -33,10 +42,18 @@ jobs:
       - name: Install Dependencies
         run: pnpm install
 
+      - name: Lint Code
+        run: pnpm lint
+
+      - name: Create .env file
+        run: |
+          echo "${{ secrets.VITE_API_BASE_URL }}" > .env
+
       - name: Build Project
         run: pnpm build
 
       - name: Upload Build Artifacts
+        if: ${{ inputs.upload-artifacts }}
         uses: actions/upload-artifact@v4
         with:
           name: build-artifacts
