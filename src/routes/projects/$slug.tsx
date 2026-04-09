@@ -1,5 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ExternalLink, GitFork, Settings, Users } from "lucide-react";
+import {
+	ArrowLeft,
+	ExternalLink,
+	GitFork,
+	Settings,
+	Users,
+} from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
@@ -96,7 +102,9 @@ export default function ProjectDetail() {
 										<p className="font-ibm-plex-mono text-2xl font-bold">
 											{project.contributors}
 										</p>
-										<p className="font-inter text-sm opacity-70">Contributors</p>
+										<p className="font-inter text-sm opacity-70">
+											Contributors
+										</p>
 									</div>
 								</div>
 

@@ -33,12 +33,16 @@ export default function OurValues() {
 					</span>
 				</h2>
 				<p className="font-inter text-lg opacity-80 mb-12 max-w-xl">
-					These values shape how OSSAfrica collaborates, builds open technologies, and promotes secure software practices across Africa.
+					These values shape how OSSAfrica collaborates, builds open
+					technologies, and promotes secure software practices across Africa.
 				</p>
 
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 					{VALUES.map(({ Icon, title, description }) => (
-						<div key={title} className="bg-white p-8 flex flex-col gap-6 relative overflow-hidden group">
+						<div
+							key={title}
+							className="bg-white p-8 flex flex-col gap-6 relative overflow-hidden group"
+						>
 							<Icon className="size-24 text-primary/10 absolute top-4 right-2 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
 							<div className="p-2 border-primary border inline-block bg-primary/10 w-fit relative z-10">
 								<Icon className="text-primary size-6" />

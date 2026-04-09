@@ -20,7 +20,9 @@ export default function EventDetail() {
 
 	return (
 		<div>
-			<PageHeader title={<span className="text-dirt-color">{event.title}</span>} />
+			<PageHeader
+				title={<span className="text-dirt-color">{event.title}</span>}
+			/>
 
 			<section className="py-16 md:py-24">
 				<Container>
@@ -35,12 +37,19 @@ export default function EventDetail() {
 					<div className="flex flex-col lg:flex-row gap-16">
 						{/* Main */}
 						<div className="flex-1 flex flex-col gap-8">
-							<div
-								className="relative w-full h-72 md:h-96 overflow-hidden"
-							>
-								<img src={event.image} alt={event.title} className="w-full h-full object-cover" />
+							<div className="relative w-full h-72 md:h-96 overflow-hidden">
+								<img
+									src={event.image}
+									alt={event.title}
+									className="w-full h-full object-cover"
+								/>
 								<div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-								<span className={cn("absolute top-5 left-5 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2", getStatusColor(event.status))}>
+								<span
+									className={cn(
+										"absolute top-5 left-5 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2",
+										getStatusColor(event.status),
+									)}
+								>
 									{event.status === "Ongoing" && (
 										<span className="relative flex h-2 w-2 mr-1">
 											<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75" />
@@ -72,7 +81,9 @@ export default function EventDetail() {
 												<span className="font-ibm-plex-mono text-sm text-primary w-24 shrink-0 pt-0.5">
 													{item.time}
 												</span>
-												<span className="font-inter text-text-primary">{item.title}</span>
+												<span className="font-inter text-text-primary">
+													{item.title}
+												</span>
 											</div>
 										))}
 									</div>
@@ -89,8 +100,12 @@ export default function EventDetail() {
 								<div className="flex items-start gap-3">
 									<Clock size={18} className="opacity-60 mt-0.5 shrink-0" />
 									<div>
-										<p className="font-ibm-plex-mono font-semibold">{event.date}</p>
-										<p className="font-inter text-sm opacity-70">{event.time}</p>
+										<p className="font-ibm-plex-mono font-semibold">
+											{event.date}
+										</p>
+										<p className="font-inter text-sm opacity-70">
+											{event.time}
+										</p>
 									</div>
 								</div>
 								<div className="flex items-start gap-3">
