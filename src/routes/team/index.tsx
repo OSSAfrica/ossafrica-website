@@ -24,13 +24,21 @@ const CO_FOUNDERS: TeamMember[] = [
 		name: "Kwame Asante",
 		role: "Co-Founder & Executive Director",
 		bio: "Open source advocate and security researcher with 10+ years building developer communities across West Africa. Previously led engineering at two Accra-based startups.",
-		socials: { github: "kwameasante", linkedin: "kwameasante", twitter: "kwameasante" },
+		socials: {
+			github: "kwameasante",
+			linkedin: "kwameasante",
+			twitter: "kwameasante",
+		},
 	},
 	{
 		name: "Amara Diallo",
 		role: "Co-Founder & CTO",
 		bio: "Full-stack engineer and InfoSec professional. Passionate about making security education accessible to African developers. Speaker at OWASP and AfricaHackon.",
-		socials: { github: "amaradiallo", linkedin: "amaradiallo", twitter: "amaradiallo" },
+		socials: {
+			github: "amaradiallo",
+			linkedin: "amaradiallo",
+			twitter: "amaradiallo",
+		},
 	},
 	{
 		name: "Fatima Al-Rashid",
@@ -57,7 +65,11 @@ const CORE_TEAM: TeamMember[] = [
 		name: "Tendai Moyo",
 		role: "Security Engineer",
 		bio: "Penetration tester and secure code reviewer. Runs the OSSAfrica CTF programme and mentors junior security researchers.",
-		socials: { github: "tendaimoyo", linkedin: "tendaimoyo", twitter: "tendaimoyo" },
+		socials: {
+			github: "tendaimoyo",
+			linkedin: "tendaimoyo",
+			twitter: "tendaimoyo",
+		},
 	},
 	{
 		name: "Seun Adeyemi",
@@ -104,8 +116,9 @@ const CORE_TEAM: TeamMember[] = [
 ];
 
 function MemberCard({ member }: { member: TeamMember }) {
-	const avatarUrl = member.photo
-		?? `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=d47e53&color=fff&size=400`;
+	const avatarUrl =
+		member.photo ??
+		`https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=d47e53&color=fff&size=400`;
 
 	return (
 		<div className="bg-white border border-[#E5E5E5] flex flex-col">
@@ -116,23 +129,47 @@ function MemberCard({ member }: { member: TeamMember }) {
 			/>
 			<div className="p-6 flex flex-col gap-3 flex-1">
 				<div>
-					<h3 className="font-ibm-plex-mono font-bold text-dirt-color text-lg">{member.name}</h3>
-					<p className="font-ibm-plex-mono text-sm text-primary mt-0.5">{member.role}</p>
+					<h3 className="font-ibm-plex-mono font-bold text-dirt-color text-lg">
+						{member.name}
+					</h3>
+					<p className="font-ibm-plex-mono text-sm text-primary mt-0.5">
+						{member.role}
+					</p>
 				</div>
-				<p className="font-inter text-sm text-[#666666] leading-relaxed flex-1">{member.bio}</p>
+				<p className="font-inter text-sm text-[#666666] leading-relaxed flex-1">
+					{member.bio}
+				</p>
 				<div className="flex gap-3 mt-auto pt-2">
 					{member.socials.github && (
-						<a href={`https://github.com/${member.socials.github}`} target="_blank" rel="noreferrer" aria-label="GitHub" className="text-[#666] hover:text-primary transition-colors">
+						<a
+							href={`https://github.com/${member.socials.github}`}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="GitHub"
+							className="text-[#666] hover:text-primary transition-colors"
+						>
 							<Github size={18} />
 						</a>
 					)}
 					{member.socials.linkedin && (
-						<a href={`https://linkedin.com/in/${member.socials.linkedin}`} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-[#666] hover:text-primary transition-colors">
+						<a
+							href={`https://linkedin.com/in/${member.socials.linkedin}`}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="LinkedIn"
+							className="text-[#666] hover:text-primary transition-colors"
+						>
 							<Linkedin size={18} />
 						</a>
 					)}
 					{member.socials.twitter && (
-						<a href={`https://twitter.com/${member.socials.twitter}`} target="_blank" rel="noreferrer" aria-label="X / Twitter" className="text-[#666] hover:text-primary transition-colors">
+						<a
+							href={`https://twitter.com/${member.socials.twitter}`}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="X / Twitter"
+							className="text-[#666] hover:text-primary transition-colors"
+						>
 							<Twitter size={18} />
 						</a>
 					)}
@@ -149,7 +186,9 @@ export default function TeamPage() {
 				title={
 					<>
 						<span className="text-dirt-color">Meet the </span>
-						<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">Team</span>
+						<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
+							Team
+						</span>
 					</>
 				}
 			/>

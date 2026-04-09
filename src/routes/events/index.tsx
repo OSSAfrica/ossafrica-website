@@ -24,7 +24,8 @@ export default function EventsPage() {
 			<section className="bg-secondary py-16 md:py-24">
 				<Container>
 					<p className="font-inter text-lg text-footer-ossafrica opacity-80 mb-12 max-w-2xl">
-						Ongoing and upcoming open source & security events our community is building across Africa.
+						Ongoing and upcoming open source & security events our community is
+						building across Africa.
 					</p>
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 						{EVENTS_DATA.map((event) => (

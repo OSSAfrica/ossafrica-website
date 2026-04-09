@@ -36,8 +36,14 @@ export const EVENTS_DATA: Event[] = [
 			"A flagship gathering of open source contributors, maintainers, and advocates from across Africa. Expect keynotes, workshops, and deep-dive sessions on building sustainable open source projects.",
 		agenda: [
 			{ time: "9:00 AM", title: "Registration & Networking" },
-			{ time: "10:00 AM", title: "Opening Keynote: The State of Open Source in Africa" },
-			{ time: "11:30 AM", title: "Workshop: Contributing to Global OSS Projects" },
+			{
+				time: "10:00 AM",
+				title: "Opening Keynote: The State of Open Source in Africa",
+			},
+			{
+				time: "11:30 AM",
+				title: "Workshop: Contributing to Global OSS Projects",
+			},
 			{ time: "2:00 PM", title: "Panel: Funding & Sustaining Open Source" },
 			{ time: "4:00 PM", title: "Lightning Talks" },
 			{ time: "5:30 PM", title: "Closing & Networking" },
@@ -98,14 +104,24 @@ export const EVENTS_DATA: Event[] = [
 
 export const getStatusColor = (status: EventStatus) => {
 	switch (status) {
-		case "Upcoming": return "bg-primary";
-		case "Ongoing": return "bg-error-500";
-		case "Past": return "bg-black";
-		default: return "bg-stone-500";
+		case "Upcoming":
+			return "bg-primary";
+		case "Ongoing":
+			return "bg-error-500";
+		case "Past":
+			return "bg-black";
+		default:
+			return "bg-stone-500";
 	}
 };
 
-export function EventCard({ event, className }: { event: Event; className?: string }) {
+export function EventCard({
+	event,
+	className,
+}: {
+	event: Event;
+	className?: string;
+}) {
 	return (
 		<Link
 			to="/events/$slug"
@@ -125,7 +141,12 @@ export function EventCard({ event, className }: { event: Event; className?: stri
 
 			{/* Top Details */}
 			<div className="absolute top-5 left-5 right-5 md:top-6 md:left-6 md:right-6 flex justify-between items-start z-20">
-				<span className={cn("px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2", getStatusColor(event.status))}>
+				<span
+					className={cn(
+						"px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2",
+						getStatusColor(event.status),
+					)}
+				>
 					{event.status === "Ongoing" && (
 						<span className="relative flex h-2 w-2 mr-1">
 							<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75" />
@@ -135,8 +156,12 @@ export function EventCard({ event, className }: { event: Event; className?: stri
 					{event.status}
 				</span>
 				<div className="text-white text-right">
-					<p className="font-ibm-plex-mono text-base md:text-lg leading-none font-bold">{event.date}</p>
-					<p className="font-inter text-xs md:text-sm opacity-70 mt-1.5 uppercase tracking-wider font-medium">{event.time}</p>
+					<p className="font-ibm-plex-mono text-base md:text-lg leading-none font-bold">
+						{event.date}
+					</p>
+					<p className="font-inter text-xs md:text-sm opacity-70 mt-1.5 uppercase tracking-wider font-medium">
+						{event.time}
+					</p>
 				</div>
 			</div>
 
@@ -170,7 +195,8 @@ export default function Events() {
 				</h2>
 				<div className="flex flex-col gap-2 items-start justify-between md:flex-row lg:items-center mt-5 mb-16">
 					<p className="text-footer-ossafrica font-inter text-lg lg:text-xl md:max-w-[60%]">
-						Ongoing and Upcoming Open Source & Security Events our community is building.
+						Ongoing and Upcoming Open Source & Security Events our community is
+						building.
 					</p>
 					<OSSButton
 						to="/events"

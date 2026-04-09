@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Code2, GitPullRequest, MapPin, MessageCircle, Users } from "lucide-react";
+import {
+	Code2,
+	GitPullRequest,
+	MapPin,
+	MessageCircle,
+	Users,
+} from "lucide-react";
 import type React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
@@ -17,35 +23,53 @@ const STATS = [
 ];
 
 type WayToJoin =
-	| { Icon: React.ElementType; title: string; description: string; label: string; href: string; to?: never }
-	| { Icon: React.ElementType; title: string; description: string; label: string; to: string; href?: never };
+	| {
+			Icon: React.ElementType;
+			title: string;
+			description: string;
+			label: string;
+			href: string;
+			to?: never;
+	  }
+	| {
+			Icon: React.ElementType;
+			title: string;
+			description: string;
+			label: string;
+			to: string;
+			href?: never;
+	  };
 
 const WAYS_TO_JOIN: WayToJoin[] = [
 	{
 		Icon: MessageCircle,
 		title: "Join the Discord",
-		description: "Connect with developers, security researchers, and open source enthusiasts across Africa in real time.",
+		description:
+			"Connect with developers, security researchers, and open source enthusiasts across Africa in real time.",
 		href: "https://discord.gg/PfqjfXxYzh",
 		label: "Join Discord",
 	},
 	{
 		Icon: GitPullRequest,
 		title: "Contribute to Projects",
-		description: "Pick up an issue, review a PR, or start a new project. All skill levels welcome.",
+		description:
+			"Pick up an issue, review a PR, or start a new project. All skill levels welcome.",
 		to: "/projects",
 		label: "Browse Projects",
 	},
 	{
 		Icon: Users,
 		title: "Attend Events",
-		description: "Join meetups, hackathons, and workshops happening across the continent.",
+		description:
+			"Join meetups, hackathons, and workshops happening across the continent.",
 		to: "/events",
 		label: "See Events",
 	},
 	{
 		Icon: Code2,
 		title: "Mentor or Be Mentored",
-		description: "Share your expertise or find a guide. Our mentorship programme connects experience with ambition.",
+		description:
+			"Share your expertise or find a guide. Our mentorship programme connects experience with ambition.",
 		href: "https://discord.gg/PfqjfXxYzh",
 		label: "Get Involved",
 	},
@@ -63,12 +87,42 @@ const CHAPTERS = [
 ];
 
 const CONTRIBUTORS = [
-	{ name: "Amara Diallo", role: "Security Researcher", country: "Senegal", github: "amaradiallo" },
-	{ name: "Kwame Asante", role: "Open Source Maintainer", country: "Ghana", github: "kwameasante" },
-	{ name: "Fatima Al-Rashid", role: "Full Stack Developer", country: "Egypt", github: "fatimarashid" },
-	{ name: "Chidi Okonkwo", role: "DevOps Engineer", country: "Nigeria", github: "chidiokonkwo" },
-	{ name: "Aisha Mwangi", role: "Frontend Developer", country: "Kenya", github: "aishamwangi" },
-	{ name: "Tendai Moyo", role: "Penetration Tester", country: "Zimbabwe", github: "tendaimoyo" },
+	{
+		name: "Amara Diallo",
+		role: "Security Researcher",
+		country: "Senegal",
+		github: "amaradiallo",
+	},
+	{
+		name: "Kwame Asante",
+		role: "Open Source Maintainer",
+		country: "Ghana",
+		github: "kwameasante",
+	},
+	{
+		name: "Fatima Al-Rashid",
+		role: "Full Stack Developer",
+		country: "Egypt",
+		github: "fatimarashid",
+	},
+	{
+		name: "Chidi Okonkwo",
+		role: "DevOps Engineer",
+		country: "Nigeria",
+		github: "chidiokonkwo",
+	},
+	{
+		name: "Aisha Mwangi",
+		role: "Frontend Developer",
+		country: "Kenya",
+		github: "aishamwangi",
+	},
+	{
+		name: "Tendai Moyo",
+		role: "Penetration Tester",
+		country: "Zimbabwe",
+		github: "tendaimoyo",
+	},
 ];
 
 export default function CommunityPage() {
@@ -94,7 +148,9 @@ export default function CommunityPage() {
 								<span className="font-ibm-plex-mono text-4xl md:text-5xl font-bold text-footer-ossafrica">
 									{stat.value}
 								</span>
-								<span className="font-inter text-sm opacity-70">{stat.label}</span>
+								<span className="font-inter text-sm opacity-70">
+									{stat.label}
+								</span>
 							</div>
 						))}
 					</div>
@@ -108,20 +164,39 @@ export default function CommunityPage() {
 						Get Involved
 					</h2>
 					<p className="font-inter text-lg text-text-primary mb-12 max-w-2xl">
-						There are many ways to be part of OSSAfrica — find the one that fits you.
+						There are many ways to be part of OSSAfrica — find the one that fits
+						you.
 					</p>
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 						{WAYS_TO_JOIN.map((item) => (
-							<div key={item.title} className="bg-white border border-[#E5E5E5] p-8 flex flex-col gap-4">
+							<div
+								key={item.title}
+								className="bg-white border border-[#E5E5E5] p-8 flex flex-col gap-4"
+							>
 								<div className="bg-primary/10 p-3 w-fit">
 									<item.Icon className="text-primary" size={28} />
 								</div>
-								<h3 className="font-ibm-plex-mono text-xl font-bold text-dirt-color">{item.title}</h3>
-								<p className="font-inter text-sm text-[#666666] leading-relaxed flex-1">{item.description}</p>
-								{item.href
-									? <OSSButton href={item.href} className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm w-fit mt-2">{item.label}</OSSButton>
-									: <OSSButton to={item.to!} className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm w-fit mt-2">{item.label}</OSSButton>
-								}
+								<h3 className="font-ibm-plex-mono text-xl font-bold text-dirt-color">
+									{item.title}
+								</h3>
+								<p className="font-inter text-sm text-[#666666] leading-relaxed flex-1">
+									{item.description}
+								</p>
+								{item.href ? (
+									<OSSButton
+										href={item.href}
+										className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm w-fit mt-2"
+									>
+										{item.label}
+									</OSSButton>
+								) : (
+									<OSSButton
+										to={item.to!}
+										className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm w-fit mt-2"
+									>
+										{item.label}
+									</OSSButton>
+								)}
 							</div>
 						))}
 					</div>
@@ -132,20 +207,33 @@ export default function CommunityPage() {
 			<section className="py-16 md:py-24 bg-secondary text-white">
 				<Container>
 					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl font-medium mb-4">
-						Community <span className="bg-footer-ossafrica text-secondary px-3 py-1 inline-block mt-2">Chapters</span>
+						Community{" "}
+						<span className="bg-footer-ossafrica text-secondary px-3 py-1 inline-block mt-2">
+							Chapters
+						</span>
 					</h2>
 					<p className="font-inter text-lg opacity-80 mb-12 max-w-2xl">
-						OSSAfrica has an active presence across the continent. Find your local chapter.
+						OSSAfrica has an active presence across the continent. Find your
+						local chapter.
 					</p>
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 						{CHAPTERS.map((chapter) => (
-							<div key={chapter.city} className="border border-white/10 p-6 flex flex-col gap-3 hover:border-primary/60 transition-colors">
+							<div
+								key={chapter.city}
+								className="border border-white/10 p-6 flex flex-col gap-3 hover:border-primary/60 transition-colors"
+							>
 								<div className="flex items-center gap-2 text-primary">
 									<MapPin size={16} />
-									<span className="font-ibm-plex-mono text-sm font-semibold">{chapter.country}</span>
+									<span className="font-ibm-plex-mono text-sm font-semibold">
+										{chapter.country}
+									</span>
 								</div>
-								<h3 className="font-ibm-plex-mono text-xl font-bold">{chapter.city}</h3>
-								<p className="font-inter text-sm opacity-60">{chapter.members} members</p>
+								<h3 className="font-ibm-plex-mono text-xl font-bold">
+									{chapter.city}
+								</h3>
+								<p className="font-inter text-sm opacity-60">
+									{chapter.members} members
+								</p>
 							</div>
 						))}
 					</div>
@@ -156,7 +244,10 @@ export default function CommunityPage() {
 			<section className="py-16 md:py-24">
 				<Container>
 					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl font-medium text-dirt-color mb-4">
-						Featured <span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">Contributors</span>
+						Featured{" "}
+						<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
+							Contributors
+						</span>
 					</h2>
 					<p className="font-inter text-lg text-text-primary mb-12 max-w-2xl">
 						Meet some of the people building OSSAfrica.
@@ -174,13 +265,18 @@ export default function CommunityPage() {
 									src={`https://github.com/${contributor.github}.png`}
 									alt={contributor.name}
 									className="w-14 h-14 rounded-full object-cover shrink-0 bg-primary/10"
-									onError={(e) => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(contributor.name)}&background=d47e53&color=fff`; }}
+									onError={(e) => {
+										(e.target as HTMLImageElement).src =
+											`https://ui-avatars.com/api/?name=${encodeURIComponent(contributor.name)}&background=d47e53&color=fff`;
+									}}
 								/>
 								<div className="flex flex-col gap-1 min-w-0">
 									<h3 className="font-ibm-plex-mono font-bold text-dirt-color group-hover:text-primary transition-colors truncate">
 										{contributor.name}
 									</h3>
-									<p className="font-inter text-sm text-[#666666] truncate">{contributor.role}</p>
+									<p className="font-inter text-sm text-[#666666] truncate">
+										{contributor.role}
+									</p>
 									<div className="flex items-center gap-1 text-xs text-primary/70 font-inter">
 										<MapPin size={12} />
 										{contributor.country}
