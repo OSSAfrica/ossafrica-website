@@ -56,7 +56,7 @@ export default function Footer() {
 							href="https://discord.gg/PfqjfXxYzh"
 							className="bg-primary hover:bg-primary/90 text-white px-8 py-4 shadow-lg w-fit mt-4 cursor-pointer"
 						>
-							Join Our Network
+							Join Us
 						</OSSButton>
 					</div>
 

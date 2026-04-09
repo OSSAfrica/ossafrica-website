@@ -21,7 +21,7 @@ function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 			onClick={onClick}
 			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary hover:bg-primary/20 text-sm"
 		>
-			Join Our Network
+			Join Us
 		</OSSButton>
 	);
 }
