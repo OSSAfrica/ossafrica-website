@@ -44,7 +44,7 @@ export default function Homepage() {
 					</Container>
 				</div>
 			</div>
-			<VideoRevealSection />
+			{/* <VideoRevealSection /> */}
 			<CommunityArchitecture />
 			<Projects />
 			<Events />
@@ -52,3 +52,4 @@ export default function Homepage() {
 		</>
 	);
 }
+
