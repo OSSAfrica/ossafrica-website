@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as AboutUsIndexRouteImport } from './routes/about-us/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 
@@ -22,6 +23,11 @@ const SplatRoute = SplatRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutUsIndexRoute = AboutUsIndexRouteImport.update({
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us': typeof AboutUsIndexRoute
+  '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us': typeof AboutUsIndexRoute
+  '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us/': typeof AboutUsIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/projects/$slug' | '/about-us'
+  fullPaths: '/' | '/$' | '/projects/$slug' | '/about-us' | '/projects'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/projects/$slug' | '/about-us'
-  id: '__root__' | '/' | '/$' | '/projects/$slug' | '/about-us/'
+  to: '/' | '/$' | '/projects/$slug' | '/about-us' | '/projects'
+  id: '__root__' | '/' | '/$' | '/projects/$slug' | '/about-us/' | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   AboutUsIndexRoute: typeof AboutUsIndexRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-us/': {
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   AboutUsIndexRoute: AboutUsIndexRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
