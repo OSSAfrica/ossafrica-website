@@ -154,7 +154,7 @@ export default function Projects() {
 						on.
 					</p>
 					<OSSButton
-						to="/"
+						to="/projects"
 						className="text-white bg-primary border-primary border px-4 py-2"
 					>
 						See More
