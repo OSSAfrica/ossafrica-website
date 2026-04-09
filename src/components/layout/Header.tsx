@@ -9,7 +9,7 @@ const NavLinks = [
 	{ name: "About Us", href: "/about-us" },
 	{ name: "Projects", href: "/projects" },
 	{ name: "Community", href: "/community" },
-	{ name: "Resources", href: "/resources" },
+	// { name: "Resources", href: "/resources" },
 	{ name: "Events", href: "/events" },
 ];
 
