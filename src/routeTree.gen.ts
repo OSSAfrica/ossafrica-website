@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as CommunityIndexRouteImport } from './routes/community/index'
 import { Route as AboutUsIndexRouteImport } from './routes/about-us/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as EventsSlugRouteImport } from './routes/events/$slug'
 
 const SplatRoute = SplatRouteImport.update({
   id: '/$',
@@ -29,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsIndexRoute = EventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityIndexRoute = CommunityIndexRouteImport.update({
@@ -46,30 +53,41 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsSlugRoute = EventsSlugRouteImport.update({
+  id: '/events/$slug',
+  path: '/events/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us': typeof AboutUsIndexRoute
   '/community': typeof CommunityIndexRoute
+  '/events': typeof EventsIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us': typeof AboutUsIndexRoute
   '/community': typeof CommunityIndexRoute
+  '/events': typeof EventsIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us/': typeof AboutUsIndexRoute
   '/community/': typeof CommunityIndexRoute
+  '/events/': typeof EventsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
@@ -77,28 +95,42 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$'
+    | '/events/$slug'
     | '/projects/$slug'
     | '/about-us'
     | '/community'
+    | '/events'
     | '/projects'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/projects/$slug' | '/about-us' | '/community' | '/projects'
+  to:
+    | '/'
+    | '/$'
+    | '/events/$slug'
+    | '/projects/$slug'
+    | '/about-us'
+    | '/community'
+    | '/events'
+    | '/projects'
   id:
     | '__root__'
     | '/'
     | '/$'
+    | '/events/$slug'
     | '/projects/$slug'
     | '/about-us/'
     | '/community/'
+    | '/events/'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
+  EventsSlugRoute: typeof EventsSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   AboutUsIndexRoute: typeof AboutUsIndexRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
+  EventsIndexRoute: typeof EventsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
@@ -125,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/': {
+      id: '/events/'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community/': {
       id: '/community/'
       path: '/community'
@@ -146,15 +185,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/$slug': {
+      id: '/events/$slug'
+      path: '/events/$slug'
+      fullPath: '/events/$slug'
+      preLoaderRoute: typeof EventsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
+  EventsSlugRoute: EventsSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   AboutUsIndexRoute: AboutUsIndexRoute,
   CommunityIndexRoute: CommunityIndexRoute,
+  EventsIndexRoute: EventsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

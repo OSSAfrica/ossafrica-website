@@ -1,0 +1,129 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft, Clock, MapPin } from "lucide-react";
+import Container from "@/components/primitives/Container";
+import OSSButton from "@/components/primitives/OSSButton";
+import PageHeader from "@/components/shared/PageHeader";
+import { EVENTS_DATA, getStatusColor } from "@/routes/index/Events";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/events/$slug")({
+	loader: ({ params }) => {
+		const event = EVENTS_DATA.find((e) => e.slug === params.slug);
+		if (!event) throw notFound();
+		return event;
+	},
+	component: EventDetail,
+});
+
+export default function EventDetail() {
+	const event = Route.useLoaderData();
+
+	return (
+		<div>
+			<PageHeader title={<span className="text-dirt-color">{event.title}</span>} />
+
+			<section className="py-16 md:py-24">
+				<Container>
+					<Link
+						to="/events"
+						className="inline-flex items-center gap-2 font-ibm-plex-mono text-sm text-primary mb-12 hover:underline"
+					>
+						<ArrowLeft size={16} />
+						Back to Events
+					</Link>
+
+					<div className="flex flex-col lg:flex-row gap-16">
+						{/* Main */}
+						<div className="flex-1 flex flex-col gap-8">
+							<div
+								className="relative w-full h-72 md:h-96 overflow-hidden"
+							>
+								<img src={event.image} alt={event.title} className="w-full h-full object-cover" />
+								<div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+								<span className={cn("absolute top-5 left-5 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2", getStatusColor(event.status))}>
+									{event.status === "Ongoing" && (
+										<span className="relative flex h-2 w-2 mr-1">
+											<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75" />
+											<span className="relative inline-flex rounded-full h-2 w-2 bg-success-500" />
+										</span>
+									)}
+									{event.status}
+								</span>
+							</div>
+
+							<div>
+								<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-dirt-color mb-4">
+									About This Event
+								</h2>
+								<p className="font-inter text-lg text-text-primary leading-relaxed">
+									{event.description ?? "More details coming soon."}
+								</p>
+							</div>
+
+							{/* Agenda */}
+							{event.agenda && event.agenda.length > 0 && (
+								<div>
+									<h3 className="font-ibm-plex-mono text-xl font-bold text-dirt-color mb-6">
+										Agenda
+									</h3>
+									<div className="flex flex-col divide-y divide-border">
+										{event.agenda.map((item) => (
+											<div key={item.time} className="flex gap-6 py-4">
+												<span className="font-ibm-plex-mono text-sm text-primary w-24 shrink-0 pt-0.5">
+													{item.time}
+												</span>
+												<span className="font-inter text-text-primary">{item.title}</span>
+											</div>
+										))}
+									</div>
+								</div>
+							)}
+						</div>
+
+						{/* Sidebar */}
+						<div className="lg:w-80 flex flex-col gap-6">
+							<div className="bg-secondary text-white p-8 flex flex-col gap-6">
+								<h3 className="font-ibm-plex-mono text-lg font-bold tracking-widest uppercase">
+									Event Details
+								</h3>
+								<div className="flex items-start gap-3">
+									<Clock size={18} className="opacity-60 mt-0.5 shrink-0" />
+									<div>
+										<p className="font-ibm-plex-mono font-semibold">{event.date}</p>
+										<p className="font-inter text-sm opacity-70">{event.time}</p>
+									</div>
+								</div>
+								<div className="flex items-start gap-3">
+									<MapPin size={18} className="opacity-60 mt-0.5 shrink-0" />
+									<p className="font-inter text-sm opacity-90">{event.venue}</p>
+								</div>
+								<OSSButton
+									href="https://discord.gg/PfqjfXxYzh"
+									icon={false}
+									className="bg-white text-dirt-color px-5 py-3 hover:bg-primary hover:text-white justify-center mt-2"
+								>
+									Register Interest
+								</OSSButton>
+							</div>
+
+							<div className="border border-[#E5E5E5] p-8">
+								<h3 className="font-ibm-plex-mono text-base font-bold text-dirt-color mb-4 tracking-widest uppercase">
+									Share This Event
+								</h3>
+								<p className="font-inter text-sm text-text-primary leading-relaxed mb-5">
+									Help spread the word and grow the community.
+								</p>
+								<OSSButton
+									href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title} — ${event.date} at ${event.venue}`)}`}
+									className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm"
+								>
+									Share on X
+								</OSSButton>
+							</div>
+						</div>
+					</div>
+				</Container>
+			</section>
+		</div>
+	);
+}
