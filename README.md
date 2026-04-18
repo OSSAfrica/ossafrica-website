@@ -1,6 +1,6 @@
 # OSSAfrica Website
 
-The official website for [OSSAfrica](https://ossafrica.com) — a community dedicated to growing open source culture across Africa.
+The official website for [OSSAfrica](https://ossafrica.org) — a community dedicated to growing open source culture across Africa.
 
 ## Tech Stack
 
