@@ -3,8 +3,8 @@ import { ArrowLeft, Clock, MapPin } from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
-import { EVENTS_DATA, getStatusColor } from "@/routes/index/Events";
 import { cn } from "@/lib/utils";
+import { EVENTS_DATA, getStatusColor } from "@/routes/index/Events";
 
 export const Route = createFileRoute("/events/$slug")({
 	loader: ({ params }) => {
