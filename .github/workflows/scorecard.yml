@@ -33,6 +33,6 @@ jobs:
           name: scorecard-results
           path: results.sarif
 
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@c29f4eedf1fb43be1c9b9611f2e861ca03ad0008 # v3.28.16
         with:
           sarif_file: results.sarif
