@@ -1,0 +1,2 @@
+# Excluded due to intermittent 500 errors on TanStack's docs server
+https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts
