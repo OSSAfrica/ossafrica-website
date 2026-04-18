@@ -42,7 +42,7 @@ jobs:
               echo "::error::Commit $sha is missing a Signed-off-by line"
               missing=$((missing + 1))
             fi
-          done < <(git log --format="%H" "$base..$head")
+          done < <(git log --no-merges --format="%H" "$base..$head")
           if [ "$missing" -gt 0 ]; then
             echo "::error::$missing commit(s) missing Signed-off-by. Use 'git commit -s'."
             exit 1
