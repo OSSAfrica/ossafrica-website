@@ -43,8 +43,7 @@ export default function ProjectsPage() {
 			<section className="py-16 md:py-24">
 				<Container>
 					<p className="font-inter text-lg text-text-primary mb-12 max-w-2xl">
-						Open source projects our community is actively building — from
-						healthcare to identity, energy to security.
+						Open source projects our community is actively building.
 					</p>
 
 					{isLoading ? (
