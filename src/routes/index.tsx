@@ -7,7 +7,6 @@ import Events from "@/routes/index/Events";
 import HeroSection from "@/routes/index/HeroSection";
 import PartnersCollaborators from "@/routes/index/PartnersCollaborators";
 import Projects from "@/routes/index/Projects";
-import VideoRevealSection from "@/routes/index/VideoRevealSection";
 import WhatWeAre from "@/routes/index/WhatWeAre";
 
 export const Route = createFileRoute("/")({
@@ -44,7 +43,7 @@ export default function Homepage() {
 					</Container>
 				</div>
 			</div>
-			<VideoRevealSection />
+			{/* <VideoRevealSection /> */}
 			<CommunityArchitecture />
 			<Projects />
 			<Events />

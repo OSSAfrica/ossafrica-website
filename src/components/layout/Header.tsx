@@ -9,8 +9,9 @@ const NavLinks = [
 	{ name: "About Us", href: "/about-us" },
 	{ name: "Projects", href: "/projects" },
 	{ name: "Community", href: "/community" },
-	{ name: "Resources", href: "/resources" },
+	// { name: "Resources", href: "/resources" },
 	{ name: "Events", href: "/events" },
+	{ name: "Team", href: "/team" },
 ];
 
 function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
@@ -20,7 +21,7 @@ function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 			onClick={onClick}
 			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary hover:bg-primary/20 text-sm"
 		>
-			Join Our Network
+			Join Us
 		</OSSButton>
 	);
 }

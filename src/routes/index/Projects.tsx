@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
 import * as React from "react";
 import Container from "@/components/primitives/Container";
@@ -9,82 +10,58 @@ import {
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
+import { type ProjectResource, useProjects } from "@/hooks/useProjects";
 
-interface Project {
-	title: string;
-	description: string;
-	tags: string[];
-}
+function ProjectCard({ project }: { project: ProjectResource }) {
+	const { title, description, tags, logo, github_avatar_url } =
+		project.attributes;
+	const imageUrl = logo || github_avatar_url || null;
 
-const projects: Project[] = [
-	{
-		title: "Project #1",
-		description:
-			"This is a sample project brief description. This is a placeholder content. Replace with an actual content",
-		tags: ["AI/ML", "Next.js", "Django", "AWS", "3 More"],
-	},
-	{
-		title: "Project #2",
-		description:
-			"This is a sample project brief description. This is a placeholder content. Replace with an actual content",
-		tags: ["AI/ML", "Next.js", "Django", "AWS", "3 More"],
-	},
-	{
-		title: "Project #3",
-		description:
-			"This is a sample project brief description. This is a placeholder content. Replace with an actual content",
-		tags: ["AI/ML", "Next.js", "Django", "AWS", "3 More"],
-	},
-	{
-		title: "Project #4",
-		description:
-			"This is a sample project brief description. This is a placeholder content. Replace with an actual content",
-		tags: ["AI/ML", "Next.js", "Django", "AWS", "3 More"],
-	},
-	{
-		title: "Project #5",
-		description:
-			"This is a sample project brief description. This is a placeholder content. Replace with an actual content",
-		tags: ["AI/ML", "Next.js", "Django", "AWS", "3 More"],
-	},
-	{
-		title: "Project #5",
-		description:
-			"This is a sample project brief description. This is a placeholder content. Replace with an actual content",
-		tags: ["AI/ML", "Next.js", "Django", "AWS", "3 More"],
-	},
-];
-
-function ProjectCard({ project }: { project: Project }) {
 	return (
-		<div className="bg-white border border-[#E5E5E5] p-8 h-full flex flex-col gap-6">
-			<div className="bg-[#FFF5F0] p-3 w-fit">
-				<Settings className="text-[#D47E53]" size={32} />
+		<Link
+			to="/projects/$slug"
+			params={{ slug: project.id }}
+			className="block h-full group/card"
+		>
+			<div className="bg-white border border-[#E5E5E5] p-8 h-full flex flex-col gap-6 transition-shadow duration-300 hover:shadow-xl">
+				<div className="bg-[#FFF5F0] p-3 w-fit">
+					{imageUrl ? (
+						<img
+							src={imageUrl}
+							alt={title}
+							className="w-8 h-8 object-contain"
+						/>
+					) : (
+						<Settings className="text-[#D47E53]" size={32} />
+					)}
+				</div>
+				<div className="space-y-4">
+					<h3 className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color group-hover/card:text-primary transition-colors">
+						{title}
+					</h3>
+					<p className="text-[#666666] font-inter text-base leading-relaxed">
+						{description}
+					</p>
+				</div>
+				<div className="flex flex-wrap gap-2 mt-auto">
+					{tags.map((tag) => (
+						<span
+							key={tag}
+							className="bg-[#FFF5F0] text-[#D47E53] px-3 py-1 font-ibm-plex-mono text-sm"
+						>
+							{tag}
+						</span>
+					))}
+				</div>
 			</div>
-			<div className="space-y-4">
-				<h3 className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color">
-					{project.title}
-				</h3>
-				<p className="text-[#666666] font-inter text-base leading-relaxed">
-					{project.description}
-				</p>
-			</div>
-			<div className="flex flex-wrap gap-2 mt-auto">
-				{project.tags.map((tag) => (
-					<span
-						key={tag}
-						className="bg-[#FFF5F0] text-[#D47E53] px-3 py-1 font-ibm-plex-mono text-sm"
-					>
-						{tag}
-					</span>
-				))}
-			</div>
-		</div>
+		</Link>
 	);
 }
 
 export default function Projects() {
 	const [api, setApi] = React.useState<CarouselApi>();
+	const { data, isLoading } = useProjects();
+	const projects = data?.data ?? [];
 
 	return (
 		<div className="bg-background shadow-2xl relative z-10 py-12 md:py-16 pb-20 md:pb-32 overflow-hidden">
@@ -106,7 +83,7 @@ export default function Projects() {
 						on.
 					</p>
 					<OSSButton
-						to="/"
+						to="/projects"
 						className="text-white bg-primary border-primary border px-4 py-2"
 					>
 						See More
@@ -136,18 +113,29 @@ export default function Projects() {
 
 			{/* Edge-to-Edge Carousel Wrapper */}
 			<div className="w-full overflow-hidden mt-10 pl-6">
-				<Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
-					<CarouselContent className="overflow-visible -ml-6">
-						{projects.map((project) => (
-							<CarouselItem
-								key={project.title}
-								className="pl-6 basis-[90%] md:basis-[500px]"
-							>
-								<ProjectCard project={project} />
-							</CarouselItem>
+				{isLoading ? (
+					<div className="flex gap-6 pl-0">
+						{["a", "b", "c"].map((k) => (
+							<div
+								key={k}
+								className="basis-[90%] md:basis-[500px] shrink-0 bg-white border border-[#E5E5E5] p-8 h-64 animate-pulse"
+							/>
 						))}
-					</CarouselContent>
-				</Carousel>
+					</div>
+				) : (
+					<Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
+						<CarouselContent className="overflow-visible -ml-6">
+							{projects.map((project) => (
+								<CarouselItem
+									key={project.id}
+									className="pl-6 basis-[90%] md:basis-[500px]"
+								>
+									<ProjectCard project={project} />
+								</CarouselItem>
+							))}
+						</CarouselContent>
+					</Carousel>
+				)}
 			</div>
 		</div>
 	);

@@ -2,7 +2,6 @@ import { BsPeopleFill } from "react-icons/bs";
 import { FaCalendarDays, FaCodePullRequest } from "react-icons/fa6";
 import { IoShieldSharp } from "react-icons/io5";
 import Container from "@/components/primitives/Container";
-import OSSButton from "@/components/primitives/OSSButton";
 
 // 1. Define the Data Object
 // We organize the cards into Rows to maintain the specific Flex layout
@@ -17,7 +16,6 @@ const ARCHITECTURE_DATA = [
 				title: "Open Source Advocacy",
 				description:
 					"Promoting transparency and collaboration. We support projects that solve critical infrastructure challenges across the continent using open technologies.",
-				link: { text: "Read More", to: "/" },
 				flexClass: "flex-1 xl:flex-2",
 			},
 			{
@@ -39,7 +37,6 @@ const ARCHITECTURE_DATA = [
 				title: "Community Hub",
 				description:
 					"A network of networks. Connecting disjointed tech communities into a cohesive force.",
-				link: { text: "Read More", to: "/" },
 				flexClass: "flex-1 xl:flex-2",
 			},
 			{
@@ -48,7 +45,6 @@ const ARCHITECTURE_DATA = [
 				title: "Knowledge Exchange",
 				description:
 					"Workshops, hackathons, and mentorship programs designed to elevate the skill level of African developers.",
-				link: { text: "See Our Events", to: "/" },
 				flexClass: "flex-1 xl:flex-3",
 			},
 		],
@@ -84,7 +80,7 @@ export default function CommunityArchitecture() {
 						>
 							{/* Then we map through each card within that row */}
 							{row.cards.map((card) => {
-								const { Icon, title, description, link, flexClass } = card;
+								const { Icon, title, description, flexClass } = card;
 								return (
 									<div
 										key={card.id}
@@ -104,16 +100,6 @@ export default function CommunityArchitecture() {
 										<p className="text-text-primary font-inter mb-6 relative z-10">
 											{description}
 										</p>
-
-										{/* Conditional Link Rendering - only show if the link object exists */}
-										{link && (
-											<OSSButton
-												to={link.to}
-												className="text-primary font-ibm-plex-mono border-primary border px-4 py-2 mt-auto w-fit relative z-10 hover:bg-primary hover:text-white"
-											>
-												{link.text}
-											</OSSButton>
-										)}
 									</div>
 								);
 							})}
