@@ -1,19 +1,19 @@
-import { Play } from "lucide-react";
-import { useState } from "react";
-import communityImage2 from "@/assets/community/images/image-2.jpg";
+// import { Play } from "lucide-react";
+// import { useState } from "react";
+// import communityImage2 from "@/assets/community/images/image-2.jpg";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 
 export default function WhoWeAre() {
-	const [isPlaying, setIsPlaying] = useState(false);
-	const videoId = "EdbWL9yeP9Y";
+	// const [isPlaying, setIsPlaying] = useState(false);
+	// const videoId = "EdbWL9yeP9Y";
 
 	return (
 		<section className="py-16 md:py-24">
 			<Container>
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
 					{/* Left — text content */}
-					<div className="lg:w-1/2 flex flex-col gap-8">
+					<div className="flex flex-col gap-8">
 						<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium text-dirt-color leading-tight">
 							Who We Are
 						</h2>
@@ -51,7 +51,7 @@ export default function WhoWeAre() {
 					</div>
 
 					{/* Right — video thumbnail */}
-					<div className="lg:w-1/2 relative aspect-4/3 lg:aspect-auto lg:h-[600px] lg:sticky lg:top-32 self-start shadow-2xl overflow-hidden group">
+					{/* <div className="lg:w-1/2 relative aspect-4/3 lg:aspect-auto lg:h-[600px] lg:sticky lg:top-32 self-start shadow-2xl overflow-hidden group">
 						<img
 							src={communityImage2}
 							alt="OSSAfrica community members collaborating"
@@ -81,7 +81,7 @@ export default function WhoWeAre() {
 								title="OSSAfrica Video"
 							/>
 						)}
-					</div>
+					</div> */}
 				</div>
 			</Container>
 		</section>
