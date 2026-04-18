@@ -191,7 +191,7 @@ export default function CommunityPage() {
 									</OSSButton>
 								) : (
 									<OSSButton
-										to={item.to!}
+										to={item.to ?? ""}
 										className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm w-fit mt-2"
 									>
 										{item.label}
