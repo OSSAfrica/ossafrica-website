@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Container from "@/components/primitives/Container";
 import PageHeader from "@/components/shared/PageHeader";
-import { EventCard, EVENTS_DATA } from "@/routes/index/Events";
+import { EVENTS_DATA, EventCard } from "@/routes/index/Events";
 
 export const Route = createFileRoute("/events/")({
 	component: EventsPage,
