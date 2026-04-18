@@ -49,10 +49,13 @@ interface ProjectResponse {
 	data: ProjectResource;
 }
 
+const FIVE_MINUTES = 5 * 60 * 1000;
+
 export function useProjects() {
 	return useQuery({
 		queryKey: ["projects"],
 		queryFn: () => fetchJson<ProjectsResponse>("/projects/?page[size]=100"),
+		staleTime: FIVE_MINUTES,
 	});
 }
 
@@ -60,6 +63,7 @@ export function useProject(id: string) {
 	return useQuery({
 		queryKey: ["projects", id],
 		queryFn: () => fetchJson<ProjectResponse>(`/projects/${id}/`),
+		staleTime: FIVE_MINUTES,
 		enabled: !!id,
 	});
 }
