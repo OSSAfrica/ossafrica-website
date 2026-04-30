@@ -131,7 +131,7 @@ export default function Footer() {
 				{/* Bottom Bar */}
 				<div className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
 					<p className="font-inter text-sm text-white/40">
-						© 2025 - Present | OSSAfrica. All rights reserved.
+						© 2026 OSSAfrica, under the terms of the <a href="https://github.com/OSSAfrica/Governance" target='_blank' className="hover:text-white transition-colors">Community Specification License 1.0</a>
 					</p>
 					<p className="font-inter text-sm text-white/40">
 						Site Developed with Caution by OSSAfrica
