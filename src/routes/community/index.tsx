@@ -125,7 +125,7 @@ const CONTRIBUTORS = [
 	},
 ];
 
-export default function CommunityPage() {
+function CommunityPage() {
 	return (
 		<div>
 			<PageHeader

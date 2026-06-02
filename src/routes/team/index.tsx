@@ -179,7 +179,7 @@ function MemberCard({ member }: { member: TeamMember }) {
 	);
 }
 
-export default function TeamPage() {
+function TeamPage() {
 	return (
 		<div>
 			<PageHeader

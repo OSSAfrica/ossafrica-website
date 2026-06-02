@@ -23,7 +23,7 @@ const STATUS_STYLES: Record<string, string> = {
 	archived: "bg-gray-100 text-gray-600",
 };
 
-export default function ProjectsPage() {
+function ProjectsPage() {
 	const { data, isLoading } = useProjects();
 	const projects = data?.data ?? [];
 
