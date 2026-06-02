@@ -7,12 +7,14 @@ on:
   schedule:
     - cron: '0 0 * * 1'
 
-permissions:
-  contents: read
-
+# Scorecard requires a PAT with repo scope to query commits on private
+# organisation repos — the default GITHUB_TOKEN is insufficient. This
+# workflow is disabled until the repo is public or a SCORECARD_TOKEN
+# secret has been configured.
 jobs:
   scorecard:
     runs-on: ubuntu-latest
+    if: false
     permissions:
       security-events: write
       id-token: write
