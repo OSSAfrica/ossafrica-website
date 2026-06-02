@@ -11,7 +11,6 @@ const NavLinks = [
 	{ name: "Community", href: "/community" },
 	// { name: "Resources", href: "/resources" },
 	{ name: "Events", href: "/events" },
-	{ name: "Team", href: "/team" },
 ];
 
 function JoinOurNetwork({ onClick }: { onClick?: () => void }) {

@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo.png";
 import Container from "@/components/primitives/Container";
 import CommunityArchitecture from "@/routes/index/CommunityArchitecture";
-import Contributors from "@/routes/index/Contributors";
 import Events from "@/routes/index/Events";
 import HeroSection from "@/routes/index/HeroSection";
 import PartnersCollaborators from "@/routes/index/PartnersCollaborators";
@@ -47,7 +46,6 @@ function Homepage() {
 			<CommunityArchitecture />
 			<Projects />
 			<Events />
-			<Contributors />
 		</>
 	);
 }
