@@ -15,7 +15,7 @@ export const Route = createFileRoute("/events/$slug")({
 	component: EventDetail,
 });
 
-export default function EventDetail() {
+function EventDetail() {
 	const event = Route.useLoaderData();
 
 	return (

@@ -43,13 +43,18 @@
     "@vitejs/plugin-react": "^5.0.4",
     "jsdom": "^27.0.0",
     "typescript": "^5.7.2",
-    "vite": "^7.1.7",
-    "vitest": "^3.0.5",
+    "vite": "^7.3.5",
+    "vitest": "^4.1.0",
     "web-vitals": "^5.1.0"
   },
   "pnpm": {
     "overrides": {
-      "seroval": "^1.4.2"
+      "seroval": "^1.4.2",
+      "rollup": "^4.61.0",
+      "picomatch@^2": "^2.3.2",
+      "picomatch@^4": "^4.0.4",
+      "postcss": "^8.5.15",
+      "ws": "^8.21.0"
     }
   }
 }

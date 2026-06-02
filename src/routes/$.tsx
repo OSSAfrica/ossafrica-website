@@ -7,7 +7,7 @@ export const Route = createFileRoute("/$")({
 	component: NotFound,
 });
 
-export default function NotFound() {
+function NotFound() {
 	return (
 		<div className="min-h-screen bg-background relative overflow-hidden flex items-center justify-center px-4 py-20">
 			{/* African-inspired Geometric Background Patterns */}

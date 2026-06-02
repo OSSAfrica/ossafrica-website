@@ -46,7 +46,7 @@ const LANG_COLORS = [
 	"#438eff",
 ];
 
-export default function ProjectDetail() {
+function ProjectDetail() {
 	const { slug } = Route.useParams();
 	const { data, isLoading, isError } = useProject(slug);
 

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
 	component: Homepage,
 });
 
-export default function Homepage() {
+function Homepage() {
 	return (
 		<>
 			<div className="bg-background shadow-2xl relative z-10">

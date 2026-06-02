@@ -70,11 +70,11 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
-  '/about-us': typeof AboutUsIndexRoute
-  '/community': typeof CommunityIndexRoute
-  '/events': typeof EventsIndexRoute
-  '/projects': typeof ProjectsIndexRoute
-  '/team': typeof TeamIndexRoute
+  '/about-us/': typeof AboutUsIndexRoute
+  '/community/': typeof CommunityIndexRoute
+  '/events/': typeof EventsIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/team/': typeof TeamIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -106,11 +106,11 @@ export interface FileRouteTypes {
     | '/$'
     | '/events/$slug'
     | '/projects/$slug'
-    | '/about-us'
-    | '/community'
-    | '/events'
-    | '/projects'
-    | '/team'
+    | '/about-us/'
+    | '/community/'
+    | '/events/'
+    | '/projects/'
+    | '/team/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,35 +166,35 @@ declare module '@tanstack/react-router' {
     '/team/': {
       id: '/team/'
       path: '/team'
-      fullPath: '/team'
+      fullPath: '/team/'
       preLoaderRoute: typeof TeamIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
-      fullPath: '/projects'
+      fullPath: '/projects/'
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/': {
       id: '/events/'
       path: '/events'
-      fullPath: '/events'
+      fullPath: '/events/'
       preLoaderRoute: typeof EventsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community/': {
       id: '/community/'
       path: '/community'
-      fullPath: '/community'
+      fullPath: '/community/'
       preLoaderRoute: typeof CommunityIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-us/': {
       id: '/about-us/'
       path: '/about-us'
-      fullPath: '/about-us'
+      fullPath: '/about-us/'
       preLoaderRoute: typeof AboutUsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
