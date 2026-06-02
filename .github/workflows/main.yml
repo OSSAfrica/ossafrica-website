@@ -12,6 +12,9 @@ permissions:
 
 jobs:
   codeql-analysis:
+    # Disabled: code scanning requires GitHub Advanced Security (paid feature
+    # for private repos). Re-enable when the repo is made public or GHAS is enabled.
+    if: false
     uses: ./.github/workflows/codeql.yml
 
   build-application:
