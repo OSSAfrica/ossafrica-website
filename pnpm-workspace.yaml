@@ -1,2 +1,10 @@
 allowBuilds:
   esbuild: false
+
+overrides:
+  seroval: ^1.4.2
+  rollup: ^4.61.0
+  "picomatch@^2": ^2.3.2
+  "picomatch@^4": ^4.0.4
+  postcss: ^8.5.15
+  ws: ^8.21.0
