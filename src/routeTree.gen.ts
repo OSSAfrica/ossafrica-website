@@ -14,6 +14,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as CommunityIndexRouteImport } from './routes/community/index'
+import { Route as CodeOfConductIndexRouteImport } from './routes/code-of-conduct/index'
 import { Route as AboutUsIndexRouteImport } from './routes/about-us/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
@@ -43,6 +44,11 @@ const CommunityIndexRoute = CommunityIndexRouteImport.update({
   path: '/community/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CodeOfConductIndexRoute = CodeOfConductIndexRouteImport.update({
+  id: '/code-of-conduct/',
+  path: '/code-of-conduct/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutUsIndexRoute = AboutUsIndexRouteImport.update({
   id: '/about-us/',
   path: '/about-us/',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us/': typeof AboutUsIndexRoute
+  '/code-of-conduct/': typeof CodeOfConductIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/events/': typeof EventsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us': typeof AboutUsIndexRoute
+  '/code-of-conduct': typeof CodeOfConductIndexRoute
   '/community': typeof CommunityIndexRoute
   '/events': typeof EventsIndexRoute
   '/projects': typeof ProjectsIndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/about-us/': typeof AboutUsIndexRoute
+  '/code-of-conduct/': typeof CodeOfConductIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/events/': typeof EventsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/projects/$slug'
     | '/about-us/'
+    | '/code-of-conduct/'
     | '/community/'
     | '/events/'
     | '/projects/'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/projects/$slug'
     | '/about-us'
+    | '/code-of-conduct'
     | '/community'
     | '/events'
     | '/projects'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/projects/$slug'
     | '/about-us/'
+    | '/code-of-conduct/'
     | '/community/'
     | '/events/'
     | '/projects/'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   EventsSlugRoute: typeof EventsSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   AboutUsIndexRoute: typeof AboutUsIndexRoute
+  CodeOfConductIndexRoute: typeof CodeOfConductIndexRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommunityIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/code-of-conduct/': {
+      id: '/code-of-conduct/'
+      path: '/code-of-conduct'
+      fullPath: '/code-of-conduct/'
+      preLoaderRoute: typeof CodeOfConductIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about-us/': {
       id: '/about-us/'
       path: '/about-us'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsSlugRoute: EventsSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   AboutUsIndexRoute: AboutUsIndexRoute,
+  CodeOfConductIndexRoute: CodeOfConductIndexRoute,
   CommunityIndexRoute: CommunityIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,

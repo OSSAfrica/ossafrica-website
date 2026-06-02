@@ -114,7 +114,7 @@ export default function Footer() {
 							</h3>
 							<ul className="space-y-4 font-inter text-white/60">
 								<li>
-									<a href="/" className="hover:text-white transition-colors">
+									<a href="/code-of-conduct" className="hover:text-white transition-colors">
 										Code of Conduct
 									</a>
 								</li>
