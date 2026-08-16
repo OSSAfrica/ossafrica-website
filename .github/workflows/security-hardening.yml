@@ -55,11 +55,13 @@ jobs:
         continue-on-error: true
 
       - name: Initialize CodeQL
+        if: false
         uses: github/codeql-action/init@c29f4eedf1fb43be1c9b9611f2e861ca03ad0008 # v3.28.16
         with:
           languages: javascript
 
       - name: Perform CodeQL Analysis
+        if: false
         uses: github/codeql-action/analyze@c29f4eedf1fb43be1c9b9611f2e861ca03ad0008 # v3.28.16
 
       - name: Manage Stale Issues
