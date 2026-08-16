@@ -1,0 +1,4 @@
+{
+	"$comment": "Projects OSSAfrica members contribute to that are NOT hosted in the OSSAfrica GitHub org. Each entry requires a 'full_name' ('owner/repo'). The site fetches live GitHub stats for each repo and merges any overrides below, so you only need to add extra fields when you want to customize what is shown. Example entry: { \"full_name\": \"facebook/react\", \"status\": \"active\", \"long_description\": \"Optional longer description.\", \"tags\": [\"javascript\"], \"homepage\": \"https://react.dev\" }",
+	"projects": []
+}
