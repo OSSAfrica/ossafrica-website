@@ -1,10 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-	Code2,
-	GitPullRequest,
-	MessageCircle,
-	Users,
-} from "lucide-react";
+import { Code2, GitPullRequest, MessageCircle, Users } from "lucide-react";
 import type React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
@@ -13,7 +8,6 @@ import PageHeader from "@/components/shared/PageHeader";
 export const Route = createFileRoute("/community/")({
 	component: CommunityPage,
 });
-
 
 type WayToJoin =
 	| {
@@ -68,7 +62,6 @@ const WAYS_TO_JOIN: WayToJoin[] = [
 	},
 ];
 
-
 function CommunityPage() {
 	return (
 		<div>
@@ -82,7 +75,6 @@ function CommunityPage() {
 					</>
 				}
 			/>
-
 
 			{/* Get Involved */}
 			<section className="py-16 md:py-24">
@@ -129,8 +121,6 @@ function CommunityPage() {
 					</div>
 				</Container>
 			</section>
-
-
 		</div>
 	);
 }

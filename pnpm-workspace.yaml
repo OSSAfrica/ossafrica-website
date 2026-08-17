@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: false
+  workerd: true
 
 overrides:
   seroval: ^1.4.2
