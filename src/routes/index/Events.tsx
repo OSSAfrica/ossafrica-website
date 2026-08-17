@@ -127,7 +127,7 @@ export function EventCard({
 			to="/events/$slug"
 			params={{ slug: event.slug }}
 			className={cn(
-				"relative group overflow-hidden border border-white/5 min-h-[350px] md:min-h-[400px] block",
+				"relative group overflow-hidden rounded-xl border border-white/5 min-h-[350px] md:min-h-[400px] block",
 				className,
 			)}
 		>
