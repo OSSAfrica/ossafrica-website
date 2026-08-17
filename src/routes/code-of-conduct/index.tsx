@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -114,9 +114,7 @@ function CodeOfConductPage() {
 
 					<div className="flex gap-16">
 						{/* Sidebar TOC */}
-						{sections.length > 0 && (
-							<TableOfContents sections={sections} />
-						)}
+						{sections.length > 0 && <TableOfContents sections={sections} />}
 
 						{/* Main content */}
 						<div className="flex-1 min-w-0">
@@ -191,9 +189,7 @@ function CodeOfConductPage() {
 											</p>
 										),
 										ul: ({ children }) => (
-											<ul className="mb-5 space-y-2">
-												{children}
-											</ul>
+											<ul className="mb-5 space-y-2">{children}</ul>
 										),
 										ol: ({ children }) => (
 											<ol className="mb-5 space-y-2 list-decimal pl-5 font-inter text-[15px] text-text-primary leading-[1.8]">
