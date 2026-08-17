@@ -1,35 +1,31 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type {
-	AnchorHTMLAttributes,
-	ButtonHTMLAttributes,
-	ReactNode,
-} from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type BaseProps = {
-	children: ReactNode;
-	className?: string;
-	/** Show the ArrowUpRight icon on the right. Defaults to true. */
-	icon?: boolean;
+  children: ReactNode;
+  className?: string;
+  /** Show the ArrowUpRight icon on the right. Defaults to true. */
+  icon?: boolean;
 };
 
 type AsButton = BaseProps &
-	ButtonHTMLAttributes<HTMLButtonElement> & {
-		href?: never;
-		to?: never;
-	};
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+  href?: never;
+  to?: never;
+};
 
 type AsAnchor = BaseProps &
-	AnchorHTMLAttributes<HTMLAnchorElement> & {
-		href: string;
-		to?: never;
-	};
+  AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string;
+  to?: never;
+};
 
 type AsLink = BaseProps & {
-	to: string;
-	href?: never;
-	onClick?: () => void;
-	className?: string;
+  to: string;
+  href?: never;
+  onClick?: () => void;
+  className?: string;
 };
 
 type OSSButtonProps = AsButton | AsAnchor | AsLink;
@@ -49,44 +45,44 @@ type OSSButtonProps = AsButton | AsAnchor | AsLink;
  * </OSSButton>
  */
 export default function OSSButton(props: OSSButtonProps) {
-	const { children, className = "", icon = true, ...rest } = props;
+  const { children, className = "", icon = true, ...rest } = props;
 
-	const baseClass = `font-ibm-plex-mono font-bold inline-flex items-center gap-2 transition-colors duration-200 ${className}`;
+  const baseClass = `font-ibm-plex-mono font-bold inline-flex items-center gap-2 transition-colors duration-200 ${className}`;
 
-	const content = (
-		<>
-			{children}
-			{icon && <ArrowUpRight size={16} />}
-		</>
-	);
+  const content = (
+    <>
+      {children}
+      {icon && <ArrowUpRight size={16}/>}
+    </>
+  );
 
-	if ("to" in rest && rest.to) {
-		const { to, onClick, ...linkRest } = rest as AsLink;
-		return (
-			<Link
-				to={to}
-				onClick={onClick}
-				className={baseClass}
-				{...(linkRest as object)}
-			>
-				{content}
-			</Link>
-		);
-	}
+  if ("to" in rest && rest.to) {
+    const { to, onClick, ...linkRest } = rest as AsLink;
+    return (
+      <Link
+        to={to}
+        onClick={onClick}
+        className={baseClass}
+        {...(linkRest as object)}
+      >
+        {content}
+      </Link>
+    );
+  }
 
-	if ("href" in rest && rest.href) {
-		const { ...anchorRest } = rest as AsAnchor;
-		return (
-			<a className={baseClass} {...anchorRest} target="_blank">
-				{content}
-			</a>
-		);
-	}
+  if ("href" in rest && rest.href) {
+    const { ...anchorRest } = rest as AsAnchor;
+    return (
+      <a className={baseClass} {...anchorRest} target="_blank">
+        {content}
+      </a>
+    );
+  }
 
-	const { ...btnRest } = rest as AsButton;
-	return (
-		<button type="button" className={baseClass} {...btnRest}>
-			{content}
-		</button>
-	);
+  const { ...btnRest } = rest as AsButton;
+  return (
+    <button type="button" className={baseClass} {...btnRest}>
+      {content}
+    </button>
+  );
 }

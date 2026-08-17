@@ -9,7 +9,7 @@ export default function WhoWeAre() {
 	// const videoId = "EdbWL9yeP9Y";
 
 	return (
-		<section className="py-16 md:py-24">
+		<section className="py-16 md:py-24 md:px-6 lg:px-12">
 			<Container>
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
 					{/* Left — text content */}
