@@ -1,18 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import externalProjectsFile from "@/data/external-projects.json";
-import {
-	fetchContributors,
-	fetchContributorsCount,
-	fetchExternalRepo,
-	fetchOrgRepos,
-	fetchReadme,
-	fetchRepoLanguages,
-} from "@/lib/github";
-import {
-	buildProjects,
-	type ExternalProjectFile,
-	type ProjectsResponse,
-} from "@/lib/projects";
+import { type ProjectsResponse } from "@/lib/projects";
 
 export type {
 	LanguageBreakdown,
@@ -37,34 +24,10 @@ async function fetchFromApi(): Promise<ProjectsResponse> {
 	return response.json();
 }
 
-async function buildFromGithub(): Promise<ProjectsResponse> {
-	const [orgRepos, externalFile] = await Promise.all([
-		fetchOrgRepos(),
-		Promise.resolve(externalProjectsFile as ExternalProjectFile),
-	]);
-	const data = await buildProjects(orgRepos, externalFile, {
-		getExternalRepo: fetchExternalRepo,
-		getLanguages: fetchRepoLanguages,
-		getContributorsCount: fetchContributorsCount,
-		getContributors: fetchContributors,
-		getReadme: fetchReadme,
-	});
-	return { data };
-}
-
-async function fetchProjects(): Promise<ProjectsResponse> {
-	try {
-		return await fetchFromApi();
-	} catch {
-		// No Pages Function in local dev — assemble directly from GitHub.
-		return buildFromGithub();
-	}
-}
-
 export function useProjects() {
 	return useQuery({
 		queryKey: ["projects"],
-		queryFn: fetchProjects,
+		queryFn: fetchFromApi,
 		staleTime: FIVE_MINUTES,
 	});
 }
@@ -72,7 +35,7 @@ export function useProjects() {
 export function useProject(id: string) {
 	return useQuery({
 		queryKey: ["projects"],
-		queryFn: fetchProjects,
+		queryFn: fetchFromApi,
 		staleTime: FIVE_MINUTES,
 		enabled: !!id,
 		select: (data) => {
