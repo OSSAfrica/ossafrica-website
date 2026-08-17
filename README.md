@@ -59,7 +59,7 @@ Projects are served by a Cloudflare Pages Function ([functions/api/projects.ts](
    wrangler kv namespace create PROJECTS_KV
    ```
 
-   Then uncomment the `[[kv_namespaces]]` block in [wrangler.toml](wrangler.toml) and paste the namespace ID into `id`/`preview_id`.
+   Then uncomment the `[[kv_namespaces]]` block in `wrangler.toml` and paste the namespace ID into `id`/`preview_id`.
 
 3. Test locally with the function and KV binding:
 
