@@ -17,8 +17,8 @@ export default function HeroSection() {
 			</div>
 			<p className="text-base md:text-lg lg:text-xl sm:max-w-xl md:max-w-xl text-muted-foreground lg:max-w-2xl leading-normal font-inter">
 				OSSAfrica is where Africa's developers and security professionals come
-				to build real projects, sharpen their skills, and raise the bar for
-				open source across the continent.
+				to build real projects, sharpen their skills, and raise the bar for open
+				source across the continent.
 			</p>
 			<OSSButton
 				to="/projects"
