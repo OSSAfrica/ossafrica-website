@@ -18,9 +18,11 @@ import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
 import { useProject } from "@/hooks/useProjects";
 import { highlightCodeBlock, highlightCss } from "@/lib/highlight";
+import ErrorPage from "@/components/shared/ErrorPage";
 
 export const Route = createFileRoute("/projects/$slug")({
 	component: ProjectDetail,
+	errorComponent: ErrorPage
 });
 
 const STATUS_LABELS: Record<string, string> = {
