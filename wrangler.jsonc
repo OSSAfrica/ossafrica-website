@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ossafrica",
-  "account_id": "5cab8ea435691eefac8f03be77837ba2",
+  //  "account_id": "5cab8ea435691eefac8f03be77837ba2",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-08-16",
   "compatibility_flags": [
