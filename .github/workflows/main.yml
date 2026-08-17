@@ -23,7 +23,8 @@ jobs:
       node-version: '22'
       pnpm-version: '10'
       upload-artifacts: ${{ github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' }}
-    secrets: inherit
+    secrets:
+      VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 
   deploy-cloudflare:
     needs: build-application
@@ -32,7 +33,9 @@ jobs:
     with:
       cloudflare-pages-project-name: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME }}
       branch: ${{ github.ref_name }}
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy-cloudflare-production:
     needs: build-application
@@ -41,4 +44,6 @@ jobs:
     with:
       cloudflare-pages-project-name: ${{ vars.CLOUDFLARE_PAGES_PRODUCTION_PROJECT_NAME }}
       branch: main
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
