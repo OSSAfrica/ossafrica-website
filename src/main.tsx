@@ -8,6 +8,8 @@ import { routeTree } from "./routeTree.gen";
 
 import "./styles/index.css";
 import reportWebVitals from "./reportWebVitals.ts";
+import NotFound from "./components/shared/NotFound.tsx";
+import ErrorPage from "./components/shared/ErrorPage.tsx";
 
 // Create a client
 const queryClient = new QueryClient();
@@ -20,6 +22,8 @@ const router = createRouter({
 	scrollRestoration: true,
 	defaultStructuralSharing: true,
 	defaultPreloadStaleTime: 0,
+	defaultNotFoundComponent: NotFound,
+	defaultErrorComponent: ErrorPage
 });
 
 // Register the router instance for type safety
