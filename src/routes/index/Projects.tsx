@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
+import { ArrowLeft, ArrowRight, GitFork, Settings, Star } from "lucide-react";
 import * as React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
@@ -13,8 +13,15 @@ import {
 import { type ProjectResource, useProjects } from "@/hooks/useProjects";
 
 function ProjectCard({ project }: { project: ProjectResource }) {
-  const { title, description, tags, logo, github_avatar_url } =
-    project.attributes;
+  const {
+    title,
+    description,
+    tags,
+    logo,
+    github_avatar_url,
+    github_stars,
+    github_forks,
+  } = project.attributes;
   const imageUrl = logo || github_avatar_url || null;
 
   return (
@@ -23,8 +30,7 @@ function ProjectCard({ project }: { project: ProjectResource }) {
       params={{ slug: project.id }}
       className="block h-full group/card"
     >
-      <div
-        className="bg-white border border-[#E5E5E5] p-8 h-full flex flex-col gap-6 transition-shadow duration-300 hover:shadow-xl">
+      <div className="bg-white border border-[#E5E5E5] p-8 h-full flex flex-col gap-6 transition-shadow duration-300 hover:shadow-xl">
         <div className="bg-[#FFF5F0] p-3 w-fit">
           {imageUrl ? (
             <img
@@ -33,27 +39,38 @@ function ProjectCard({ project }: { project: ProjectResource }) {
               className="w-8 h-8 object-contain"
             />
           ) : (
-            <Settings className="text-[#D47E53]" size={32}/>
+            <Settings className="text-[#D47E53]" size={32} />
           )}
         </div>
         <div className="space-y-4">
-          <h3
-            className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color group-hover/card:text-primary transition-colors">
+          <h3 className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color group-hover/card:text-primary transition-colors">
             {title}
           </h3>
           <p className="text-[#666666] font-inter text-base leading-relaxed">
             {description}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 mt-auto">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="bg-[#FFF5F0] text-[#D47E53] px-3 py-1 font-ibm-plex-mono text-sm"
-            >
-							{tag}
-						</span>
-          ))}
+        <div className="mt-auto space-y-4">
+          <div className="flex items-center gap-4 text-sm text-[#888888] font-inter">
+            <span className="flex items-center gap-1">
+              <Star size={14} />
+              {github_stars.toLocaleString()}
+            </span>
+            <span className="flex items-center gap-1">
+              <GitFork size={14} />
+              {github_forks.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="bg-[#FFF5F0] text-[#D47E53] px-3 py-1 font-ibm-plex-mono text-sm"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </Link>
@@ -63,7 +80,7 @@ function ProjectCard({ project }: { project: ProjectResource }) {
 export default function Projects() {
   const [api, setApi] = React.useState<CarouselApi>();
   const { data, isLoading } = useProjects();
-  const projects = data?.data ?? [];
+  const projects = (data?.data ?? []).slice(0, 4);
 
   return (
     <div
