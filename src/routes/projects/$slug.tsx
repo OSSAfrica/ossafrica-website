@@ -65,6 +65,19 @@ function toRawImageUrl(
 	return `https://raw.githubusercontent.com/${owner}/${repo}/${defaultBranch}/${clean}`;
 }
 
+function resolveGithubLink(
+	owner: string,
+	repo: string,
+	defaultBranch: string,
+	href: string,
+): string {
+	if (/^(https?:)?\/\//.test(href) || href.startsWith("#") || href.startsWith("data:")) {
+		return href;
+	}
+	const clean = href.startsWith("/") ? href.slice(1) : href;
+	return `https://github.com/${owner}/${repo}/blob/${defaultBranch}/${clean}`;
+}
+
 function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 	return {
 		h1: ({ children }: { children?: React.ReactNode }) => (
@@ -108,7 +121,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 		),
 		a: ({ href, children }: { href?: string; children?: ReactNode }) => (
 			<a
-				href={href}
+				href={href ? resolveGithubLink(owner, repo, defaultBranch, href) : href}
 				target="_blank"
 				rel="noopener noreferrer"
 				className="text-primary underline underline-offset-2 hover:text-dirt-color transition-colors"
