@@ -79,6 +79,8 @@ async function fetchReadme(
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context;
 
+  console.log("[/api/projects] Request received, fetching projects...", env.GITHUB_TOKEN);
+
   // --- KV cache check ---
   if (env.OSSAFRICA_WEBSITE_KV) {
     const cached = await env.OSSAFRICA_WEBSITE_KV.get(KV_KEY, "json");
@@ -96,7 +98,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   if (!token) {
     console.warn(
       "[/api/projects] GITHUB_TOKEN is not set – returning empty data. " +
-        "Set it in .dev.vars (local) or the Cloudflare dashboard (prod).",
+      "Set it in .dev.vars (local) or the Cloudflare dashboard (prod).",
     );
     return new Response(JSON.stringify({ data: [] }), {
       headers: {

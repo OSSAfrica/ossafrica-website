@@ -84,7 +84,7 @@ export default function CommunityArchitecture() {
 								return (
 									<div
 										key={card.id}
-										className={`bg-white rounded-xl p-6 md:p-10 lg:p-12 flex flex-col relative overflow-hidden group ${flexClass}`}
+										className={`bg-white p-6 md:p-10 lg:p-12 flex flex-col relative overflow-hidden group ${flexClass}`}
 									>
 										{/* Background Large Icon - using the absolute positioning and low opacity */}
 										<Icon className="size-30 text-primary/10 absolute top-5 right-0 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
