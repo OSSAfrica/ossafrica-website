@@ -1,13 +1,22 @@
-
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "ossafrica",
-    "pages_build_output_dir": "./dist",
-	"compatibility_date": "2026-08-16",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"observability": {
-		"enabled": true
-	}
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ossafrica",
+  "account_id": "5cab8ea435691eefac8f03be77837ba2",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-08-16",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OSSAFRICA_WEBSITE_KV",
+      "id": "37b36afc78fe456e8accda3d3f3739c8"
+    }
+  ],
+  "vars": {
+    "GITHUB_TOKEN": ""
+  }
 }

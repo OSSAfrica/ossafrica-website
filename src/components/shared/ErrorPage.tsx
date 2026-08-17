@@ -55,7 +55,8 @@ export default function ErrorPage() {
 					</h2>
 
 					<p className="font-inter text-base md:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-						Something went wrong in this digital landscape. Let's guide you back to familiar territory
+						Something went wrong in this digital landscape. Let's guide you back
+						to familiar territory
 					</p>
 				</div>
 

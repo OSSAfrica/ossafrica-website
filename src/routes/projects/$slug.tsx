@@ -15,14 +15,14 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
+import ErrorPage from "@/components/shared/ErrorPage";
 import PageHeader from "@/components/shared/PageHeader";
 import { useProject } from "@/hooks/useProjects";
 import { highlightCodeBlock, highlightCss } from "@/lib/highlight";
-import ErrorPage from "@/components/shared/ErrorPage";
 
 export const Route = createFileRoute("/projects/$slug")({
 	component: ProjectDetail,
-	errorComponent: ErrorPage
+	errorComponent: ErrorPage,
 });
 
 const STATUS_LABELS: Record<string, string> = {
