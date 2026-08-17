@@ -24,6 +24,7 @@ async function githubRequest(
   const headers: Record<string, string> = {
     Accept: accept,
     "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "oss-africa-website",
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -78,6 +79,7 @@ async function fetchReadme(
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context;
 
+  // --- KV cache check ---
   if (env.OSSAFRICA_WEBSITE_KV) {
     const cached = await env.OSSAFRICA_WEBSITE_KV.get(KV_KEY, "json");
     if (cached) {
@@ -90,46 +92,74 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     }
   }
 
-  const [orgRepos, externalFile] = await Promise.all([
-    githubFetch<GithubRepo[]>(
-      `/orgs/${GITHUB_ORG}/repos?per_page=100&sort=updated`,
-      env.GITHUB_TOKEN,
-    ),
-    Promise.resolve(externalProjectsFile as ExternalProjectFile),
-  ]);
-
-  const projects = await buildProjects(orgRepos, externalFile, {
-    getExternalRepo: (fullName) =>
-      githubFetch<GithubRepo>(`/repos/${fullName}`, env.GITHUB_TOKEN).catch(
-        () => null,
-      ),
-    getLanguages: (fullName) =>
-      githubFetch<Record<string, number>>(
-        `/repos/${fullName}/languages`,
-        env.GITHUB_TOKEN,
-      ).catch(() => ({})),
-    getContributorsCount: (fullName) =>
-      fetchContributorsCount(fullName, env.GITHUB_TOKEN),
-    getContributors: (fullName) =>
-      githubFetch<Contributor[]>(
-        `/repos/${fullName}/contributors?per_page=12`,
-        env.GITHUB_TOKEN,
-      ).catch(() => []),
-    getReadme: (fullName) => fetchReadme(fullName, env.GITHUB_TOKEN),
-  });
-
-  const payload: ProjectsResponse = { data: projects };
-
-  if (env.OSSAFRICA_WEBSITE_KV) {
-    await env.OSSAFRICA_WEBSITE_KV.put(KV_KEY, JSON.stringify(payload), {
-      expirationTtl: CACHE_TTL_SECONDS,
+  const token = env.GITHUB_TOKEN;
+  if (!token) {
+    console.warn(
+      "[/api/projects] GITHUB_TOKEN is not set – returning empty data. " +
+        "Set it in .dev.vars (local) or the Cloudflare dashboard (prod).",
+    );
+    return new Response(JSON.stringify({ data: [] }), {
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": CACHE_CONTROL,
+      },
     });
   }
 
-  return new Response(JSON.stringify(payload), {
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": CACHE_CONTROL,
-    },
-  });
+  try {
+    const [orgRepos, externalFile] = await Promise.all([
+      githubFetch<GithubRepo[]>(
+        `/orgs/${GITHUB_ORG}/repos?per_page=100&sort=updated`,
+        token,
+      ),
+      Promise.resolve(externalProjectsFile as ExternalProjectFile),
+    ]);
+
+    const projects = await buildProjects(orgRepos, externalFile, {
+      getExternalRepo: (fullName) =>
+        githubFetch<GithubRepo>(`/repos/${fullName}`, token).catch(
+          () => null,
+        ),
+      getLanguages: (fullName) =>
+        githubFetch<Record<string, number>>(
+          `/repos/${fullName}/languages`,
+          token,
+        ).catch(() => ({})),
+      getContributorsCount: (fullName) =>
+        fetchContributorsCount(fullName, token),
+      getContributors: (fullName) =>
+        githubFetch<Contributor[]>(
+          `/repos/${fullName}/contributors?per_page=12`,
+          token,
+        ).catch(() => []),
+      getReadme: (fullName) => fetchReadme(fullName, token),
+    });
+
+    const payload: ProjectsResponse = { data: projects };
+
+    if (env.OSSAFRICA_WEBSITE_KV) {
+      await env.OSSAFRICA_WEBSITE_KV.put(KV_KEY, JSON.stringify(payload), {
+        expirationTtl: CACHE_TTL_SECONDS,
+      });
+    }
+
+    return new Response(JSON.stringify(payload), {
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": CACHE_CONTROL,
+      },
+    });
+  } catch (err) {
+    console.error("[/api/projects] GitHub API fetch failed:", err);
+    return new Response(
+      JSON.stringify({ data: [], error: "GitHub API unavailable" }),
+      {
+        status: 502,
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+        },
+      },
+    );
+  }
 };

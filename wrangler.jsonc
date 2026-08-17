@@ -16,7 +16,5 @@
       "id": "37b36afc78fe456e8accda3d3f3739c8"
     }
   ],
-  "vars": {
-    "GITHUB_TOKEN": ""
-  }
+  "vars": {}
 }
