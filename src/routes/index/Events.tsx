@@ -127,7 +127,7 @@ export function EventCard({
 			to="/events/$slug"
 			params={{ slug: event.slug }}
 			className={cn(
-				"relative group overflow-hidden border border-white/5 min-h-[350px] md:min-h-[400px] block",
+				"relative group overflow-hidden rounded-xl border border-white/5 min-h-[350px] md:min-h-[400px] block",
 				className,
 			)}
 		>
@@ -184,7 +184,7 @@ export function EventCard({
 
 export default function Events() {
 	return (
-		<section className="bg-secondary py-24 text-white overflow-hidden shadow-2xl relative z-10">
+		<section className="bg-secondary py-24 text-white overflow-hidden relative z-10">
 			<div className="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
 				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-white/5 blur-[120px] -rotate-12 rounded-full" />
 			</div>

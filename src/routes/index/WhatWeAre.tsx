@@ -29,21 +29,26 @@ export default function WhatWeAre() {
 	// const accordionItems = ... (moved outside)
 
 	const ACCORDION_DURATION = 10000; // 12 seconds per item
+	const prefersReducedMotion =
+		typeof window !== "undefined"
+			? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+			: false;
 
 	// Auto-advance accordion and images together
 	// Auto-advance accordion and images together
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Timer should reset when activeItem changes
 	useEffect(() => {
+		if (prefersReducedMotion) return;
 		const interval = setInterval(() => {
 			setActiveItem((prev) => (prev + 1) % accordionItems.length);
 		}, ACCORDION_DURATION);
 		return () => clearInterval(interval);
-	}, [activeItem]);
+	}, [activeItem, prefersReducedMotion]);
 
 	return (
 		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start py-12 md:py-20">
 			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
-				<h2 className="font-ibm-plex-mono text-4xl md:text-5xl text-dirt-color font-medium mb-2">
+				<h2 className="font-ibm-plex-mono text-4xl md:text-5xl text-dirt-color font-medium mb-2 text-balance">
 					What is{" "}
 					<span className="inline-block text-white bg-dirt-color px-2 py-0 mt-2">
 						OSSAfrica?
@@ -56,7 +61,7 @@ export default function WhatWeAre() {
 							key={item.title}
 							type="button"
 							onClick={() => setActiveItem(index)}
-							className={`w-full text-left relative py-4 cursor-pointer group transition-all duration-300 border-b ${
+							className={`w-full text-left relative py-4 cursor-pointer group transition-opacity duration-300 border-b ${
 								activeItem === index
 									? "opacity-100 border-transparent"
 									: "opacity-60 hover:opacity-80 border-border"
@@ -94,14 +99,14 @@ export default function WhatWeAre() {
 				<img
 					src={images[0]}
 					alt="Spacer"
-					className="w-full h-full invisible relative z-0 object-cover"
+					className="w-full h-full invisible relative z-0 object-cover outline-none"
 				/>
 				{images.map((image, index) => (
 					<img
 						key={image}
 						src={image}
 						alt={`OSSAfrica Community ${index + 1}`}
-						className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 z-10 ${
+						className={`absolute inset-0 w-full h-full object-cover outline-none transition-opacity duration-1000 z-10 ${
 							index === activeItem ? "opacity-100" : "opacity-0"
 						}`}
 					/>
