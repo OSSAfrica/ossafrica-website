@@ -1,13 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Home } from "lucide-react";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
 import OSSButton from "@/components/primitives/OSSButton";
 
-export const Route = createFileRoute("/$")({
-	component: NotFound,
-});
-
-function NotFound() {
+export default function ErrorPage() {
 	return (
 		<div className="min-h-screen bg-background relative overflow-hidden flex items-center justify-center px-4 py-20">
 			{/* African-inspired Geometric Background Patterns */}
@@ -49,19 +44,18 @@ function NotFound() {
 				<div className="space-y-6">
 					<div className="relative inline-block">
 						<h1 className="font-ibm-plex-mono text-8xl md:text-9xl font-bold bg-linear-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-4 duration-500">
-							404
+							Error
 						</h1>
 						{/* Decorative underline */}
 						<div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-32 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
 					</div>
 
 					<h2 className="font-ibm-plex-mono text-2xl md:text-4xl font-semibold text-foreground mt-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
-						Lost in the Savanna
+						Chaos in the Savanna
 					</h2>
 
 					<p className="font-inter text-base md:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-						This path doesn't exist in our digital landscape. Let's guide you
-						back to familiar territory.
+						Something went wrong in this digital landscape. Let's guide you back to familiar territory
 					</p>
 				</div>
 
