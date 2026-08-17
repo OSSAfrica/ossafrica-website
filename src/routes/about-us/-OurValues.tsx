@@ -41,7 +41,7 @@ export default function OurValues() {
 					{VALUES.map(({ Icon, title, description }) => (
 						<div
 							key={title}
-							className="bg-white rounded-xl p-8 flex flex-col gap-6 relative overflow-hidden group"
+							className="bg-white p-8 flex flex-col gap-6 relative overflow-hidden group"
 						>
 							<Icon className="size-24 text-primary/10 absolute top-4 right-2 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
 							<div className="p-2 border-primary border inline-block bg-primary/10 w-fit relative z-10">

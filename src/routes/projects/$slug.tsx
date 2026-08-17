@@ -210,8 +210,8 @@ function ProjectDetail() {
   if (isLoading) {
     return (
       <div>
-        <div className="h-48 bg-[#1a1a1a] animate-pulse"/>
-        <section className="py-16 md:py-24">
+        <div className="h-48 bg-[#1a1a1a] animate-pulse md:px-6 lg:px-12"/>
+        <section className="py-16 md:py-24 md:px-6 lg:px-12">
           <Container>
             <div className="space-y-6 animate-pulse">
               <div className="h-4 w-32 bg-gray-200 rounded"/>
@@ -245,9 +245,10 @@ function ProjectDetail() {
 
   return (
     <div>
-      <PageHeader title={<span className="text-dirt-color">{a.title}</span>}/>
+      <PageHeader className="md:px-6 lg:px-12"
+                  title={<span className="text-dirt-color">{a.title}</span>}/>
 
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 md:px-6 lg:px-12">
         <Container>
           <Link
             to="/projects"

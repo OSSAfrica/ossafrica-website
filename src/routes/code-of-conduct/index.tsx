@@ -49,7 +49,7 @@ function extractH2s(markdown: string) {
 
 function TableOfContents({ sections }: { sections: string[] }) {
 	return (
-		<nav className="hidden lg:block w-64 shrink-0 sticky top-24 self-start">
+		<nav className="hidden lg:block w-64 shrink-0 sticky top-24 self-start md:px-6 lg:px-12">
 			<div>
 				<p className="font-ibm-plex-mono text-xs font-semibold text-[#999] uppercase tracking-widest mb-4">
 					On this page
@@ -89,6 +89,7 @@ function CodeOfConductPage() {
 	return (
 		<div>
 			<PageHeader
+				className="md:px-6 lg:px-12"
 				title={
 					<>
 						<span className="text-dirt-color">Code of </span>

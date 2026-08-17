@@ -143,7 +143,7 @@ export default function Header() {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono relative z-50 h-20">
+		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono relative z-50 h-20 md:px-6 lg:px-12 mt-3">
 			{/* Logo */}
 			<Link to="/" className="shrink-0">
 				<img
