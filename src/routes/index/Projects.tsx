@@ -4,12 +4,6 @@ import * as React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import { Button } from "@/components/ui/button";
-import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
 import { type ProjectResource, useProjects } from "@/hooks/useProjects";
 
 function ProjectCard({ project }: { project: ProjectResource }) {
@@ -78,9 +72,20 @@ function ProjectCard({ project }: { project: ProjectResource }) {
 }
 
 export default function Projects() {
-  const [api, setApi] = React.useState<CarouselApi>();
+  const scrollRef = React.useRef<HTMLDivElement>(null);
   const { data, isLoading } = useProjects();
   const projects = (data?.data ?? []).slice(0, 4);
+
+  const scroll = (direction: "prev" | "next") => {
+    if (!scrollRef.current) return;
+    const card = scrollRef.current.querySelector<HTMLElement>("[data-card]");
+    if (!card) return;
+    const amount = card.offsetWidth + 24;
+    scrollRef.current.scrollBy({
+      left: direction === "next" ? amount : -amount,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div
@@ -118,7 +123,7 @@ export default function Projects() {
             size="icon"
             aria-label="Previous project"
             className="bg-primary text-white rounded-none cursor-pointer"
-            onClick={() => api?.scrollPrev()}
+            onClick={() => scroll("prev")}
           >
             <ArrowLeft/>
           </Button>
@@ -127,37 +132,39 @@ export default function Projects() {
             size="icon"
             aria-label="Next project"
             className="bg-primary text-white rounded-none cursor-pointer"
-            onClick={() => api?.scrollNext()}
+            onClick={() => scroll("next")}
           >
             <ArrowRight/>
           </Button>
         </div>
       </Container>
 
-      {/* Edge-to-Edge Carousel Wrapper */}
-      <div className="w-full overflow-hidden mt-10 pl-6">
+      {/* Edge-to-Edge Scrollable Projects */}
+      <div className="w-full mt-10 pl-6">
         {isLoading ? (
-          <div className="flex gap-6 pl-0">
+          <div className="flex gap-6">
             {["a", "b", "c"].map((k) => (
               <div
                 key={k}
-                className="basis-[90%] md:basis-125 shrink-0 bg-white border border-[#E5E5E5] p-8 h-64 animate-pulse"
+                className="w-[85%] md:w-[420px] shrink-0 bg-white border border-[#E5E5E5] p-8 h-64 animate-pulse"
               />
             ))}
           </div>
         ) : (
-          <Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
-            <CarouselContent className="overflow-visible -ml-6">
-              {projects.map((project) => (
-                <CarouselItem
-                  key={project.id}
-                  className="pl-6 basis-[90%] md:basis-125"
-                >
-                  <ProjectCard project={project}/>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
+          <div
+            ref={scrollRef}
+            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide -ml-6 pl-6 pr-6"
+          >
+            {projects.map((project) => (
+              <div
+                key={project.id}
+                data-card
+                className="w-[85%] md:w-[420px] shrink-0 snap-start"
+              >
+                <ProjectCard project={project} />
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </div>
