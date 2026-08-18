@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 
-import externalProjectsFile from "@/data/external-projects.json";
+import externalProjectsFile from "../../src/data/external-projects.json";
 import {
   buildProjects,
   type Contributor,
@@ -10,7 +10,7 @@ import {
   type GithubRepo,
   parseLastPage,
   type ProjectsResponse,
-} from "@/lib/projects";
+} from "../../src/lib/projects";
 
 const KV_KEY = "projects";
 const CACHE_TTL_SECONDS = 6 * 60 * 60;
@@ -79,7 +79,7 @@ async function fetchReadme(
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context;
 
-  console.log("[/api/projects] Request received, fetching projects...", env.GITHUB_TOKEN);
+  console.log("[/api/projects] Request received, fetching projects...");
 
   // --- KV cache check ---
   if (env.OSSAFRICA_WEBSITE_KV) {
@@ -96,11 +96,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   const token = env.GITHUB_TOKEN;
   if (!token) {
-    console.warn(
-      "[/api/projects] GITHUB_TOKEN is not set – returning empty data. " +
-      "Set it in .dev.vars (local) or the Cloudflare dashboard (prod).",
-    );
-    return new Response(JSON.stringify({ data: [] }), {
+    return new Response(JSON.stringify({
+      data: [],
+      error: "GITHUB_TOKEN not set",
+      kv_bound: !!env.OSSAFRICA_WEBSITE_KV,
+    }), {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": CACHE_CONTROL,
@@ -145,7 +145,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       });
     }
 
-    return new Response(JSON.stringify(payload), {
+    return new Response(JSON.stringify({
+      ...payload,
+      _debug: { token_length: token.length, repo_count: projects.length, kv: !!env.OSSAFRICA_WEBSITE_KV },
+    }), {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": CACHE_CONTROL,
@@ -154,7 +157,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   } catch (err) {
     console.error("[/api/projects] GitHub API fetch failed:", err);
     return new Response(
-      JSON.stringify({ data: [], error: "GitHub API unavailable" }),
+      JSON.stringify({ data: [], error: "GitHub API unavailable", detail: err instanceof Error ? err.message : JSON.stringify(err) }),
       {
         status: 502,
         headers: {
