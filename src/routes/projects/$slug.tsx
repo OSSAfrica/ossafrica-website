@@ -10,7 +10,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Container from "@/components/primitives/Container";
