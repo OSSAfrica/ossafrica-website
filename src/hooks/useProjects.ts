@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { type ProjectsResponse } from "@/lib/projects";
+import type { ProjectsResponse } from "@/lib/projects";
 
 export type {
   LanguageBreakdown,
