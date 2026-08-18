@@ -7,9 +7,9 @@ import ReactDOM from "react-dom/client";
 import { routeTree } from "./routeTree.gen";
 
 import "./styles/index.css";
-import reportWebVitals from "./reportWebVitals.ts";
-import NotFound from "./components/shared/NotFound.tsx";
 import ErrorPage from "./components/shared/ErrorPage.tsx";
+import NotFound from "./components/shared/NotFound.tsx";
+import reportWebVitals from "./reportWebVitals.ts";
 
 // Create a client
 const queryClient = new QueryClient();
@@ -23,7 +23,7 @@ const router = createRouter({
 	defaultStructuralSharing: true,
 	defaultPreloadStaleTime: 0,
 	defaultNotFoundComponent: NotFound,
-	defaultErrorComponent: ErrorPage
+	defaultErrorComponent: ErrorPage,
 });
 
 // Register the router instance for type safety

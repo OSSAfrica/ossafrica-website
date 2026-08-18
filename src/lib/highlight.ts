@@ -30,99 +30,99 @@ import { githubDarkTheme } from "@tanstack/highlight/themes/github-dark";
 import { githubLightTheme } from "@tanstack/highlight/themes/github-light";
 
 export const highlighter = createHighlighter({
-	languages: [
-		apache,
-		css,
-		diff,
-		dockerfile,
-		ejs,
-		env,
-		html,
-		http,
-		js,
-		json,
-		jsx,
-		markdown,
-		mermaid,
-		nginx,
-		plaintext,
-		python,
-		scheme,
-		shell,
-		sql,
-		svelte,
-		toml,
-		ts,
-		tsrx,
-		tsx,
-		vue,
-		yaml,
-	],
+  languages: [
+    apache,
+    css,
+    diff,
+    dockerfile,
+    ejs,
+    env,
+    html,
+    http,
+    js,
+    json,
+    jsx,
+    markdown,
+    mermaid,
+    nginx,
+    plaintext,
+    python,
+    scheme,
+    shell,
+    sql,
+    svelte,
+    toml,
+    ts,
+    tsrx,
+    tsx,
+    vue,
+    yaml,
+  ],
 });
 
 export const highlightCss = createThemeCss({
-	light: githubLightTheme,
-	dark: githubDarkTheme,
-	darkSelector: "html.dark",
+  light: githubLightTheme,
+  dark: githubDarkTheme,
+  darkSelector: "html.dark",
 });
 
 const LANGUAGE_ALIASES: Record<string, string> = {
-	bash: "shell",
-	sh: "shell",
-	shell: "shell",
-	zsh: "shell",
-	"shell-session": "shell",
-	console: "shell",
-	javascript: "js",
-	js: "js",
-	node: "js",
-	typescript: "ts",
-	ts: "ts",
-	tsx: "tsx",
-	jsx: "jsx",
-	markdown: "markdown",
-	md: "markdown",
-	python: "python",
-	py: "python",
-	yaml: "yaml",
-	yml: "yaml",
-	json: "json",
-	css: "css",
-	html: "html",
-	sql: "sql",
-	toml: "toml",
-	diff: "diff",
-	docker: "dockerfile",
-	dockerfile: "dockerfile",
-	http: "http",
-	apache: "apache",
-	httpd: "apache",
-	ejs: "ejs",
-	env: "env",
-	mermaid: "mermaid",
-	nginx: "nginx",
-	plaintext: "plaintext",
-	scheme: "scheme",
-	svelte: "svelte",
-	tsrx: "tsrx",
-	vue: "vue",
+  bash: "shell",
+  sh: "shell",
+  shell: "shell",
+  zsh: "shell",
+  "shell-session": "shell",
+  console: "shell",
+  javascript: "js",
+  js: "js",
+  node: "js",
+  typescript: "ts",
+  ts: "ts",
+  tsx: "tsx",
+  jsx: "jsx",
+  markdown: "markdown",
+  md: "markdown",
+  python: "python",
+  py: "python",
+  yaml: "yaml",
+  yml: "yaml",
+  json: "json",
+  css: "css",
+  html: "html",
+  sql: "sql",
+  toml: "toml",
+  diff: "diff",
+  docker: "dockerfile",
+  dockerfile: "dockerfile",
+  http: "http",
+  apache: "apache",
+  httpd: "apache",
+  ejs: "ejs",
+  env: "env",
+  mermaid: "mermaid",
+  nginx: "nginx",
+  plaintext: "plaintext",
+  scheme: "scheme",
+  svelte: "svelte",
+  tsrx: "tsrx",
+  vue: "vue",
 };
 
 export function highlightCodeBlock(
-	code: string,
-	lang: string | undefined,
+  code: string,
+  lang: string | undefined,
 ): string | null {
-	if (!lang) {
-		return null;
-	}
-	const normalized = LANGUAGE_ALIASES[lang.toLowerCase()] ?? lang.toLowerCase();
-	if (!highlighter.listLanguages().includes(normalized)) {
-		return null;
-	}
-	try {
-		return highlighter.renderCodeBlockData({ code, lang: normalized })
-			.htmlMarkup;
-	} catch {
-		return null;
-	}
+  if (!lang) {
+    return null;
+  }
+  const normalized = LANGUAGE_ALIASES[lang.toLowerCase()] ?? lang.toLowerCase();
+  if (!highlighter.listLanguages().includes(normalized)) {
+    return null;
+  }
+  try {
+    return highlighter.renderCodeBlockData({ code, lang: normalized })
+      .htmlMarkup;
+  } catch {
+    return null;
+  }
 }

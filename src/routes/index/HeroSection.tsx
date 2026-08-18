@@ -7,8 +7,8 @@ export default function HeroSection() {
 		>
 			<div className="relative group">
 				{/* Hero Glow Effect - More Pronounced */}
-				<div className="absolute -inset-x-20 top-1/2 -translate-y-1/2 h-full bg-[#d78941] opacity-20 blur-[100px] rounded-full -z-10 pointer-events-none" />
-				<h1 className="sm:text-6xl sm:mt-20 md:text-7xl text-5xl md:max-w-4xl max-w-xl lg:mt-[-30px] lg:text-[6rem] lg:max-w-280">
+				<div className="absolute -inset-x-20 top-1/2 -translate-y-1/2 h-full bg-primary opacity-20 blur-[100px] rounded-full -z-10 pointer-events-none" />
+				<h1 className="sm:text-6xl sm:mt-20 md:text-7xl text-5xl md:max-w-4xl max-w-xl lg:-mt-7.5 lg:text-[6rem] lg:max-w-280 text-balance">
 					The Open Source & Security{" "}
 					<span className="font-medium bg-linear-to-b from-[#d78941] via-[#b56d2b] to-[#78350f] bg-clip-text text-transparent">
 						Standard for Africa

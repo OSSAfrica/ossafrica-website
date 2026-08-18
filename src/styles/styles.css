@@ -71,6 +71,14 @@ code {
 	}
 }
 
+.scrollbar-hide {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+	display: none;
+}
+
 @theme {
 	--font-ibm-plex-mono: "IBM Plex Mono", monospace;
 	--font-inter: "Inter", sans-serif;
