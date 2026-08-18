@@ -1,4 +1,9 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+	motion,
+	useReducedMotion,
+	useScroll,
+	useTransform,
+} from "framer-motion";
 import { Play, X } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -19,6 +24,7 @@ export default function VideoRevealSection({
 }: VideoRevealSectionProps) {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
+	const prefersReducedMotion = useReducedMotion();
 
 	const { scrollYProgress } = useScroll({
 		target: containerRef,
@@ -26,16 +32,19 @@ export default function VideoRevealSection({
 	});
 
 	// Three phases: expand (0-0.3), stay full (0.3-0.7), shrink back (0.7-1.0)
-	const scale = useTransform(
+	// Skip scroll-driven transforms for users who prefer reduced motion
+	const rawScale = useTransform(
 		scrollYProgress,
 		[0, 0.3, 0.7, 1],
 		[0.85, 1, 1, 0.85],
 	);
-	const borderRadius = useTransform(
+	const rawBorderRadius = useTransform(
 		scrollYProgress,
 		[0, 0.3, 0.7, 1],
 		[20, 0, 0, 20],
 	);
+	const scale = prefersReducedMotion ? 1 : rawScale;
+	const borderRadius = prefersReducedMotion ? 0 : rawBorderRadius;
 
 	const handlePlay = () => {
 		setIsPlaying(true);
@@ -52,7 +61,6 @@ export default function VideoRevealSection({
 	const subtitle = videoData?.subtitle || "Watch the film";
 
 	return (
-		// biome-ignore lint/correctness/useUniqueElementIds: ID used by MainLayout intersection observer
 		<div
 			id="video-reveal-section"
 			ref={containerRef}
@@ -85,7 +93,7 @@ export default function VideoRevealSection({
 								<button
 									type="button"
 									onClick={handleClose}
-									className="absolute top-4 right-4 md:top-8 md:right-8 z-50 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 cursor-pointer"
+									className="absolute top-4 right-4 md:top-8 md:right-8 z-50 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-colors duration-300 hover:scale-110 cursor-pointer"
 									aria-label="Close Video"
 								>
 									<X className="w-8 h-8" />
@@ -131,7 +139,7 @@ export default function VideoRevealSection({
 									<button
 										type="button"
 										onClick={handlePlay}
-										className="group relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-white/10 hover:bg-collab-heading-color backdrop-blur-sm rounded-full border border-white/30 transition-all duration-300 hover:scale-110 cursor-pointer shadow-2xl"
+										className="group relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-white/10 hover:bg-collab-heading-color backdrop-blur-sm rounded-full border border-white/30 transition-colors duration-300 hover:scale-110 cursor-pointer shadow-2xl"
 										aria-label="Play Video"
 									>
 										<div className="absolute inset-0 rounded-full bg-collab-heading-color opacity-0 group-hover:animate-ping" />

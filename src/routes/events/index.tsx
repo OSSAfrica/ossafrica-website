@@ -7,7 +7,7 @@ export const Route = createFileRoute("/events/")({
 	component: EventsPage,
 });
 
-export default function EventsPage() {
+function EventsPage() {
 	return (
 		<div>
 			<PageHeader

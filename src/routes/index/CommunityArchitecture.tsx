@@ -53,7 +53,7 @@ const ARCHITECTURE_DATA = [
 
 export default function CommunityArchitecture() {
 	return (
-		<section className="bg-secondary py-16 md:py-24 text-white overflow-hidden">
+		<section className="bg-secondary py-16 md:py-24 text-white overflow-hidden md:px-6 lg:px-12">
 			<Container>
 				{/* Header Section */}
 				<div className="flex flex-col gap-6 mb-16 max-w-3xl">

@@ -51,7 +51,7 @@ type OSSButtonProps = AsButton | AsAnchor | AsLink;
 export default function OSSButton(props: OSSButtonProps) {
 	const { children, className = "", icon = true, ...rest } = props;
 
-	const baseClass = `font-ibm-plex-mono font-bold inline-flex items-center gap-2 transition-colors duration-200 ${className}`;
+	const baseClass = `font-ibm-plex-mono font-bold inline-flex items-center gap-2 transition-colors duration-200 active:scale-[0.98] ${className}`;
 
 	const content = (
 		<>

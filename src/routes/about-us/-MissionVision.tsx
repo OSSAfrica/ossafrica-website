@@ -2,7 +2,7 @@ import Container from "@/components/primitives/Container";
 
 export default function MissionVision() {
 	return (
-		<section className="py-16 md:py-24 bg-background">
+		<section className="py-16 md:py-24 bg-background md:px-6 lg:px-12">
 			<Container>
 				<div className="flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-border">
 					{/* Mission */}

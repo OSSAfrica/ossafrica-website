@@ -1,0 +1,3 @@
+exclude = [
+  "https://github.com/OSSAfrica/ossafrica-website-backend",
+]
