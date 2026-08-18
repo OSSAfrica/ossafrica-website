@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 
-import externalProjectsFile from "@/data/external-projects.json";
+import externalProjectsFile from "../../src/data/external-projects.json";
 import {
   buildProjects,
   type Contributor,
@@ -10,7 +10,7 @@ import {
   type GithubRepo,
   parseLastPage,
   type ProjectsResponse,
-} from "@/lib/projects";
+} from "../../src/lib/projects";
 
 const KV_KEY = "projects";
 const CACHE_TTL_SECONDS = 6 * 60 * 60;
@@ -79,7 +79,7 @@ async function fetchReadme(
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context;
 
-  console.log("[/api/projects] Request received, fetching projects...", env.GITHUB_TOKEN);
+  console.log("[/api/projects] Request received, fetching projects...");
 
   // --- KV cache check ---
   if (env.OSSAFRICA_WEBSITE_KV) {
