@@ -96,11 +96,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   const token = env.GITHUB_TOKEN;
   if (!token) {
-    console.warn(
-      "[/api/projects] GITHUB_TOKEN is not set – returning empty data. " +
-      "Set it in .dev.vars (local) or the Cloudflare dashboard (prod).",
-    );
-    return new Response(JSON.stringify({ data: [] }), {
+    return new Response(JSON.stringify({
+      data: [],
+      error: "GITHUB_TOKEN not set",
+      kv_bound: !!env.OSSAFRICA_WEBSITE_KV,
+    }), {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": CACHE_CONTROL,
@@ -145,7 +145,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       });
     }
 
-    return new Response(JSON.stringify(payload), {
+    return new Response(JSON.stringify({
+      ...payload,
+      _debug: { token_length: token.length, repo_count: projects.length, kv: !!env.OSSAFRICA_WEBSITE_KV },
+    }), {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": CACHE_CONTROL,
