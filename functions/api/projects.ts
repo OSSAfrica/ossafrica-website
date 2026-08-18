@@ -154,7 +154,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   } catch (err) {
     console.error("[/api/projects] GitHub API fetch failed:", err);
     return new Response(
-      JSON.stringify({ data: [], error: "GitHub API unavailable" }),
+      JSON.stringify({ data: [], error: "GitHub API unavailable", detail: err instanceof Error ? err.message : JSON.stringify(err) }),
       {
         status: 502,
         headers: {
