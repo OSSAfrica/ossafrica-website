@@ -134,7 +134,7 @@ function EventDetail() {
                   Help spread the word and grow the community.
                 </p>
                 <OSSButton
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title} — ${event.date} at ${event.venue}`)}`}
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title} - ${event.date} at ${event.venue}`)}`}
                   className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm"
                 >
                   Share on X

@@ -8,7 +8,7 @@ on:
     - cron: '0 0 * * 1'
 
 # Scorecard requires a PAT with repo scope to query commits on private
-# organisation repos — the default GITHUB_TOKEN is insufficient. This
+# organisation repos - the default GITHUB_TOKEN is insufficient. This
 # workflow is disabled until the repo is public or a SCORECARD_TOKEN
 # secret has been configured.
 jobs:

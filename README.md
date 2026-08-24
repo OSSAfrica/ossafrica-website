@@ -1,16 +1,16 @@
 # OSSAfrica Website
 
-The official website for [OSSAfrica](https://ossafrica.org) — a community dedicated to growing open source culture across Africa.
+The official website for [OSSAfrica](https://ossafrica.org) - a community dedicated to growing open source culture across Africa.
 
 ## Tech Stack
 
-- **Framework** — [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build tool** — [Vite](https://vitejs.dev/)
-- **Routing** — [TanStack Router](https://tanstack.com/router) (file-based)
-- **Data fetching** — [TanStack Query](https://tanstack.com/query)
-- **Styling** — [Tailwind CSS v4](https://tailwindcss.com/)
-- **Linting & formatting** — [Biome](https://biomejs.dev/)
-- **Testing** — [Vitest](https://vitest.dev/)
+- **Framework** - [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- **Build tool** - [Vite](https://vitejs.dev/)
+- **Routing** - [TanStack Router](https://tanstack.com/router) (file-based)
+- **Data fetching** - [TanStack Query](https://tanstack.com/query)
+- **Styling** - [Tailwind CSS v4](https://tailwindcss.com/)
+- **Linting & formatting** - [Biome](https://biomejs.dev/)
+- **Testing** - [Vitest](https://vitest.dev/)
 
 ## Prerequisites
 
@@ -37,7 +37,7 @@ The app will be available at `http://localhost:5173`.
 | Variable | Description | Default |
 |---|---|---|
 | `VITE_API_BASE_URL` | Backend API base URL (partners) | `http://localhost:8000/api/v1` |
-| `VITE_GITHUB_TOKEN` | No-scope classic PAT for the local dev fallback (raises GitHub API limit from 60 to 5,000 req/hr). Not used in production. | — |
+| `VITE_GITHUB_TOKEN` | No-scope classic PAT for the local dev fallback (raises GitHub API limit from 60 to 5,000 req/hr). Not used in production. | - |
 
 ## Projects Data
 
@@ -53,7 +53,7 @@ Projects are served by a Cloudflare Pages Function ([functions/api/projects.ts](
    wrangler pages secret put GITHUB_TOKEN
    ```
 
-2. Enable KV caching (optional — the function works without it):
+2. Enable KV caching (optional - the function works without it):
 
    ```bash
    wrangler kv namespace create PROJECTS_KV

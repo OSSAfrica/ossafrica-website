@@ -98,7 +98,7 @@ export const EVENTS_DATA: Event[] = [
     status: "Upcoming",
     image: eventThumb1,
     description:
-      "A practical, beginner-friendly workshop covering the fundamentals of cybersecurity — from secure coding practices to penetration testing basics.",
+      "A practical, beginner-friendly workshop covering the fundamentals of cybersecurity - from secure coding practices to penetration testing basics.",
   },
 ];
 

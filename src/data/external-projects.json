@@ -1,8 +1,13 @@
 {
-	"$schema": "./external-projects.schema.json",
-	"projects": [
-		{
-			"full_name": "",
-		}
-	]
+  "$schema": "./external-projects.schema.json",
+  "projects": [
+    {
+      "full_name": "BurpBridge/burpbridge-android",
+      "logo": "https://avatars.githubusercontent.com/u/285522866?s=200&v=4"
+    },
+    {
+      "full_name": "BurpBridge/burpbridge-core",
+      "logo": "https://avatars.githubusercontent.com/u/285522866?s=200&v=4"
+    }
+  ]
 }

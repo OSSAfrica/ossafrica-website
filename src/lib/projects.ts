@@ -249,7 +249,7 @@ export async function buildProjects(
           entry,
         );
       }
-      // Use the declared full_name as the canonical slug/API path — GitHub
+      // Use the declared full_name as the canonical slug/API path - GitHub
       // can return a mismatched full_name after following redirects.
       const normalizedRepo = { ...repo, full_name: entry.full_name };
       const [languages, contributorsCount, readme, contributors] =
