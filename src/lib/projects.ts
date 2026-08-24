@@ -21,11 +21,11 @@ export type ProjectStatus =
 	| "archived";
 
 export interface ProjectAttributes {
-	title: string;
-	description: string;
-	long_description: string;
-	status: ProjectStatus;
-	is_external: boolean;
+  title: string;
+  description: string;
+  long_description: string;
+  status: ProjectStatus;
+  is_external: boolean;
 	logo: string | null;
 	github_url: string;
 	github_avatar_url: string;
@@ -118,22 +118,22 @@ export function languageBreakdownFrom(
 }
 
 export function repoToProject(
-	repo: GithubRepo,
-	languages: Record<string, number>,
-	contributorsCount = 0,
-	readme: string | null = null,
-	contributors: Contributor[] = [],
+  repo: GithubRepo,
+  languages: Record<string, number>,
+  contributorsCount = 0,
+  readme: string | null = null,
+  contributors: Contributor[] = [],
 	isExternal = false,
 ): ProjectResource {
-	return {
-		id: repo.full_name,
-		type: "project",
-		attributes: {
-			title: repo.name,
-			description: repo.description ?? "",
-			long_description: repo.description ?? "",
-			status: repo.archived ? "archived" : "active",
-			is_external: isExternal,
+  return {
+    id: repo.full_name,
+    type: "project",
+    attributes: {
+      title: repo.name,
+      description: repo.description ?? "",
+      long_description: repo.description ?? "",
+      status: repo.archived ? "archived" : "active",
+      is_external: isExternal,
 			logo: null,
 			github_url: repo.html_url,
 			github_avatar_url: repo.owner.avatar_url,
@@ -238,40 +238,40 @@ export async function buildProjects(
 			}),
 	);
 
-	const externalProjects = await Promise.all(
-		externalFile.projects.map(async (entry) => {
-			const repo = await enricher
-				.getExternalRepo(entry.full_name)
-				.catch(() => null);
-			if (!repo) {
-				return applyExternalOverrides(
-					repoToProject(placeholderRepo(entry), {}, 0, null, [], true),
-					entry,
-				);
-			}
-			// Use the declared full_name as the canonical slug/API path — GitHub
-			// can return a mismatched full_name after following redirects.
-			const normalizedRepo = { ...repo, full_name: entry.full_name };
-			const [languages, contributorsCount, readme, contributors] =
-				await Promise.all([
-					enricher.getLanguages(entry.full_name).catch(() => ({})),
-					enricher.getContributorsCount(entry.full_name).catch(() => 0),
-					enricher.getReadme(entry.full_name).catch(() => null),
-					enricher.getContributors(entry.full_name).catch(() => []),
-				]);
-			return applyExternalOverrides(
-				repoToProject(
-					normalizedRepo,
-					languages,
-					contributorsCount,
-					readme,
-					contributors,
+  const externalProjects = await Promise.all(
+    externalFile.projects.map(async (entry) => {
+      const repo = await enricher
+        .getExternalRepo(entry.full_name)
+        .catch(() => null);
+      if (!repo) {
+        return applyExternalOverrides(
+          repoToProject(placeholderRepo(entry), {}, 0, null, [], true),
+          entry,
+        );
+      }
+      // Use the declared full_name as the canonical slug/API path — GitHub
+      // can return a mismatched full_name after following redirects.
+      const normalizedRepo = { ...repo, full_name: entry.full_name };
+      const [languages, contributorsCount, readme, contributors] =
+        await Promise.all([
+          enricher.getLanguages(entry.full_name).catch(() => ({})),
+          enricher.getContributorsCount(entry.full_name).catch(() => 0),
+          enricher.getReadme(entry.full_name).catch(() => null),
+          enricher.getContributors(entry.full_name).catch(() => []),
+        ]);
+      return applyExternalOverrides(
+        repoToProject(
+          normalizedRepo,
+          languages,
+          contributorsCount,
+          readme,
+          contributors,
 					true,
-				),
-				entry,
-			);
-		}),
-	);
+        ),
+        entry,
+      );
+    }),
+  );
 
 	return [...orgProjects, ...externalProjects];
 }

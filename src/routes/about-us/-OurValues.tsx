@@ -24,7 +24,7 @@ const VALUES = [
 
 export default function OurValues() {
 	return (
-		<section className="bg-secondary py-16 md:py-24 text-white">
+		<section className="bg-secondary py-16 md:py-24 text-white md:px-6 lg:px-12">
 			<Container>
 				<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium leading-tight mb-4">
 					Our{" "}

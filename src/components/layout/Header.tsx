@@ -37,7 +37,7 @@ function NavList() {
 							to={item.href}
 							className={`relative text-sm font-medium pb-1 transition-colors duration-200 hover:text-primary ${
 								isActive
-									? "text-primary after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-primary after:content-[''] after:rounded-full"
+									? "text-primary after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:content-[''] after:rounded-full"
 									: "text-nav-text"
 							}`}
 						>
@@ -74,16 +74,21 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 			aria-modal={open}
 			aria-hidden={!open}
 			aria-label="Navigation menu"
-			className={`fixed top-0 left-0 right-0 z-[9999] flex flex-col bg-background shadow-2xl font-ibm-plex-mono transition-all duration-300 ease-in-out lg:hidden ${
+			className={`fixed top-0 left-0 right-0 z-9999 flex flex-col bg-background shadow-2xl font-ibm-plex-mono transition-[opacity,transform] duration-300 ease-in-out lg:hidden ${
 				open
 					? "opacity-100 translate-y-0 pointer-events-auto"
 					: "opacity-0 -translate-y-2 pointer-events-none"
 			}`}
 		>
 			{/* Header row — mirrors the real header */}
-			<div className="flex items-center justify-between px-6 h-20 border-b border-border/15 shrink-0">
+			<div className="flex items-center justify-between px-6 md:px-6 lg:px-12 h-20 border-b border-border/15 shrink-0">
 				<Link to="/" onClick={onClose} className="shrink-0">
-					<img src={transparentLogo} alt="OSSAfrica logo" width="100px" />
+					<img
+						src={transparentLogo}
+						alt="OSSAfrica logo"
+						width="100px"
+						className="outline-none"
+					/>
 				</Link>
 				<button
 					type="button"
@@ -141,7 +146,12 @@ export default function Header() {
 		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono relative z-50 h-20">
 			{/* Logo */}
 			<Link to="/" className="shrink-0">
-				<img src={transparentLogo} alt="OSSAfrica logo" width="100px" />
+				<img
+					src={transparentLogo}
+					alt="OSSAfrica logo"
+					width="100px"
+					className="outline-none"
+				/>
 			</Link>
 
 			{/* Desktop nav */}
