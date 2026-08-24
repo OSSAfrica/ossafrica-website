@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { GitFork, Settings, Star } from "lucide-react";
+import { ExternalLink, GitFork, Settings, Star } from "lucide-react";
 
 import Container from "@/components/primitives/Container";
 import PageHeader from "@/components/shared/PageHeader";
@@ -46,26 +46,26 @@ function ProjectsPage() {
 						Open source projects our community is actively building.
 					</p>
 
-          {isLoading ? (
-            <div className="flex flex-wrap gap-6">
-              {["a", "b", "c", "d", "e", "f"].map((k) => (
-                <div
-                  key={k}
-                  className="bg-white border border-[#E5E5E5] p-8 h-64 animate-pulse flex-1 min-w-70"
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-wrap gap-6">
-              {projects.map((project) => {
-                const a = project.attributes;
-                const imageUrl = a.logo || a.github_avatar_url || null;
-                return (
-                  <Link
-                    key={project.id}
-                    to="/projects/$slug"
-                    params={{ slug: project.id }}
-                    className="group bg-white border border-[#E5E5E5] p-8 flex flex-col gap-6 flex-1 min-w-70 hover:shadow-xl transition-shadow duration-300"
+					{isLoading ? (
+						<div className="flex flex-wrap gap-6">
+							{["a", "b", "c", "d", "e", "f"].map((k) => (
+								<div
+									key={k}
+									className="bg-white border border-[#E5E5E5] p-8 h-64 animate-pulse flex-1 min-w-70"
+								/>
+							))}
+						</div>
+					) : (
+						<div className="flex flex-wrap gap-6">
+							{projects.map((project) => {
+								const a = project.attributes;
+								const imageUrl = a.logo || a.github_avatar_url || null;
+								return (
+									<Link
+										key={project.id}
+										to="/projects/$slug"
+										params={{ slug: project.id }}
+										className="group bg-white border border-[#E5E5E5] p-8 flex flex-col gap-6 flex-1 min-w-70 hover:shadow-xl transition-shadow duration-300"
 									>
 										<div className="flex items-center justify-between">
 											<div className="bg-[#FFF5F0] p-3">
@@ -88,8 +88,8 @@ function ProjectsPage() {
 												</span>
 											)}
 											<span
-                        className={`font-ibm-plex-mono text-xs px-3 py-1 font-semibold ${STATUS_STYLES[a.status] ?? ""}`}
-                      >
+												className={`font-ibm-plex-mono text-xs px-3 py-1 font-semibold ${STATUS_STYLES[a.status] ?? ""}`}
+											>
 												{STATUS_LABELS[a.status] ?? a.status}
 											</span>
 										</div>
