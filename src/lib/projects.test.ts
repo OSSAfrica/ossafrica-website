@@ -3,6 +3,7 @@ import externalProjectsFile from "@/data/external-projects.json";
 import type { GithubRepo } from "@/lib/projects";
 import {
 	buildProjects,
+	contentHash,
 	type ExternalProjectFile,
 	repoToProject,
 } from "@/lib/projects";
@@ -112,6 +113,19 @@ describe("buildProjects", () => {
 		expect(projects).toHaveLength(1);
 		expect(projects[0].attributes.is_external).toBe(true);
 		expect(projects[0].attributes.description).toBe("kept");
+	});
+});
+
+describe("contentHash", () => {
+	it("is deterministic and hex-encoded", () => {
+		expect(contentHash("abc")).toBe(contentHash("abc"));
+		expect(contentHash("abc")).toMatch(/^[0-9a-f]{8}$/);
+	});
+
+	it("changes when content changes", () => {
+		expect(contentHash('{"projects":[]}')).not.toBe(
+			contentHash('{"projects":[{"full_name":"a/b"}]}'),
+		);
 	});
 });
 
