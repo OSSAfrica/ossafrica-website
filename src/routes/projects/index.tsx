@@ -30,6 +30,7 @@ function ProjectsPage() {
 	return (
 		<div>
 			<PageHeader
+				className="md:px-6 lg:px-12"
 				title={
 					<>
 						<span className="bg-dirt-color text-white px-3 py-1 inline-block mr-3">
@@ -40,7 +41,7 @@ function ProjectsPage() {
 				}
 			/>
 
-			<section className="py-16 md:py-24">
+			<section className="py-16 md:py-24 md:px-6 lg:px-12">
 				<Container>
 					<p className="font-inter text-lg text-text-primary mb-12 max-w-2xl">
 						Open source projects our community is actively building.
