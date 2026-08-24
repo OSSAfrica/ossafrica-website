@@ -1,0 +1,56 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "external-projects.schema.json",
+	"title": "OSSAfrica External Projects",
+	"description": "Projects OSSAfrica members contribute to that are NOT hosted in the OSSAfrica GitHub org. Each entry requires a 'full_name' ('owner/repo'). The site fetches live GitHub stats for each repo and merges any overrides, so you only need to add extra fields when you want to customize what is shown.",
+	"type": "object",
+	"properties": {
+		"$comment": {
+			"type": "string"
+		},
+		"projects": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["full_name"],
+				"additionalProperties": false,
+				"properties": {
+					"full_name": {
+						"type": "string",
+						"description": "GitHub repository slug, e.g. \"facebook/react\"",
+						"pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+					},
+					"status": {
+						"description": "Overrides the derived project status shown on cards",
+						"enum": ["active", "seeking_contributors", "completed", "archived"]
+					},
+					"description": {
+						"type": "string",
+						"description": "Short one-liner shown on cards (overrides the GitHub description)"
+					},
+					"long_description": {
+						"type": "string",
+						"description": "Longer text shown on the project detail page"
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Tag chips shown on cards (overrides GitHub topics)"
+					},
+					"homepage": {
+						"type": "string",
+						"format": "uri",
+						"description": "Project homepage URL"
+					},
+					"logo": {
+						"type": ["string", "null"],
+						"description": "URL to a logo image (falls back to the owner's avatar)"
+					}
+				}
+			}
+		}
+	},
+	"required": ["projects"]
+}

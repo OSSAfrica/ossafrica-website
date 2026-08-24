@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { GitFork, Settings, Star } from "lucide-react";
+import { ExternalLink, GitFork, Settings, Star } from "lucide-react";
 
 import Container from "@/components/primitives/Container";
 import PageHeader from "@/components/shared/PageHeader";
@@ -79,6 +79,14 @@ function ProjectsPage() {
 													<Settings className="text-[#D47E53]" size={28} />
 												)}
 											</div>
+										</div>
+										<div className="flex items-center gap-2">
+											{a.is_external && (
+												<span className="font-ibm-plex-mono text-xs px-3 py-1 font-semibold bg-[#FFF5F0] text-[#D47E53] inline-flex items-center gap-1">
+													<ExternalLink size={12} />
+													External
+												</span>
+											)}
 											<span
 												className={`font-ibm-plex-mono text-xs px-3 py-1 font-semibold ${STATUS_STYLES[a.status] ?? ""}`}
 											>
@@ -93,6 +101,11 @@ function ProjectsPage() {
 											<p className="font-inter text-sm text-[#666666] leading-relaxed">
 												{a.description}
 											</p>
+											{a.is_external && (
+												<p className="font-inter text-sm text-[#999999] italic">
+													OSSAfrica contributes to this project.
+												</p>
+											)}
 										</div>
 
 										<div className="flex items-center gap-4 text-[#666666] font-ibm-plex-mono text-sm">

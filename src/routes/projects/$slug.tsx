@@ -15,14 +15,14 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
+import ErrorPage from "@/components/shared/ErrorPage";
 import PageHeader from "@/components/shared/PageHeader";
 import { useProject } from "@/hooks/useProjects";
 import { highlightCodeBlock, highlightCss } from "@/lib/highlight";
-import ErrorPage from "@/components/shared/ErrorPage";
 
 export const Route = createFileRoute("/projects/$slug")({
 	component: ProjectDetail,
-	errorComponent: ErrorPage
+	errorComponent: ErrorPage,
 });
 
 const STATUS_LABELS: Record<string, string> = {
@@ -269,12 +269,34 @@ function ProjectDetail() {
 										<Settings className="text-[#D47E53]" size={32} />
 									)}
 								</div>
+								{a.is_external && (
+									<span className="font-ibm-plex-mono text-sm px-3 py-1 font-semibold bg-[#FFF5F0] text-[#D47E53] inline-flex items-center gap-1.5">
+										<ExternalLink size={14} />
+										External
+									</span>
+								)}
 								<span
 									className={`font-ibm-plex-mono text-sm px-3 py-1 font-semibold ${STATUS_STYLES[a.status] ?? ""}`}
 								>
 									{STATUS_LABELS[a.status] ?? a.status}
 								</span>
 							</div>
+
+							{a.is_external && (
+								<a
+									href={a.github_url}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="border border-[#D47E53]/40 bg-[#FFF5F0] p-4 font-inter text-sm text-text-primary leading-relaxed hover:border-[#D47E53] transition-colors block"
+								>
+									This is an external project that OSSAfrica contributes to — it
+									is maintained outside of the{" "}
+									<span className="text-primary underline underline-offset-2">
+										OSSAfrica GitHub organization
+									</span>
+									.
+								</a>
+							)}
 
 							<div>
 								<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-dirt-color mb-4">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Settings } from "lucide-react";
 import * as React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
@@ -13,7 +13,7 @@ import {
 import { type ProjectResource, useProjects } from "@/hooks/useProjects";
 
 function ProjectCard({ project }: { project: ProjectResource }) {
-	const { title, description, tags, logo, github_avatar_url } =
+	const { title, description, tags, logo, github_avatar_url, is_external } =
 		project.attributes;
 	const imageUrl = logo || github_avatar_url || null;
 
@@ -37,11 +37,22 @@ function ProjectCard({ project }: { project: ProjectResource }) {
 				</div>
 				<div className="space-y-4">
 					<h3 className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color group-hover/card:text-primary transition-colors">
-						{title}
+						{title}{" "}
+						{is_external && (
+							<span className="inline-flex items-center gap-1 align-middle bg-[#FFF5F0] text-[#D47E53] px-2 py-0.5 font-ibm-plex-mono text-xs font-semibold uppercase tracking-wide">
+								<ExternalLink size={12} />
+								External
+							</span>
+						)}
 					</h3>
 					<p className="text-[#666666] font-inter text-base leading-relaxed">
 						{description}
 					</p>
+					{is_external && (
+						<p className="font-inter text-sm text-[#999999] italic">
+							OSSAfrica contributes to this project.
+						</p>
+					)}
 				</div>
 				<div className="flex flex-wrap gap-2 mt-auto">
 					{tags.map((tag) => (

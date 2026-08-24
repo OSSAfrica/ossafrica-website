@@ -25,6 +25,7 @@ export interface ProjectAttributes {
 	description: string;
 	long_description: string;
 	status: ProjectStatus;
+	is_external: boolean;
 	logo: string | null;
 	github_url: string;
 	github_avatar_url: string;
@@ -122,6 +123,7 @@ export function repoToProject(
 	contributorsCount = 0,
 	readme: string | null = null,
 	contributors: Contributor[] = [],
+	isExternal = false,
 ): ProjectResource {
 	return {
 		id: repo.full_name,
@@ -131,6 +133,7 @@ export function repoToProject(
 			description: repo.description ?? "",
 			long_description: repo.description ?? "",
 			status: repo.archived ? "archived" : "active",
+			is_external: isExternal,
 			logo: null,
 			github_url: repo.html_url,
 			github_avatar_url: repo.owner.avatar_url,
@@ -242,7 +245,7 @@ export async function buildProjects(
 				.catch(() => null);
 			if (!repo) {
 				return applyExternalOverrides(
-					repoToProject(placeholderRepo(entry), {}),
+					repoToProject(placeholderRepo(entry), {}, 0, null, [], true),
 					entry,
 				);
 			}
@@ -263,6 +266,7 @@ export async function buildProjects(
 					contributorsCount,
 					readme,
 					contributors,
+					true,
 				),
 				entry,
 			);
