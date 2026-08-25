@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Code2, GitPullRequest, MessageCircle, Users } from "lucide-react";
 import type React from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
@@ -35,6 +36,14 @@ const WAYS_TO_JOIN: WayToJoin[] = [
       "Connect with developers, security researchers, and open source enthusiasts across Africa in real time.",
     href: "https://discord.gg/PfqjfXxYzh",
     label: "Join Discord",
+  },
+  {
+    Icon: FaWhatsapp,
+    title: "Join the WhatsApp Community",
+    description:
+      "Stay connected on WhatsApp - get announcements, share opportunities, and chat with members across Africa.",
+    href: "https://chat.whatsapp.com/JebLoR0Me5gGurkr9yDEVJ",
+    label: "Join WhatsApp",
   },
   {
     Icon: GitPullRequest,

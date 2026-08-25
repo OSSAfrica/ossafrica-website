@@ -35,7 +35,7 @@ type AsLink = BaseProps & {
 type OSSButtonProps = AsButton | AsAnchor | AsLink;
 
 /**
- * OSSButton — base CTA component for the OSSAfrica website.
+ * OSSButton - base CTA component for the OSSAfrica website.
  *
  * No built-in visual variants. Pass all styling via `className`.
  * Renders as:

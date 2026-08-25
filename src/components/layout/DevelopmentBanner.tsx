@@ -25,7 +25,7 @@ export default function DevelopmentBanner() {
 				<div className="flex items-center gap-3 flex-1">
 					<span className="text-base">🚧</span>
 					<p className="text-xs md:text-sm font-ibm-plex-mono text-primary/90 flex-1">
-						Site under development — Some features may not work as expected
+						Site under development - Some features may not work as expected
 					</p>
 				</div>
 				<button

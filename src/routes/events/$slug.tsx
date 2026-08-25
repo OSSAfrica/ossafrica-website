@@ -15,6 +15,13 @@ export const Route = createFileRoute("/events/$slug")({
   component: EventDetail,
 });
 
+function EventDescription({ html }: { html: string }) {
+  const className =
+    "font-inter text-lg text-text-primary leading-relaxed [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5";
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: static event data authored by maintainers
+  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 function EventDetail() {
   const event = Route.useLoaderData();
 
@@ -67,9 +74,9 @@ function EventDetail() {
                   className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-dirt-color mb-4">
                   About This Event
                 </h2>
-                <p className="font-inter text-lg text-text-primary leading-relaxed">
-                  {event.description ?? "More details coming soon."}
-                </p>
+                <EventDescription
+                  html={event.description ?? "More details coming soon."}
+                />
               </div>
 
               {/* Agenda */}
@@ -117,11 +124,11 @@ function EventDetail() {
                   <p className="font-inter text-sm opacity-90">{event.venue}</p>
                 </div>
                 <OSSButton
-                  href="https://discord.gg/PfqjfXxYzh"
+                  href={event.registration_link ?? "https://discord.gg/PfqjfXxYzh"}
                   icon={false}
                   className="bg-white text-dirt-color px-5 py-3 hover:bg-primary hover:text-white justify-center mt-2"
                 >
-                  Register Interest
+                  {event.registration_link ? "Register" : "Register Interest"}
                 </OSSButton>
               </div>
 
@@ -134,7 +141,7 @@ function EventDetail() {
                   Help spread the word and grow the community.
                 </p>
                 <OSSButton
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title} — ${event.date} at ${event.venue}`)}`}
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title} - ${event.date} at ${event.venue}`)}`}
                   className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm"
                 >
                   Share on X

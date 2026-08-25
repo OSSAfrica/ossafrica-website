@@ -156,7 +156,7 @@ function CodeOfConductPage() {
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
-                    // Skip the h1 — PageHeader already shows it
+                    // Skip the h1 - PageHeader already shows it
                     h1: () => null,
                     h2: ({ children }) => {
                       const id = slugify(String(children));

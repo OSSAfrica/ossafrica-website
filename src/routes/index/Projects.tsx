@@ -1,21 +1,20 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, GitFork, Settings, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Settings } from "lucide-react";
 import * as React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  type CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 import { type ProjectResource, useProjects } from "@/hooks/useProjects";
 
 function ProjectCard({ project }: { project: ProjectResource }) {
-  const {
-    title,
-    description,
-    tags,
-    logo,
-    github_avatar_url,
-    github_stars,
-    github_forks,
-  } = project.attributes;
+  const { title, description, tags, logo, github_avatar_url, is_external } =
+    project.attributes;
   const imageUrl = logo || github_avatar_url || null;
 
   return (
@@ -25,8 +24,8 @@ function ProjectCard({ project }: { project: ProjectResource }) {
       className="block h-full group/card"
     >
       <div
-        className="bg-white border border-border p-8 h-full flex flex-col gap-6 transition-shadow duration-300 hover:shadow-xl">
-        <div className="bg-primary-100 p-3 w-fit">
+        className="bg-white border border-[#E5E5E5] p-8 h-full flex flex-col gap-6 transition-shadow duration-300 hover:shadow-xl">
+        <div className="bg-[#FFF5F0] p-3 w-fit">
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -34,39 +33,39 @@ function ProjectCard({ project }: { project: ProjectResource }) {
               className="w-8 h-8 object-contain"
             />
           ) : (
-            <Settings className="text-primary-600" size={32}/>
+            <Settings className="text-[#D47E53]" size={32}/>
           )}
         </div>
         <div className="space-y-4">
           <h3
             className="font-ibm-plex-mono text-xl md:text-2xl font-bold text-dirt-color group-hover/card:text-primary transition-colors">
-            {title}
+            {title}{" "}
+            {is_external && (
+              <span
+                className="inline-flex items-center gap-1 align-middle bg-[#FFF5F0] text-[#D47E53] px-2 py-0.5 font-ibm-plex-mono text-xs font-semibold uppercase tracking-wide">
+								<ExternalLink size={12}/>
+								External
+							</span>
+            )}
           </h3>
-          <p className="text-muted-foreground font-inter text-base leading-relaxed">
+          <p className="text-[#666666] font-inter text-base leading-relaxed">
             {description}
           </p>
+          {is_external && (
+            <p className="font-inter text-sm text-[#999999] italic">
+              OSSAfrica contributes to this project.
+            </p>
+          )}
         </div>
-        <div className="mt-auto space-y-4">
-          <div className="flex items-center gap-4 text-sm text-muted-foreground font-inter">
-						<span className="flex items-center gap-1">
-							<Star size={14}/>
-              {github_stars.toLocaleString()}
+        <div className="flex flex-wrap gap-2 mt-auto">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="bg-[#FFF5F0] text-[#D47E53] px-3 py-1 font-ibm-plex-mono text-sm"
+            >
+							{tag}
 						</span>
-            <span className="flex items-center gap-1">
-							<GitFork size={14}/>
-              {github_forks.toLocaleString()}
-						</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="bg-primary-100 text-primary-600 px-3 py-1 font-ibm-plex-mono text-sm"
-              >
-								{tag}
-							</span>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </Link>
@@ -74,24 +73,13 @@ function ProjectCard({ project }: { project: ProjectResource }) {
 }
 
 export default function Projects() {
-  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const [api, setApi] = React.useState<CarouselApi>();
   const { data, isLoading } = useProjects();
-  const projects = (data?.data ?? []).slice(0, 4);
-
-  const scroll = (direction: "prev" | "next") => {
-    if (!scrollRef.current) return;
-    const card = scrollRef.current.querySelector<HTMLElement>("[data-card]");
-    if (!card) return;
-    const amount = card.offsetWidth + 24;
-    scrollRef.current.scrollBy({
-      left: direction === "next" ? amount : -amount,
-      behavior: "smooth",
-    });
-  };
+  const projects = data?.data ?? [];
 
   return (
     <div
-      className="bg-background shadow-2xl relative z-10 py-12 md:py-16 pb-20 md:pb-32 overflow-hidden md:px-6 lg:px-12">
+      className="bg-background shadow-2xl relative z-10 py-12 md:py-16 pb-20 md:pb-32 overflow-hidden">
       {/* Diagonal Background Decoration */}
       <div className="absolute inset-0 overflow-hidden -z-10 pointer-events-none">
         <div
@@ -125,7 +113,7 @@ export default function Projects() {
             size="icon"
             aria-label="Previous project"
             className="bg-primary text-white rounded-none cursor-pointer"
-            onClick={() => scroll("prev")}
+            onClick={() => api?.scrollPrev()}
           >
             <ArrowLeft/>
           </Button>
@@ -134,39 +122,37 @@ export default function Projects() {
             size="icon"
             aria-label="Next project"
             className="bg-primary text-white rounded-none cursor-pointer"
-            onClick={() => scroll("next")}
+            onClick={() => api?.scrollNext()}
           >
             <ArrowRight/>
           </Button>
         </div>
       </Container>
 
-      {/* Edge-to-Edge Scrollable Projects */}
-      <div className="w-full mt-10 pl-6">
+      {/* Edge-to-Edge Carousel Wrapper */}
+      <div className="w-full overflow-hidden mt-10 pl-6">
         {isLoading ? (
-          <div className="flex gap-6">
+          <div className="flex gap-6 pl-0">
             {["a", "b", "c"].map((k) => (
               <div
                 key={k}
-                className="w-[85%] md:w-105 shrink-0 bg-white border border-border p-8 h-64 animate-pulse"
+                className="basis-[90%] md:basis-125 shrink-0 bg-white border border-[#E5E5E5] p-8 h-64 animate-pulse"
               />
             ))}
           </div>
         ) : (
-          <div
-            ref={scrollRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide -ml-6 pl-6 pr-6"
-          >
-            {projects.map((project) => (
-              <div
-                key={project.id}
-                data-card
-                className="w-[85%] md:w-105 shrink-0 snap-start"
-              >
-                <ProjectCard project={project}/>
-              </div>
-            ))}
-          </div>
+          <Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
+            <CarouselContent className="overflow-visible -ml-6">
+              {projects.map((project) => (
+                <CarouselItem
+                  key={project.id}
+                  className="pl-6 basis-[90%] md:basis-125"
+                >
+                  <ProjectCard project={project}/>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         )}
       </div>
     </div>

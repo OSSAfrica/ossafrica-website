@@ -3,6 +3,7 @@
 import externalProjectsFile from "../../src/data/external-projects.json";
 import {
   buildProjects,
+  contentHash,
   type Contributor,
   type ExternalProjectFile,
   GITHUB_API_BASE,
@@ -12,9 +13,12 @@ import {
   type ProjectsResponse,
 } from "../../src/lib/projects";
 
-const KV_KEY = "projects";
 const CACHE_TTL_SECONDS = 6 * 60 * 60;
 const CACHE_CONTROL = "public, max-age=300";
+
+// Key includes a hash of the bundled external-projects.json so any change
+// to that file busts the cache automatically on the next deploy.
+const kvKey = `projects:${contentHash(JSON.stringify(externalProjectsFile))}`;
 
 async function githubRequest(
   path: string,
@@ -83,7 +87,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   // --- KV cache check ---
   if (env.OSSAFRICA_WEBSITE_KV) {
-    const cached = await env.OSSAFRICA_WEBSITE_KV.get(KV_KEY, "json");
+    const cached = await env.OSSAFRICA_WEBSITE_KV.get(kvKey, "json");
     if (cached) {
       return new Response(JSON.stringify(cached), {
         headers: {
@@ -140,7 +144,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const payload: ProjectsResponse = { data: projects };
 
     if (env.OSSAFRICA_WEBSITE_KV) {
-      await env.OSSAFRICA_WEBSITE_KV.put(KV_KEY, JSON.stringify(payload), {
+      await env.OSSAFRICA_WEBSITE_KV.put(kvKey, JSON.stringify(payload), {
         expirationTtl: CACHE_TTL_SECONDS,
       });
     }

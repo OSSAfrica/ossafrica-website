@@ -80,7 +80,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 					: "opacity-0 -translate-y-2 pointer-events-none"
 			}`}
 		>
-			{/* Header row — mirrors the real header */}
+			{/* Header row - mirrors the real header */}
 			<div className="flex items-center justify-between px-6 md:px-6 lg:px-12 h-20 border-b border-border/15 shrink-0">
 				<Link to="/" onClick={onClose} className="shrink-0">
 					<img

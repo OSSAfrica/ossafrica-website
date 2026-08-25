@@ -12,7 +12,7 @@ export default function WhoWeAre() {
 		<section className="py-16 md:py-24 md:px-6 lg:px-12">
 			<Container>
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-					{/* Left — text content */}
+					{/* Left - text content */}
 					<div className="flex flex-col gap-8">
 						<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium text-dirt-color leading-tight">
 							Who We Are
@@ -50,7 +50,7 @@ export default function WhoWeAre() {
 						</div>
 					</div>
 
-					{/* Right — video thumbnail */}
+					{/* Right - video thumbnail */}
 					{/* <div className="lg:w-1/2 relative aspect-4/3 lg:aspect-auto lg:h-[600px] lg:sticky lg:top-32 self-start shadow-2xl overflow-hidden group">
 						<img
 							src={communityImage2}
