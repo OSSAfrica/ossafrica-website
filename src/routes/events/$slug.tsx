@@ -15,6 +15,13 @@ export const Route = createFileRoute("/events/$slug")({
   component: EventDetail,
 });
 
+function EventDescription({ html }: { html: string }) {
+  const className =
+    "font-inter text-lg text-text-primary leading-relaxed [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5";
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: static event data authored by maintainers
+  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 function EventDetail() {
   const event = Route.useLoaderData();
 
@@ -67,15 +74,8 @@ function EventDetail() {
                   className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-dirt-color mb-4">
                   About This Event
                 </h2>
-                {/* Safe: EVENTS_DATA is static in-repo content, not user input.
-                    Sanitize if descriptions ever come from a CMS. */}
-                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static event data authored by maintainers */}
-                <div
-                  className="font-inter text-lg text-text-primary leading-relaxed [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      event.description ?? "More details coming soon.",
-                  }}
+                <EventDescription
+                  html={event.description ?? "More details coming soon."}
                 />
               </div>
 
