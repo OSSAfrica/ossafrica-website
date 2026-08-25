@@ -1,8 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
-import eventThumb1 from "@/assets/community/images/image-1.jpg";
-import eventThumb2 from "@/assets/community/images/image-2.jpg";
-import eventThumb3 from "@/assets/community/images/image-3.jpg";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import { cn } from "@/lib/utils";
@@ -20,85 +17,39 @@ export interface Event {
   image: string;
   description?: string;
   agenda?: { time: string; title: string }[];
+  registration_link?: string;
 }
 
 export const EVENTS_DATA: Event[] = [
   {
     id: "1",
-    slug: "open-source-foundation-conference-2026",
-    title: "Open Source Foundation Conference",
-    date: "Mar 15, 2026",
-    time: "10:00 AM WAT",
-    venue: "Kigali Convention Centre, Rwanda",
-    status: "Upcoming",
-    image: eventThumb1,
-    description:
-      "A flagship gathering of open source contributors, maintainers, and advocates from across Africa. Expect keynotes, workshops, and deep-dive sessions on building sustainable open source projects.",
-    agenda: [
-      { time: "9:00 AM", title: "Registration & Networking" },
-      {
-        time: "10:00 AM",
-        title: "Opening Keynote: The State of Open Source in Africa",
-      },
-      {
-        time: "11:30 AM",
-        title: "Workshop: Contributing to Global OSS Projects",
-      },
-      { time: "2:00 PM", title: "Panel: Funding & Sustaining Open Source" },
-      { time: "4:00 PM", title: "Lightning Talks" },
-      { time: "5:30 PM", title: "Closing & Networking" },
-    ],
-  },
-  {
-    id: "2",
-    slug: "security-africa-meetup-2026",
-    title: "Security Africa Meetup 2026",
-    date: "Jan 22, 2026",
-    time: "2:00 PM WAT",
-    venue: "Lagos Tech Hub, Nigeria",
-    status: "Ongoing",
-    image: eventThumb2,
-    description:
-      "A hands-on security meetup bringing together InfoSec professionals, ethical hackers, and developers to share knowledge on the latest threats and defences relevant to African infrastructure.",
-    agenda: [
-      { time: "2:00 PM", title: "Welcome & Introductions" },
-      { time: "2:30 PM", title: "Talk: Mobile Money API Security" },
-      { time: "3:30 PM", title: "CTF Challenge Kickoff" },
-      { time: "5:00 PM", title: "CTF Debrief & Awards" },
-      { time: "5:30 PM", title: "Open Networking" },
-    ],
-  },
-  {
-    id: "3",
-    slug: "african-open-source-summit-2025",
-    title: "African Open Source Summit",
-    date: "Dec 10, 2025",
-    time: "9:00 AM WAT",
-    venue: "Museum of Science, Nairobi",
+    slug: "advancing-open-source-security-in-africa",
+    title: "Advancing Open Source Security in Africa",
+    date: "Mar 27, 2026",
+    time: "08:00 PM GMT",
+    venue: "Online",
     status: "Past",
-    image: eventThumb3,
+    image: "/events/advancing-security.png",
     description:
-      "The annual OSSAfrica summit bringing together the continent's brightest open source minds for a full day of talks, workshops, and community building.",
+      "<p>Join us for the first OSSAfrica virtual event, “Advancing Open Source Security in Africa: " +
+      "OpenSSF and OSSAfrica.” This session will introduce the foundations of open source and " +
+      "open source security, why they matter in today’s technology ecosystem, and how communities " +
+      "across Africa can meaningfully participate in shaping the future of secure software.</p>" +
+      "<p class='mt-1.5'>Hosted by OSSAfrica in collaboration with members of the Open Source Security Foundation " +
+      "(OpenSSF) and the broader open source community, the discussion will explore the benefits " +
+      "of open source, current trends in open source security, and the opportunities available for " +
+      "developers, students, organizations, and institutions to get involved.</p>" +
+      "<p class='mt-1.5'>Through a panel conversation with experienced contributors and leaders in the open source " +
+      "security ecosystem, attendees will gain practical insights into how open collaboration " +
+      "strengthens software security and how African communities can play an active role in the " +
+      "global open source movement.</p>",
     agenda: [
-      { time: "9:00 AM", title: "Opening Ceremony" },
-      { time: "10:00 AM", title: "Keynote: Open Source as Infrastructure" },
-      { time: "12:00 PM", title: "Lunch & Networking" },
-      { time: "1:30 PM", title: "Breakout Sessions" },
-      { time: "4:00 PM", title: "Community Awards" },
-      { time: "5:00 PM", title: "Closing Remarks" },
+      { time: "08:00 PM", title: "Opening Ceremony" },
+      { time: "08:10 PM", title: "Discussion: Open Source as Infrastructure" },
+      { time: "09:00 PM", title: "Q&A Session" },
+      { time: "10:30 PM", title: "Closing Remarks" },
     ],
-  },
-  {
-    id: "4",
-    slug: "cyber-security-workshop-2026",
-    title: "Cyber Security Workshop",
-    date: "Apr 05, 2026",
-    time: "11:30 AM WAT",
-    venue: "Cape Town Innovation Lab, SA",
-    status: "Upcoming",
-    image: eventThumb1,
-    description:
-      "A practical, beginner-friendly workshop covering the fundamentals of cybersecurity - from secure coding practices to penetration testing basics.",
+    registration_link: "https://luma.com/0fxgi2da",
   },
 ];
 
@@ -115,13 +66,14 @@ export const getStatusColor = (status: EventStatus) => {
   }
 };
 
-export function EventCard({
-                            event,
-                            className,
-                          }: {
-  event: Event;
-  className?: string;
-}) {
+export function EventCard(
+  {
+    event,
+    className,
+  }: {
+    event: Event;
+    className?: string;
+  }) {
   return (
     <Link
       to="/events/$slug"

@@ -124,11 +124,11 @@ function EventDetail() {
                   <p className="font-inter text-sm opacity-90">{event.venue}</p>
                 </div>
                 <OSSButton
-                  href="https://discord.gg/PfqjfXxYzh"
+                  href={event.registration_link ?? "https://discord.gg/PfqjfXxYzh"}
                   icon={false}
                   className="bg-white text-dirt-color px-5 py-3 hover:bg-primary hover:text-white justify-center mt-2"
                 >
-                  Register Interest
+                  {event.registration_link ? "Register" : "Register Interest"}
                 </OSSButton>
               </div>
 
