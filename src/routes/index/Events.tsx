@@ -46,8 +46,8 @@ export const EVENTS_DATA: Event[] = [
     agenda: [
       { time: "08:00 PM", title: "Opening Ceremony" },
       { time: "08:10 PM", title: "Discussion: Open Source as Infrastructure" },
-      { time: "09:00 PM", title: "Q&A Session" },
-      { time: "10:30 PM", title: "Closing Remarks" },
+      { time: "08:40 PM", title: "Q&A Session" },
+      { time: "09:00 PM", title: "Closing Remarks" },
     ],
     registration_link: "https://luma.com/0fxgi2da",
   },
