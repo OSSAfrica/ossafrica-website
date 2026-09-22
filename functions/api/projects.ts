@@ -19,6 +19,18 @@ const CACHE_CONTROL = "public, max-age=300";
 // Key includes a hash of the bundled external-projects.json so any change
 // to that file busts the cache automatically on the next deploy.
 const kvKey = `projects:${contentHash(JSON.stringify(externalProjectsFile))}`;
+// Non-expiring copy of the last good payload, served when GitHub is down or
+// the token is rejected so the projects page keeps working.
+const staleKvKey = `${kvKey}:stale`;
+
+function jsonResponse(body: unknown, cacheControl = CACHE_CONTROL): Response {
+  return new Response(JSON.stringify(body), {
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": cacheControl,
+    },
+  });
+}
 
 async function githubRequest(
   path: string,
@@ -89,27 +101,14 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   if (env.OSSAFRICA_WEBSITE_KV) {
     const cached = await env.OSSAFRICA_WEBSITE_KV.get(kvKey, "json");
     if (cached) {
-      return new Response(JSON.stringify(cached), {
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": CACHE_CONTROL,
-        },
-      });
+      return jsonResponse(cached);
     }
   }
 
   const token = env.GITHUB_TOKEN;
   if (!token) {
-    return new Response(JSON.stringify({
-      data: [],
-      error: "GITHUB_TOKEN not set",
-      kv_bound: !!env.OSSAFRICA_WEBSITE_KV,
-    }), {
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": CACHE_CONTROL,
-      },
-    });
+    console.error("[/api/projects] GITHUB_TOKEN not set");
+    return serveStale(env);
   }
 
   try {
@@ -144,31 +143,37 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const payload: ProjectsResponse = { data: projects };
 
     if (env.OSSAFRICA_WEBSITE_KV) {
-      await env.OSSAFRICA_WEBSITE_KV.put(kvKey, JSON.stringify(payload), {
-        expirationTtl: CACHE_TTL_SECONDS,
-      });
+      const body = JSON.stringify(payload);
+      await Promise.all([
+        env.OSSAFRICA_WEBSITE_KV.put(kvKey, body, {
+          expirationTtl: CACHE_TTL_SECONDS,
+        }),
+        env.OSSAFRICA_WEBSITE_KV.put(staleKvKey, body),
+      ]);
     }
 
-    return new Response(JSON.stringify({
-      ...payload,
-      _debug: { token_length: token.length, repo_count: projects.length, kv: !!env.OSSAFRICA_WEBSITE_KV },
-    }), {
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": CACHE_CONTROL,
-      },
-    });
+    return jsonResponse(payload);
   } catch (err) {
     console.error("[/api/projects] GitHub API fetch failed:", err);
-    return new Response(
-      JSON.stringify({ data: [], error: "GitHub API unavailable", detail: err instanceof Error ? err.message : JSON.stringify(err) }),
-      {
-        status: 502,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "no-store",
-        },
-      },
-    );
+    return serveStale(env);
   }
 };
+
+async function serveStale(env: Env): Promise<Response> {
+  const stale = env.OSSAFRICA_WEBSITE_KV
+    ? await env.OSSAFRICA_WEBSITE_KV.get(staleKvKey, "json")
+    : null;
+  if (stale) {
+    return jsonResponse(stale);
+  }
+  return new Response(
+    JSON.stringify({ data: [], error: "GitHub API unavailable" }),
+    {
+      status: 502,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      },
+    },
+  );
+}
