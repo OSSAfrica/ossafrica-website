@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Settings } from "lucide-react";
 import * as React from "react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
+import ProjectsRefreshNotice from "@/components/shared/ProjectsRefreshNotice";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -74,7 +75,7 @@ function ProjectCard({ project }: { project: ProjectResource }) {
 
 export default function Projects() {
   const [api, setApi] = React.useState<CarouselApi>();
-  const { data, isLoading } = useProjects();
+  const { data, isLoading, isError, isFetching, refetch } = useProjects();
   const projects = data?.data ?? [];
 
   return (
@@ -107,6 +108,7 @@ export default function Projects() {
             See More
           </OSSButton>
         </div>
+        {isError && <ProjectsRefreshNotice retry={() => void refetch()} refreshing={isFetching} />}
         <div className="flex justify-end mt-10 gap-2 mb-20">
           <Button
             variant="ghost"

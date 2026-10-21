@@ -14,7 +14,7 @@ The official website for [OSSAfrica](https://ossafrica.org) - a community dedica
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 20+
+- [Node.js](https://nodejs.org/) 22.18+
 - [pnpm](https://pnpm.io/) 9+
 
 ## Getting Started
@@ -30,51 +30,72 @@ cp .env.example .env
 pnpm dev
 ```
 
-The app will be available at `http://localhost:5173`.
+The app will be available at `http://localhost:3000`.
 
 ## Environment Variables
 
 | Variable | Description | Default |
 |---|---|---|
 | `VITE_API_BASE_URL` | Backend API base URL (partners) | `http://localhost:8000/api/v1` |
-| `VITE_GITHUB_TOKEN` | No-scope classic PAT for the local dev fallback (raises GitHub API limit from 60 to 5,000 req/hr). Not used in production. | - |
+| `GITHUB_TOKEN` | Optional for a manual project refresh; used only by the Node script, never exposed to the browser. Ordinary CI builds do not fetch GitHub data. | - |
 
 ## Projects Data
 
-Projects are served by a Cloudflare Pages Function ([functions/api/projects.ts](functions/api/projects.ts)) at `/api/projects`. It fetches the [OSSAfrica](https://github.com/OSSAfrica) org repos plus [src/data/external-projects.json](src/data/external-projects.json) (repos the community contributes to outside the org), and caches the combined result in Cloudflare KV for 6 hours. The frontend calls `/api/projects` and falls back to assembling directly from GitHub in local dev (when no Pages Function is running).
+The website renders a validated [bundled snapshot](src/data/projects-snapshot.json) immediately, then checks `/api/projects.json` for newer data. A dedicated Cloudflare Worker reads the production project list from its own KV namespace. `/api/projects` remains compatible with older clients. Visitor requests never trigger GitHub fetches. If KV or the update request fails, saved projects remain available; an older response cannot replace a newer list already cached in the browser.
 
-> GitHub's unauthenticated API is limited to 60 requests/hour per IP. Set `VITE_GITHUB_TOKEN` in your `.env` for local dev, and the `GITHUB_TOKEN` secret in production, so you stay under the 5,000/hour limit.
+### Background refreshes
 
-### One-time Cloudflare setup
+The `ossafrica-projects` Worker schedules a refresh daily at **06:17 UTC**, independently of website deployments. The schedule places one small message on Cloudflare Queues; the same Worker consumes it, with at most one refresh at a time and two delayed retries on failure. It fetches all public OSSAfrica repositories and the curated [external projects](src/data/external-projects.json), validates every result, and replaces the saved snapshot only when the whole refresh succeeds. The snapshot has no expiry. Missing repositories, duplicate IDs, incomplete enrichment, private external repositories, and authentication errors fail the refresh while preserving the existing data.
 
-1. Set the `GITHUB_TOKEN` secret so the function stays under GitHub's rate limit:
+A private GitHub App requests a fresh installation access token on each refresh. These short-lived tokens are never stored in KV or sent to the browser. The App has only read access to Contents and Metadata. Its signing key lives in a Cloudflare secret; it must be replaced if revoked, but routine installation-token expiration is handled automatically.
 
-   ```bash
-   wrangler pages secret put GITHUB_TOKEN
-   ```
+There are **no scheduled GitHub Actions rebuilds**. GitHub Actions builds and deploys the website when code changes. New projects and updated statistics come from the Worker without redeploying the site. Worker code or curated external-project changes require a Worker deployment.
 
-2. Enable KV caching (optional - the function works without it):
+### One-time GitHub App setup
 
-   ```bash
-   wrangler kv namespace create PROJECTS_KV
-   ```
+```bash
+pnpm projects:app:setup
+```
 
-   Then uncomment the `[[kv_namespaces]]` block in `wrangler.toml` and paste the namespace ID into `id`/`preview_id`.
+Open the loopback URL printed by the helper on this computer. GitHub requires an OSSAfrica owner to create and install the App. The helper exchanges the manifest registration code, verifies the installation belongs to OSSAfrica, converts the RSA key to PKCS8, and writes credentials directly into ignored, permission-restricted files under `workers/projects/`. No keys need to be pasted into chat, source code, or a terminal command.
 
-3. Test locally with the function and KV binding:
+Create the production queue once (it already exists for OSSAfrica), then upload credentials with the initial Worker deployment:
 
-   ```bash
-   pnpm build && npx wrangler pages dev dist
-   ```
+```bash
+pnpm exec wrangler queues create ossafrica-project-refresh --config workers/projects/wrangler.jsonc
+pnpm exec wrangler deploy --config workers/projects/wrangler.jsonc \
+  --secrets-file workers/projects/.secrets.json
+```
 
-To force a refresh, delete the cached key: `wrangler kv key delete --binding=PROJECTS_KV projects`.
+For later Worker code changes, `pnpm projects:worker:deploy` preserves existing secrets. `pnpm projects:worker:dev` runs a local Worker with local KV; local scheduled tests use `/__scheduled`. The protected operator `POST /refresh` queues a retry and returns HTTP 202; watch the health endpoint for completion. Production and staging must not share the production namespace or Worker routes.
+
+The setup helper's callback URLs are temporary, local registration/install callbacks. Webhooks are disabled; the running Worker uses the installation ID and signing key directly.
+
+### Tracking discrepancies
+
+`/projects-health.json` reports snapshot timestamp, revision, project IDs and count, last refresh attempt, result, additions, GitHub request count, installation-token expiry, and Worker version. It returns HTTP 503 for stale data (over 48 hours), failed/interrupted refreshes, or fallback data. The project API continues serving the last valid list with HTTP 200 during refresh failures. Structured Worker logs and invocation logs retain errors and CPU measurements. No external alert destination is configured automatically.
+
+```bash
+pnpm projects:verify
+PROJECTS_SITE_URL=https://ossafrica-projects.official-ossafrica.workers.dev pnpm projects:verify
+```
+
+The daily job uses Cloudflare Queues because a complete refresh exceeds the Free plan's 10 ms HTTP/Cron CPU budget. Queue consumers have a separate, default 30-second CPU budget on both Free and Paid plans. Queues includes 10,000 operations/day on Free; one successful daily refresh normally uses three operations. A live queued refresh fetched all seven projects using 31 GitHub requests and 39 ms of consumer CPU; its HTTP enqueue used 2 ms. The refresh also uses four concurrent GitHub requests, a capped request budget, request timeouts, and bounded retries. No paid plan upgrade is part of setup. See [Queues limits](https://developers.cloudflare.com/queues/platform/limits/) and [pricing](https://developers.cloudflare.com/queues/platform/pricing/).
+
+### Updating the bundled fallback manually
+
+Local development and website builds work offline using the committed snapshot. To update that backup deliberately, use `pnpm projects:sync` followed by `pnpm build`. The command uses an optional shell `GITHUB_TOKEN` and is not run on a daily schedule or on ordinary website builds. Never put GitHub credentials in `VITE_*` variables.
+
+A full Cloudflare outage can still prevent the website itself from loading. The fallback protects project rendering when the website loads but the data service fails.
 
 ## Scripts
 
 | Command | Description |
 |---|---|
 | `pnpm dev` | Start development server |
-| `pnpm build` | Build for production |
+| `pnpm build` | Validate the saved snapshot and build for production |
+| `pnpm projects:sync` | Refresh and validate the project snapshot from GitHub |
+| `pnpm projects:verify` | Check deployed project freshness and consistency |
 | `pnpm preview` | Preview production build locally |
 | `pnpm test` | Run unit tests |
 | `pnpm lint` | Lint with Biome |
@@ -84,7 +105,8 @@ To force a refresh, delete the cached key: `wrangler kv key delete --binding=PRO
 ## Project Structure
 
 ```
-functions/           # Cloudflare Pages Functions (/api/projects)
+scripts/             # Project refresh, static output, deployment verification
+public/              # Static assets and Cloudflare headers/redirects
 src/
 ├── components/
 │   ├── layout/       # Header, Footer, MainLayout

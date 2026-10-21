@@ -3,6 +3,7 @@ import { ExternalLink, GitFork, Settings, Star } from "lucide-react";
 
 import Container from "@/components/primitives/Container";
 import PageHeader from "@/components/shared/PageHeader";
+import ProjectsRefreshNotice from "@/components/shared/ProjectsRefreshNotice";
 import { useProjects } from "@/hooks/useProjects";
 
 export const Route = createFileRoute("/projects/")({
@@ -24,7 +25,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 function ProjectsPage() {
-	const { data, isLoading } = useProjects();
+	const { data, isLoading, isError, isFetching, refetch } = useProjects();
 	const projects = data?.data ?? [];
 
 	return (
@@ -47,6 +48,12 @@ function ProjectsPage() {
 						Open source projects our community is actively building.
 					</p>
 
+					{isError && (
+						<ProjectsRefreshNotice
+							retry={() => void refetch()}
+							refreshing={isFetching}
+						/>
+					)}
 					{isLoading ? (
 						<div className="flex flex-wrap gap-6">
 							{["a", "b", "c", "d", "e", "f"].map((k) => (

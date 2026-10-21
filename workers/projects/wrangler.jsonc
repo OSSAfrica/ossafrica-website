@@ -1,0 +1,56 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "ossafrica-projects",
+	"account_id": "5cab8ea435691eefac8f03be77837ba2",
+	"main": "index.ts",
+	"compatibility_date": "2026-10-21",
+	"workers_dev": true,
+	"routes": [
+		{ "pattern": "ossafrica.org/api/projects*", "zone_name": "ossafrica.org" },
+		{
+			"pattern": "ossafrica.org/api/projects.json*",
+			"zone_name": "ossafrica.org"
+		},
+		{
+			"pattern": "ossafrica.org/projects-health.json*",
+			"zone_name": "ossafrica.org"
+		},
+		{
+			"pattern": "www.ossafrica.org/api/projects*",
+			"zone_name": "ossafrica.org"
+		},
+		{
+			"pattern": "www.ossafrica.org/api/projects.json*",
+			"zone_name": "ossafrica.org"
+		},
+		{
+			"pattern": "www.ossafrica.org/projects-health.json*",
+			"zone_name": "ossafrica.org"
+		}
+	],
+	"version_metadata": { "binding": "WORKER_VERSION" },
+	"observability": {
+		"enabled": true,
+		"logs": { "enabled": true, "invocation_logs": true },
+		"traces": { "enabled": true, "head_sampling_rate": 1 }
+	},
+	"triggers": { "crons": ["17 6 * * *"] },
+	"queues": {
+		"producers": [
+			{ "binding": "REFRESH_QUEUE", "queue": "ossafrica-project-refresh" }
+		],
+		"consumers": [
+			{
+				"queue": "ossafrica-project-refresh",
+				"max_batch_size": 1,
+				"max_batch_timeout": 1,
+				"max_retries": 2,
+				"retry_delay": 300,
+				"max_concurrency": 1
+			}
+		]
+	},
+	"kv_namespaces": [
+		{ "binding": "PROJECTS_KV", "id": "151cf3ec24414bb1bfa5f90bd61ad764" }
+	]
+}

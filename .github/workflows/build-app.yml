@@ -2,7 +2,16 @@ name: Build Application
 
 on:
   workflow_call:
+    outputs:
+      source-commit:
+        description: 'Exact checked-out commit used for the build'
+        value: ${{ jobs.build.outputs.source-commit }}
     inputs:
+      ref:
+        description: 'Commit or branch to build'
+        required: false
+        type: string
+        default: ''
       node-version:
         description: 'Node.js version to use'
         required: true
@@ -25,9 +34,17 @@ jobs:
   build:
     name: Build Application
     runs-on: ubuntu-latest
+    outputs:
+      source-commit: ${{ steps.revision.outputs.sha }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Record build commit
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v3
@@ -35,19 +52,23 @@ jobs:
           version: ${{ inputs.pnpm-version }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node-version }}
 
       - name: Install Dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test projects and event behavior
+        run: pnpm test
 
       - name: Lint Code
         run: pnpm lint
 
       - name: Create .env file
-        run: |
-          echo "${{ secrets.VITE_API_BASE_URL }}" > .env
+        env:
+          API_ENV: ${{ secrets.VITE_API_BASE_URL }}
+        run: printf '%s\n' "$API_ENV" > .env
 
       - name: Build Project
         run: pnpm build
