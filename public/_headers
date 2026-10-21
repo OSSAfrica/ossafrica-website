@@ -1,0 +1,4 @@
+/api/projects*
+  Cache-Control: public, max-age=0, must-revalidate
+/projects-health.json
+  Cache-Control: no-store

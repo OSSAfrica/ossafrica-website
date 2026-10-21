@@ -10,6 +10,12 @@
 		"includes": [
 			"**/src/**/*",
 			"**/functions/**/*",
+			"**/scripts/**/*",
+			"**/workers/**/*",
+			"!**/workers/**/*.d.ts",
+			"!**/.wrangler",
+			"!**/.dev.vars",
+			"!**/.secrets.json",
 			"**/.vscode/**/*",
 			"**/index.html",
 			"**/vite.config.js",

@@ -31,6 +31,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
     uses: ./.github/workflows/deploy-cloudflare.yml
     with:
+      ref: ${{ needs.build-application.outputs.source-commit }}
       cloudflare-pages-project-name: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME }}
       branch: ${{ github.ref_name }}
     secrets:
@@ -42,6 +43,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/deploy-cloudflare.yml
     with:
+      ref: ${{ needs.build-application.outputs.source-commit }}
       cloudflare-pages-project-name: ${{ vars.CLOUDFLARE_PAGES_PRODUCTION_PROJECT_NAME }}
       branch: main
     secrets:
