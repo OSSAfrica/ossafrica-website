@@ -3,6 +3,7 @@ import { ArrowLeft, Clock, MapPin } from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
+import { hasEventEnded } from "@/lib/events";
 import { cn } from "@/lib/utils";
 import { EVENTS_DATA, getStatusColor } from "@/routes/index/Events";
 
@@ -24,6 +25,8 @@ function EventDescription({ html }: { html: string }) {
 
 function EventDetail() {
   const event = Route.useLoaderData();
+  const ended = hasEventEnded(event);
+  const status = ended ? "Past" : event.status;
 
   return (
     <div>
@@ -55,17 +58,17 @@ function EventDetail() {
                 <span
                   className={cn(
                     "absolute top-5 left-5 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2",
-                    getStatusColor(event.status),
+                    getStatusColor(status),
                   )}
                 >
-									{event.status === "Ongoing" && (
+									{status === "Ongoing" && (
                     <span className="relative flex h-2 w-2 mr-1">
 											<span
                         className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75"/>
 											<span className="relative inline-flex rounded-full h-2 w-2 bg-success-500"/>
 										</span>
                   )}
-                  {event.status}
+                  {status}
 								</span>
               </div>
 
@@ -123,13 +126,13 @@ function EventDetail() {
                   <MapPin size={18} className="opacity-60 mt-0.5 shrink-0"/>
                   <p className="font-inter text-sm opacity-90">{event.venue}</p>
                 </div>
-                <OSSButton
+                {!ended && <OSSButton
                   href={event.registration_link ?? "https://discord.gg/PfqjfXxYzh"}
                   icon={false}
                   className="bg-white text-dirt-color px-5 py-3 hover:bg-primary hover:text-white justify-center mt-2"
                 >
                   {event.registration_link ? "Register" : "Register Interest"}
-                </OSSButton>
+                </OSSButton>}
               </div>
 
               <div className="border border-[#E5E5E5] p-8">

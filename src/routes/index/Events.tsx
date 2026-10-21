@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
+import { hasEventEnded } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
 export type EventStatus = "Upcoming" | "Ongoing" | "Past";
@@ -11,6 +12,8 @@ export interface Event {
   slug: string;
   title: string;
   date: string;
+  /** ISO timestamp with timezone; registration closes at this instant. */
+  ends_at: string;
   time: string;
   venue: string;
   status: EventStatus;
@@ -26,6 +29,7 @@ export const EVENTS_DATA: Event[] = [
     slug: "advancing-open-source-security-in-africa",
     title: "Advancing Open Source Security in Africa",
     date: "Mar 27, 2026",
+    ends_at: "2026-03-27T21:00:00Z",
     time: "08:00 PM GMT",
     venue: "Online",
     status: "Past",
@@ -74,6 +78,7 @@ export function EventCard(
     event: Event;
     className?: string;
   }) {
+  const status = hasEventEnded(event) ? "Past" : event.status;
   return (
     <Link
       to="/events/$slug"
@@ -98,17 +103,17 @@ export function EventCard(
 				<span
           className={cn(
             "px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2",
-            getStatusColor(event.status),
+            getStatusColor(status),
           )}
         >
-					{event.status === "Ongoing" && (
+					{status === "Ongoing" && (
             <span className="relative flex h-2 w-2 mr-1">
 							<span
                 className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75"/>
 							<span className="relative inline-flex rounded-full h-2 w-2 bg-success-500"/>
 						</span>
           )}
-          {event.status}
+          {status}
 				</span>
         <div className="text-white text-right">
           <p className="font-ibm-plex-mono text-base md:text-lg leading-none font-bold">
