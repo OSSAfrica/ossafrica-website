@@ -92,6 +92,14 @@ Local development and website builds work offline using the committed snapshot. 
 
 A full Cloudflare outage can still prevent the website itself from loading. The fallback protects project rendering when the website loads but the data service fails.
 
+## Social previews
+
+Each current main page, project, and event has a branded 1200×630 PNG under `public/og/`. Titles, descriptions, canonical URLs, Open Graph tags, and large Twitter cards come from `src/lib/social.ts`; event metadata uses the same `src/data/events.ts` records as the events UI.
+
+`pnpm build` creates HTML for these routes with metadata already in the response, so sharing crawlers do not need JavaScript. Client navigation updates those same tags. The app entry point and background project refresh remain independent of this build step.
+
+Use `pnpm social:images` to regenerate the committed PNGs after editing preview copy or design. The renderer and layout are in `scripts/generate-social.ts`. It uses the original logo and bundled, licensed IBM Plex Mono fonts, with no external API or font download during builds. Individual cards for newly discovered projects are generated when the bundled project catalog is next updated and deployed.
+
 ## Scripts
 
 | Command | Description |
