@@ -75,8 +75,18 @@ function card(page: SocialPage): string {
 		extra = "",
 	) =>
 		`<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${fontSize}" font-weight="${bold ? 700 : 400}" fill="${color}" ${extra}>${escapeHtml(value)}</text>`;
+	// An opaque backing and dark keyline keep the pale logo shapes distinct
+	// on every card theme without changing the original brand colours.
 	return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
-	<rect width="1200" height="630" fill="${background}"/>
+	<defs>
+        <filter id="logo-keyline" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="expanded"/>
+            <feFlood flood-color="#452828" result="outline-color"/>
+            <feComposite in="outline-color" in2="expanded" operator="in" result="outline"/>
+            <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+    </defs>
+    <rect width="1200" height="630" fill="${background}"/>
 	<rect width="9" height="630" fill="${dark ? "#d78941" : "#5f3737"}"/>
 	<path d="M800 0V630" stroke="${ink}" stroke-opacity=".12"/>
 	<path d="M817 104H1138M817 528H1138" stroke="${ink}" stroke-opacity=".13"/>
@@ -86,8 +96,8 @@ function card(page: SocialPage): string {
 	${text(page.category.toUpperCase(), 64, 177, 15, accent, true, 'letter-spacing="1.5"')}
 	${headlines.map((line, i) => text(line, 60, start + i * (size + 10), size, ink, true, 'letter-spacing="-2.5"')).join("")}
 	${caption.map((line, i) => text(line, 65, 475 + i * 29, 20, secondary)).join("")}
-	<ellipse cx="984" cy="317" rx="158" ry="194" fill="#fbf8f3" ${dark ? "" : 'fill-opacity=".64"'}/>
-	<image x="837" y="144" width="294" height="340" xlink:href="data:image/png;base64,${logo}"/>
+	<ellipse cx="984" cy="317" rx="158" ry="194" fill="#ffffff"/>
+	<image x="837" y="144" width="294" height="340" filter="url(#logo-keyline)" xlink:href="data:image/png;base64,${logo}"/>
 	<path d="M64 552H1136" stroke="${ink}" stroke-opacity=".2"/>
 	${text("ossafrica.org", 65, 592, 18, ink, true)}
 	${text("BUILD IN THE OPEN.", 897, 591, 15, ink, false, 'letter-spacing="1"')}
