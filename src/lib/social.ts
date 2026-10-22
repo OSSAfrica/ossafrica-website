@@ -2,7 +2,7 @@ import { EVENTS_DATA } from "../data/events.ts";
 import snapshot from "../data/projects-snapshot.json" with { type: "json" };
 
 export const SITE_URL = "https://ossafrica.org";
-export const OG_IMAGE_VERSION = "2";
+export const OG_IMAGE_VERSION = "3";
 export interface SocialPage {
 	path: string;
 	key: string;
@@ -11,6 +11,7 @@ export interface SocialPage {
 	category: string;
 	headline: string;
 	caption: string;
+	cta: string;
 	theme: "light" | "dark" | "orange";
 }
 
@@ -18,6 +19,7 @@ export const socialPages: SocialPage[] = [
 	{
 		path: "/",
 		key: "home",
+		cta: "Join the community",
 		title: "OSSAfrica — Open Source & Security Africa",
 		description:
 			"A community growing open source and software security across Africa. Discover projects, meet contributors, and build with us.",
@@ -29,6 +31,7 @@ export const socialPages: SocialPage[] = [
 	{
 		path: "/about-us",
 		key: "about",
+		cta: "Meet OSSAfrica",
 		title: "About Us | OSSAfrica",
 		description:
 			"Meet OSSAfrica: our mission, our values, and the people growing a culture of open collaboration and secure software across Africa.",
@@ -40,6 +43,7 @@ export const socialPages: SocialPage[] = [
 	{
 		path: "/projects",
 		key: "projects",
+		cta: "Explore projects",
 		title: "Open Source Projects | OSSAfrica",
 		description:
 			"Explore open source projects from OSSAfrica and our wider community. Find useful tools, discover the code, and make your first contribution.",
@@ -51,6 +55,7 @@ export const socialPages: SocialPage[] = [
 	{
 		path: "/community",
 		key: "community",
+		cta: "Join the community",
 		title: "Join the Community | OSSAfrica",
 		description:
 			"Connect with developers, security practitioners, and open source contributors across Africa. Find your people and grow together with OSSAfrica.",
@@ -62,6 +67,7 @@ export const socialPages: SocialPage[] = [
 	{
 		path: "/events",
 		key: "events",
+		cta: "Explore events",
 		title: "Events & Conversations | OSSAfrica",
 		description:
 			"Explore OSSAfrica events and conversations about open source, software security, and the communities shaping technology across Africa.",
@@ -73,6 +79,7 @@ export const socialPages: SocialPage[] = [
 	{
 		path: "/code-of-conduct",
 		key: "code-of-conduct",
+		cta: "Read our code",
 		title: "Code of Conduct | OSSAfrica",
 		description:
 			"Our shared commitment to a welcoming, respectful, and inclusive OSSAfrica community. Read the expectations that guide how we work together.",
@@ -85,6 +92,7 @@ export const socialPages: SocialPage[] = [
 		(project): SocialPage => ({
 			path: `/projects/${encodeURIComponent(project.id)}`,
 			key: `project-${project.id.toLowerCase().replace(/[^a-z0-9.-]+/g, "-")}`,
+			cta: "View project",
 			title: `${project.attributes.title} | OSSAfrica Projects`,
 			description: (
 				project.attributes.description ||
@@ -104,6 +112,7 @@ export const socialPages: SocialPage[] = [
 		(event): SocialPage => ({
 			path: `/events/${event.slug}`,
 			key: `event-${event.slug}`,
+			cta: "View event details",
 			title: `${event.title} | OSSAfrica Events`,
 			description: `An OSSAfrica conversation on open source and software security. ${event.date}, ${event.time}. ${event.venue}.`,
 			category: "OSSAfrica event",

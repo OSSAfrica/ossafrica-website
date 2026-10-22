@@ -98,8 +98,11 @@ function card(page: SocialPage): string {
 	${caption.map((line, i) => text(line, 65, 475 + i * 29, 20, secondary)).join("")}
 	<ellipse cx="984" cy="317" rx="158" ry="194" fill="#ffffff"/>
 	<image x="837" y="144" width="294" height="340" filter="url(#logo-keyline)" xlink:href="data:image/png;base64,${logo}"/>
-	<path d="M64 552H1136" stroke="${ink}" stroke-opacity=".2"/>
-	${text("ossafrica.org", 65, 592, 18, ink, true)}
+	<path d="M64 540H1136" stroke="${ink}" stroke-opacity=".2"/>
+	<rect x="64" y="558" width="330" height="52" rx="4" fill="${ink}"/>
+    ${text(page.cta, 87, 591, 20, background, true)}
+    <path d="M353 584H371M364 577L371 584L364 591" fill="none" stroke="${background}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${text("ossafrica.org", 425, 592, 18, ink, true)}
 	${text("BUILD IN THE OPEN.", 897, 591, 15, ink, false, 'letter-spacing="1"')}
 	</svg>`;
 }
