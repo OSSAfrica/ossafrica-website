@@ -14,12 +14,16 @@ The official website for [OSSAfrica](https://ossafrica.org) - a community dedica
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 22.18+
+- [Node.js](https://nodejs.org/) 24.22.1+ (24.x LTS; security-patched minimum)
 - [pnpm](https://pnpm.io/) 9+
 
 ## Getting Started
 
 ```bash
+# Select the project Node.js version (with nvm)
+nvm install
+nvm use
+
 # Install dependencies
 pnpm install
 
