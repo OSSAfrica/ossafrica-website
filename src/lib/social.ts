@@ -2,6 +2,7 @@ import { EVENTS_DATA } from "../data/events.ts";
 import snapshot from "../data/projects-snapshot.json" with { type: "json" };
 
 export const SITE_URL = "https://ossafrica.org";
+export const OG_IMAGE_VERSION = "2";
 export interface SocialPage {
 	path: string;
 	key: string;
@@ -137,7 +138,7 @@ export function getSocialPage(pathname: string): SocialPage {
 }
 
 export function socialMeta(page: SocialPage) {
-	const image = `${SITE_URL}/og/${page.key}.png`;
+	const image = `${SITE_URL}/og/${page.key}.png?v=${OG_IMAGE_VERSION}`;
 	return [
 		{ name: "description", content: page.description },
 		{ property: "og:site_name", content: "OSSAfrica" },

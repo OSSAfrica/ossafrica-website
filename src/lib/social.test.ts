@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	getSocialPage,
+	OG_IMAGE_VERSION,
 	SITE_URL,
 	socialHead,
 	socialMeta,
@@ -29,7 +30,7 @@ describe("page social previews", () => {
 			expect(page.path).toBe(path);
 			expect(socialMeta(page)).toContainEqual({
 				property: "og:image",
-				content: `${SITE_URL}/og/${page.key}.png`,
+				content: `${SITE_URL}/og/${page.key}.png?v=${OG_IMAGE_VERSION}`,
 			});
 		}
 	});
