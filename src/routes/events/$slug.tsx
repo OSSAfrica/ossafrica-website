@@ -3,7 +3,9 @@ import { ArrowLeft, Clock, MapPin } from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
-import { hasEventEnded } from "@/lib/events";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { eventStatus } from "@/lib/events";
 import { cn } from "@/lib/utils";
 import { EVENTS_DATA, getStatusColor } from "@/routes/index/Events";
 
@@ -16,17 +18,19 @@ export const Route = createFileRoute("/events/$slug")({
   component: EventDetail,
 });
 
-function EventDescription({ html }: { html: string }) {
-  const className =
-    "font-inter text-lg text-text-primary leading-relaxed [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5";
-  // biome-ignore lint/security/noDangerouslySetInnerHtml: static event data authored by maintainers
-  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+/** The description is Markdown written in the admin. Raw HTML isn't rendered. */
+function EventDescription({ markdown }: { markdown: string }) {
+  return (
+    <div className="font-inter text-lg text-text-primary leading-relaxed [&_p+p]:mt-1.5 [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5 [&_h2]:font-ibm-plex-mono [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-6 [&_h3]:font-bold [&_h3]:mt-4">
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
+    </div>
+  );
 }
 
 function EventDetail() {
   const event = Route.useLoaderData();
-  const ended = hasEventEnded(event);
-  const status = ended ? "Past" : event.status;
+  const status = eventStatus(event);
+  const ended = status === "Past";
 
   return (
     <div>
@@ -51,7 +55,7 @@ function EventDetail() {
               <div className="relative w-full h-72 md:h-96 overflow-hidden">
                 <img
                   src={event.image}
-                  alt={event.title}
+                  alt={event.image_alt}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"/>
@@ -78,7 +82,7 @@ function EventDetail() {
                   About This Event
                 </h2>
                 <EventDescription
-                  html={event.description ?? "More details coming soon."}
+                  markdown={event.description || "More details coming soon."}
                 />
               </div>
 
@@ -124,7 +128,20 @@ function EventDetail() {
                 </div>
                 <div className="flex items-start gap-3">
                   <MapPin size={18} className="opacity-60 mt-0.5 shrink-0"/>
-                  <p className="font-inter text-sm opacity-90">{event.venue}</p>
+                  <p className="font-inter text-sm opacity-90">
+                    {event.map_url ? (
+                      <a
+                        href={event.map_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:opacity-80"
+                      >
+                        {event.venue}
+                      </a>
+                    ) : (
+                      event.venue
+                    )}
+                  </p>
                 </div>
                 {!ended && <OSSButton
                   href={event.registration_link ?? "https://discord.gg/PfqjfXxYzh"}

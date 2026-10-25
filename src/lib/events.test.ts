@@ -1,31 +1,64 @@
 import { describe, expect, it } from "vitest";
-import { hasEventEnded } from "./events";
+import { type ApiEvent, toEvent } from "@/data/events";
+import { eventStatus, hasEventEnded } from "./events";
 
-describe("event registration cutoff", () => {
-	const event = { status: "Upcoming", ends_at: "2026-10-21T21:00:00Z" };
-	it("keeps registration available before the end", () => {
-		expect(hasEventEnded(event, Date.parse("2026-10-21T20:59:59Z"))).toBe(
-			false,
-		);
+const at = (iso: string) => Date.parse(iso);
+
+describe("event status", () => {
+	const event = {
+		starts_at: "2026-10-21T19:00:00Z",
+		ends_at: "2026-10-21T21:00:00Z",
+	};
+
+	it("is upcoming, then ongoing, then past", () => {
+		expect(eventStatus(event, at("2026-10-21T18:59:59Z"))).toBe("Upcoming");
+		expect(eventStatus(event, at(event.starts_at))).toBe("Ongoing");
+		expect(eventStatus(event, at(event.ends_at))).toBe("Past");
 	});
-	it("closes registration at the end even if status was never updated", () => {
-		expect(hasEventEnded(event, Date.parse(event.ends_at))).toBe(true);
-		expect(
-			hasEventEnded(
-				{ ...event, status: "Ongoing" },
-				Date.parse("2026-10-22T00:00:00Z"),
-			),
-		).toBe(true);
+
+	it("closes registration exactly at the end", () => {
+		expect(hasEventEnded(event, at("2026-10-21T20:59:59Z"))).toBe(false);
+		expect(hasEventEnded(event, at(event.ends_at))).toBe(true);
 	});
-	it("respects an explicitly past event", () => {
-		expect(hasEventEnded({ ...event, status: "Past" }, 0)).toBe(true);
+
+	it("compares instants, not the visitor's local time", () => {
+		const offset = { ...event, ends_at: "2026-10-21T23:00:00+02:00" };
+		expect(hasEventEnded(offset, at("2026-10-21T21:00:00Z"))).toBe(true);
 	});
-	it("uses the event timezone rather than the visitor timezone", () => {
-		expect(
-			hasEventEnded(
-				{ ...event, ends_at: "2026-10-21T23:00:00+02:00" },
-				Date.parse("2026-10-21T21:00:00Z"),
-			),
-		).toBe(true);
+});
+
+describe("toEvent", () => {
+	const api: ApiEvent = {
+		slug: "meetup",
+		title: "Meetup",
+		starts_at: "2026-03-27T19:00:00.000Z",
+		ends_at: "2026-03-27T21:00:00.000Z",
+		timezone: "Africa/Lagos",
+		venue: { label: "Landmark Centre, Lagos, Nigeria", map_url: null },
+		image: "https://res.cloudinary.com/x/image/upload/v1/media/events/images/m",
+		image_alt: "",
+		description: "Hello **world**",
+		agenda: [
+			{ time: "20:00", title: "Opening" },
+			{ time: "09:05", title: "Breakfast" },
+		],
+		registration_url: null,
+	};
+
+	it("formats dates and agenda times in the event's time zone", () => {
+		const event = toEvent("7", api);
+		expect(event.date).toBe("Mar 27, 2026");
+		expect(event.time).toBe("08:00 PM GMT+1");
+		expect(event.agenda.map((item) => item.time)).toEqual([
+			"08:00 PM",
+			"09:05 AM",
+		]);
+	});
+
+	it("falls back to the title for alt text and drops empty links", () => {
+		const event = toEvent("7", api);
+		expect(event.image_alt).toBe("Meetup");
+		expect(event.registration_link).toBeUndefined();
+		expect(event.map_url).toBeUndefined();
 	});
 });
