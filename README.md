@@ -38,10 +38,16 @@ The app will be available at `http://localhost:3000`.
 
 ## Environment Variables
 
-| Variable | Description | Default |
+| Variable | Description | Example |
 |---|---|---|
-| `VITE_API_BASE_URL` | Backend API base URL (partners) | `http://localhost:8000/api/v1` |
+| `VITE_API_BASE_URL` | Required backend API base URL (partners) | `https://ossafrica-api.onrender.com/api/v1` |
 | `GITHUB_TOKEN` | Optional for a manual project refresh; used only by the Node script, never exposed to the browser. Ordinary CI builds do not fetch GitHub data. | - |
+
+Production builds require a public HTTPS API URL and reject missing values and
+loopback addresses. Set the GitHub Actions secret `VITE_API_BASE_URL` to the URL
+itself (not a `VITE_API_BASE_URL=...` assignment). Vite embeds this value at build
+time; changing a Pages runtime variable alone does not update the browser bundle.
+For local development, explicitly set `http://localhost:8000/api/v1` in `.env`.
 
 ## Projects Data
 
