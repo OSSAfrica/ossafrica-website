@@ -16,5 +16,7 @@
       "id": "37b36afc78fe456e8accda3d3f3739c8"
     }
   ],
-  "vars": {}
+  "vars": {
+    "VITE_API_BASE_URL": "https://ossafrica-api.onrender.com/api/v1"
+  }
 }
