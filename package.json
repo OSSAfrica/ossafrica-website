@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "pnpm projects:prepare && vite --port 3000",
     "dev:full": "pnpm build && wrangler pages dev dist --port 3000",
-    "build": "pnpm projects:prepare && vite build && tsc && pnpm social:build",
+    "build": "pnpm projects:prepare && pnpm events:sync && vite build && tsc && pnpm social:build",
+    "events:sync": "node --experimental-strip-types scripts/sync-events.ts",
     "projects:sync": "node --experimental-strip-types scripts/sync-projects.ts",
     "projects:prepare": "node --experimental-strip-types scripts/prepare-projects.ts",
     "projects:verify": "node --experimental-strip-types scripts/verify-projects.ts",

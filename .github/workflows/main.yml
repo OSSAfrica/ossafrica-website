@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - '**'
+  # Sent by the API's "Update website" button after content changes. GitHub
+  # runs this from the default branch (staging), so the jobs below build and
+  # deploy `main` explicitly.
+  repository_dispatch:
+    types: [content-updated]
 
 permissions:
   contents: read
@@ -20,9 +25,10 @@ jobs:
   build-application:
     uses: ./.github/workflows/build-app.yml
     with:
+      ref: ${{ github.event_name == 'repository_dispatch' && 'main' || '' }}
       node-version: '24.22.1'
       pnpm-version: '10'
-      upload-artifacts: ${{ github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' }}
+      upload-artifacts: ${{ github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' }}
     secrets:
       VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 
@@ -40,7 +46,7 @@ jobs:
 
   deploy-cloudflare-production:
     needs: build-application
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'repository_dispatch'
     uses: ./.github/workflows/deploy-cloudflare.yml
     with:
       ref: ${{ needs.build-application.outputs.source-commit }}

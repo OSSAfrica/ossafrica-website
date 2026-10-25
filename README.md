@@ -40,14 +40,31 @@ The app will be available at `http://localhost:3000`.
 
 | Variable | Description | Example |
 |---|---|---|
-| `VITE_API_BASE_URL` | Required backend API base URL (partners) | `https://ossafrica-api.onrender.com/api/v1` |
+| `VITE_API_BASE_URL` | Required. The OSSAfrica API, read at build time for events | `https://ossafrica.org/api/v1` |
 | `GITHUB_TOKEN` | Optional for a manual project refresh; used only by the Node script, never exposed to the browser. Ordinary CI builds do not fetch GitHub data. | - |
 
 Production builds require a public HTTPS API URL and reject missing values and
 loopback addresses. Set the GitHub Actions secret `VITE_API_BASE_URL` to the URL
-itself (not a `VITE_API_BASE_URL=...` assignment). Vite embeds this value at build
-time; changing a Pages runtime variable alone does not update the browser bundle.
-For local development, explicitly set `http://localhost:8000/api/v1` in `.env`.
+itself (not a `VITE_API_BASE_URL=...` assignment). It is read when the site is
+built, so changing a Pages runtime variable alone has no effect.
+For local development, set `http://localhost:8787/api/v1` in `.env` (the API's
+`pnpm dev`).
+
+## Partners
+
+Partners are listed in [`src/data/partners.ts`](src/data/partners.ts), in display order. To add one:
+
+1. Save the logo in `src/assets/partners/`, named after the partner in kebab-case (e.g. `open-source-initiative.svg`). SVG or a transparent PNG works best.
+2. Import it in `partners.ts` and add an entry with the partner's name and https link.
+3. Run `pnpm test`; it checks every entry is complete.
+
+Up to six partners show as a row; from seven they scroll in a carousel.
+
+## Events Data
+
+Events are managed in the admin at `ossafrica.org/admin` ([ossafrica-website-api](https://github.com/OSSAfrica/ossafrica-website-api)). Before each build, `pnpm events:sync` saves the published events to [`src/data/events.json`](src/data/events.json), so event pages and their share images are generated ahead of time. If the API can't be reached, the build keeps the saved file.
+
+After editing events, press **Update website** in the admin. It triggers this repo's workflow (`repository_dispatch: content-updated`), which rebuilds and deploys `main`.
 
 ## Projects Data
 
@@ -131,15 +148,16 @@ src/
 │   ├── primitives/   # Container, OSSButton
 │   ├── shared/       # PageHeader
 │   └── ui/           # Button, Carousel
-├── hooks/            # usePartners, useProjects
-├── lib/              # fetchJson, github/projects helpers, cn
+├── data/             # Partners list, events and projects snapshots
+├── hooks/            # useProjects
+├── lib/              # Events, GitHub/projects helpers, cn
 ├── routes/           # File-based pages and route sections
 └── styles/           # Global styles and design tokens
 ```
 
 ## Backend
 
-The frontend connects to the [ossafrica-website-backend](https://github.com/OSSAfrica/ossafrica-website-backend) Django REST API for partners content. Run the backend locally and set `VITE_API_BASE_URL` accordingly.
+Events come from [ossafrica-website-api](https://github.com/OSSAfrica/ossafrica-website-api) at build time. To work with live data locally, run its `pnpm dev` (port 8787), then `pnpm events:sync` here. Without it, the site uses the saved `src/data/events.json`.
 
 ## Contributing
 

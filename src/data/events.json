@@ -1,0 +1,53 @@
+{
+	"generatedAt": "2026-10-25T00:00:00.000Z",
+	"data": [
+		{
+			"id": "1",
+			"attributes": {
+				"slug": "advancing-open-source-security-in-africa",
+				"title": "Advancing Open Source Security in Africa",
+				"status": "past",
+				"starts_at": "2026-03-27T20:00:00.000Z",
+				"ends_at": "2026-03-27T21:00:00.000Z",
+				"timezone": "UTC",
+				"venue": {
+					"type": "online",
+					"label": "Online",
+					"name": null,
+					"address": null,
+					"city": null,
+					"country": null,
+					"country_code": null,
+					"map_url": null,
+					"platform": "other",
+					"platform_label": "Other",
+					"online_url": null
+				},
+				"image": "https://ossafrica.org/events/advancing-security.png",
+				"image_alt": "Advancing Open Source Security in Africa",
+				"description": "Join us for the first OSSAfrica virtual event, “Advancing Open Source Security in Africa: OpenSSF and OSSAfrica.” This session will introduce the foundations of open source and open source security, why they matter in today’s technology ecosystem, and how communities across Africa can meaningfully participate in shaping the future of secure software.\n\nHosted by OSSAfrica in collaboration with members of the Open Source Security Foundation (OpenSSF) and the broader open source community, the discussion will explore the benefits of open source, current trends in open source security, and the opportunities available for developers, students, organizations, and institutions to get involved.\n\nThrough a panel conversation with experienced contributors and leaders in the open source security ecosystem, attendees will gain practical insights into how open collaboration strengthens software security and how African communities can play an active role in the global open source movement.",
+				"agenda": [
+					{
+						"time": "20:00",
+						"title": "Opening Ceremony"
+					},
+					{
+						"time": "20:10",
+						"title": "Discussion: Open Source as Infrastructure"
+					},
+					{
+						"time": "20:40",
+						"title": "Q&A Session"
+					},
+					{
+						"time": "21:00",
+						"title": "Closing Remarks"
+					}
+				],
+				"registration_url": "https://luma.com/0fxgi2da",
+				"created_at": "2026-10-25T18:50:54.456Z",
+				"updated_at": "2026-10-25T18:50:54.456Z"
+			}
+		}
+	]
+}
