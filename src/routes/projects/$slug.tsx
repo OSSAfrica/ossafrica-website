@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	AlertCircle,
 	ArrowLeft,
@@ -19,11 +19,14 @@ import {
 	ExternalProjectNotice,
 } from "@/components/shared/ExternalProjectNotice";
 import PageHeader from "@/components/shared/PageHeader";
+import ProjectNotFound from "@/components/shared/ProjectNotFound";
+import ProjectsRefreshNotice from "@/components/shared/ProjectsRefreshNotice";
 import { useProject } from "@/hooks/useProjects";
 
 export const Route = createFileRoute("/projects/$slug")({
 	component: ProjectDetail,
 	errorComponent: ErrorPage,
+	notFoundComponent: ProjectNotFound,
 });
 
 const STATUS_LABELS: Record<string, string> = {
@@ -55,9 +58,9 @@ const LANG_COLORS = [
 
 function ProjectDetail() {
 	const { slug } = Route.useParams();
-	const { data, isLoading, isError } = useProject(slug);
+	const { data, isLoading, isError, isFetching, refetch } = useProject(slug);
 
-	if (isLoading) {
+	if (isLoading || (!data && isFetching)) {
 		return (
 			<div>
 				<div className="h-48 bg-[#1a1a1a] animate-pulse md:px-6 lg:px-12" />
@@ -74,8 +77,11 @@ function ProjectDetail() {
 		);
 	}
 
-	if (isError || !data) {
-		throw notFound();
+	if (!data && isError) {
+		return <ErrorPage reset={() => void refetch()} />;
+	}
+	if (!data) {
+		return <ProjectNotFound />;
 	}
 
 	const project = data.data;
@@ -102,6 +108,12 @@ function ProjectDetail() {
 
 			<section className="py-16 md:py-24 md:px-6 lg:px-12">
 				<Container>
+					{isError && (
+						<ProjectsRefreshNotice
+							retry={() => void refetch()}
+							refreshing={isFetching}
+						/>
+					)}
 					<Link
 						to="/projects"
 						className="inline-flex items-center gap-2 font-ibm-plex-mono text-sm text-primary mb-12 hover:underline"

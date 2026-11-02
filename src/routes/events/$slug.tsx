@@ -3,11 +3,13 @@ import { ArrowLeft, Clock, MapPin } from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
+import NotFound from "@/components/shared/NotFound";
 import { hasEventEnded } from "@/lib/events";
 import { cn } from "@/lib/utils";
 import { EVENTS_DATA, getStatusColor } from "@/routes/index/Events";
 
 export const Route = createFileRoute("/events/$slug")({
+  notFoundComponent: NotFound,
   loader: ({ params }) => {
     const event = EVENTS_DATA.find((e) => e.slug === params.slug);
     if (!event) throw notFound();
