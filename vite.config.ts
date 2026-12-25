@@ -23,6 +23,10 @@ export default defineConfig(({ command, mode }) => {
       viteReact(),
       tailwindcss(),
     ],
+    server: {
+      // functions/ runs separately in development: `pnpm functions:dev`.
+      proxy: { '/api/volunteer': 'http://127.0.0.1:8788' },
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

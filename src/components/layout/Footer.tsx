@@ -85,6 +85,14 @@ export default function Footer() {
                     Events & Meetups
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="/volunteer"
+                    className="hover:text-white transition-colors"
+                  >
+                    Volunteer
+                  </a>
+                </li>
               </ul>
             </div>
 

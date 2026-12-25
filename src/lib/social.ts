@@ -65,6 +65,30 @@ export const socialPages: SocialPage[] = [
 		theme: "dark",
 	},
 	{
+		path: "/volunteer",
+		key: "volunteer",
+		cta: "See the roles",
+		title: "Volunteer With Us | OSSAfrica",
+		description:
+			"Help grow open source and software security across Africa. Explore volunteer roles in events, community, projects, security, content, and operations.",
+		category: "Volunteer with us",
+		headline: "Give your time.\nGrow open source.",
+		caption: "Roles for developers and non-developers.",
+		theme: "orange",
+	},
+	{
+		path: "/volunteer/apply",
+		key: "volunteer-apply",
+		cta: "Apply now",
+		title: "Apply to Volunteer | OSSAfrica",
+		description:
+			"Apply to volunteer with OSSAfrica. Tell us which role interests you and how much time you have. It takes about two minutes.",
+		category: "Volunteer with us",
+		headline: "Apply to\nvolunteer.",
+		caption: "It takes about two minutes.",
+		theme: "orange",
+	},
+	{
 		path: "/events",
 		key: "events",
 		cta: "Explore events",

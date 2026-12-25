@@ -60,6 +60,20 @@ Partners are listed in [`src/data/partners.ts`](src/data/partners.ts), in displa
 
 Up to six partners show as a row; from seven they scroll in a carousel.
 
+## Volunteer Applications
+
+Roles, the contact email and the open/closed switch are in [`src/data/volunteer.ts`](src/data/volunteer.ts). Applications stay closed until `VOLUNTEER_APPLICATIONS_OPEN` is `true`.
+
+The form at `/volunteer/apply` posts to a Cloudflare Pages Function, [`functions/api/volunteer.ts`](functions/api/volunteer.ts). It checks the answers and passes them to a Google Apps Script web app, which adds a row to the Sheet. Nothing is stored on Cloudflare.
+
+To set it up:
+
+1. As the OSSAfrica Google account, create an Apps Script project from [`apps-script/volunteer-applications.gs`](apps-script/volunteer-applications.gs). Fill in `SHEET_ID` there, then run `setup` once; it creates the secret under **Project Settings > Script properties**.
+2. Deploy it as a web app that runs as that account and that anyone can access. Requests without the secret are refused.
+3. In each Cloudflare Pages project, add `VOLUNTEER_SHEET_URL` (the web app URL) and `VOLUNTEER_SHEET_SECRET` (the script's secret) as secrets, then redeploy.
+
+To run it locally, copy `.dev.vars.example` to `.dev.vars`, fill it in, and run `pnpm functions:dev` alongside `pnpm dev`. The form is always visible in development.
+
 ## Events Data
 
 Events are managed in the admin at `ossafrica.org/admin` ([ossafrica-website-api](https://github.com/OSSAfrica/ossafrica-website-api)). Before each build, `pnpm events:sync` saves the published events to [`src/data/events.json`](src/data/events.json), so event pages and their share images are generated ahead of time. If the API can't be reached, the build keeps the saved file.
@@ -131,6 +145,7 @@ Use `pnpm social:images` to regenerate the committed PNGs after editing preview 
 | `pnpm build` | Validate the saved snapshot and build for production |
 | `pnpm projects:sync` | Refresh and validate the project snapshot from GitHub |
 | `pnpm projects:verify` | Check deployed project freshness and consistency |
+| `pnpm functions:dev` | Run the volunteer form function locally |
 | `pnpm preview` | Preview production build locally |
 | `pnpm test` | Run unit tests |
 | `pnpm lint` | Lint with Biome |
