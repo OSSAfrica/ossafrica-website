@@ -17,6 +17,8 @@ import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as VolunteerIndexRouteImport } from './routes/volunteer/index'
+import { Route as VolunteerApplyRouteImport } from './routes/volunteer/apply'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,37 +60,53 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VolunteerIndexRoute = VolunteerIndexRouteImport.update({
+  id: '/volunteer/',
+  path: '/volunteer/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VolunteerApplyRoute = VolunteerApplyRouteImport.update({
+  id: '/volunteer/apply',
+  path: '/volunteer/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/volunteer/apply': typeof VolunteerApplyRoute
   '/about-us/': typeof AboutUsIndexRoute
   '/code-of-conduct/': typeof CodeOfConductIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/events/': typeof EventsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/volunteer/': typeof VolunteerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/volunteer/apply': typeof VolunteerApplyRoute
   '/about-us': typeof AboutUsIndexRoute
   '/code-of-conduct': typeof CodeOfConductIndexRoute
   '/community': typeof CommunityIndexRoute
   '/events': typeof EventsIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/volunteer': typeof VolunteerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/events/$slug': typeof EventsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/volunteer/apply': typeof VolunteerApplyRoute
   '/about-us/': typeof AboutUsIndexRoute
   '/code-of-conduct/': typeof CodeOfConductIndexRoute
   '/community/': typeof CommunityIndexRoute
   '/events/': typeof EventsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/volunteer/': typeof VolunteerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,42 +114,50 @@ export interface FileRouteTypes {
     | '/'
     | '/events/$slug'
     | '/projects/$slug'
+    | '/volunteer/apply'
     | '/about-us/'
     | '/code-of-conduct/'
     | '/community/'
     | '/events/'
     | '/projects/'
+    | '/volunteer/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/events/$slug'
     | '/projects/$slug'
+    | '/volunteer/apply'
     | '/about-us'
     | '/code-of-conduct'
     | '/community'
     | '/events'
     | '/projects'
+    | '/volunteer'
   id:
     | '__root__'
     | '/'
     | '/events/$slug'
     | '/projects/$slug'
+    | '/volunteer/apply'
     | '/about-us/'
     | '/code-of-conduct/'
     | '/community/'
     | '/events/'
     | '/projects/'
+    | '/volunteer/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EventsSlugRoute: typeof EventsSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
+  VolunteerApplyRoute: typeof VolunteerApplyRoute
   AboutUsIndexRoute: typeof AboutUsIndexRoute
   CodeOfConductIndexRoute: typeof CodeOfConductIndexRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
+  VolunteerIndexRoute: typeof VolunteerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +218,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/volunteer/': {
+      id: '/volunteer/'
+      path: '/volunteer'
+      fullPath: '/volunteer/'
+      preLoaderRoute: typeof VolunteerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volunteer/apply': {
+      id: '/volunteer/apply'
+      path: '/volunteer/apply'
+      fullPath: '/volunteer/apply'
+      preLoaderRoute: typeof VolunteerApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -199,11 +239,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EventsSlugRoute: EventsSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
+  VolunteerApplyRoute: VolunteerApplyRoute,
   AboutUsIndexRoute: AboutUsIndexRoute,
   CodeOfConductIndexRoute: CodeOfConductIndexRoute,
   CommunityIndexRoute: CommunityIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
+  VolunteerIndexRoute: VolunteerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

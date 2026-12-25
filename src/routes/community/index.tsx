@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Code2, GitPullRequest, MessageCircle, Users } from "lucide-react";
+import { Code2, GitPullRequest, HandHeart, MessageCircle, Users } from "lucide-react";
 import type React from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import Container from "@/components/primitives/Container";
@@ -68,6 +68,14 @@ const WAYS_TO_JOIN: WayToJoin[] = [
       "Share your expertise or find a guide. Our mentorship programme connects experience with ambition.",
     href: "https://discord.gg/PfqjfXxYzh",
     label: "Get Involved",
+  },
+  {
+    Icon: HandHeart,
+    title: "Volunteer With Us",
+    description:
+      "Help run events, support members, or work on projects. There are roles for developers and non-developers.",
+    to: "/volunteer",
+    label: "See Roles",
   },
 ];
 

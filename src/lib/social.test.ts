@@ -20,6 +20,8 @@ describe("page social previews", () => {
 			"/",
 			"/about-us",
 			"/community",
+			"/volunteer",
+			"/volunteer/apply",
 			"/projects",
 			"/events",
 			"/code-of-conduct",
