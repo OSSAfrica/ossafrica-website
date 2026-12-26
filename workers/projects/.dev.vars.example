@@ -1,0 +1,7 @@
+# Run pnpm projects:app:setup for the one-time GitHub registration flow.
+# It writes these values to ignored files; never commit real values.
+REFRESH_SECRET=
+GITHUB_APP_ID=
+GITHUB_APP_INSTALLATION_ID=
+# The setup helper converts GitHub's signing key to PKCS8 automatically.
+GITHUB_APP_PRIVATE_KEY=

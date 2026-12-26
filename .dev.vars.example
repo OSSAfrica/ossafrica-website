@@ -1,0 +1,4 @@
+# Copy to .dev.vars to run functions/ locally. Never commit real values.
+# The Apps Script web app that adds volunteer applications to the Google Sheet.
+VOLUNTEER_SHEET_URL=
+VOLUNTEER_SHEET_SECRET=

@@ -11,3 +11,6 @@ count.txt
 .idea
 .env.production
 .dev.vars
+public/api/projects.json
+public/projects-health.json
+workers/**/.secrets.json

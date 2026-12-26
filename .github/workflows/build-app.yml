@@ -2,7 +2,16 @@ name: Build Application
 
 on:
   workflow_call:
+    outputs:
+      source-commit:
+        description: 'Exact checked-out commit used for the build'
+        value: ${{ jobs.build.outputs.source-commit }}
     inputs:
+      ref:
+        description: 'Commit or branch to build'
+        required: false
+        type: string
+        default: ''
       node-version:
         description: 'Node.js version to use'
         required: true
@@ -25,36 +34,45 @@ jobs:
   build:
     name: Build Application
     runs-on: ubuntu-latest
+    outputs:
+      source-commit: ${{ steps.revision.outputs.sha }}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Record build commit
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@a3252b78c470c02df07e9d59298aecedc3ccdd6d # v3.0.0
         with:
           version: ${{ inputs.pnpm-version }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ inputs.node-version }}
 
       - name: Install Dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test projects and event behavior
+        run: pnpm test
 
       - name: Lint Code
         run: pnpm lint
 
-      - name: Create .env file
-        run: |
-          echo "${{ secrets.VITE_API_BASE_URL }}" > .env
-
       - name: Build Project
+        env:
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
         run: pnpm build
 
       - name: Upload Build Artifacts
         if: ${{ inputs.upload-artifacts }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: build-artifacts
           path: dist/

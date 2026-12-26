@@ -1,3 +1,5 @@
 exclude = [
   "https://github.com/OSSAfrica/ossafrica-website-backend",
+  # Private, so the checker gets a 404.
+  "https://github.com/OSSAfrica/ossafrica-website-api",
 ]

@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { resolveApiBaseUrl } from './src/lib/api-config.ts'
 import { devtools } from '@tanstack/devtools-vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -7,20 +8,29 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import { fileURLToPath, URL } from 'node:url'
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [
-    devtools(),
-    tanstackRouter({
-      target: 'react',
-      autoCodeSplitting: true,
-      routeFileIgnorePattern: ".*((HeroSection)|(PartnersCollaborators)|(WhatWeAre)|(CommunityArchitecture)|(Events)|(Projects)|(VideoRevealSection))\\.tsx",
-    }),
-    viteReact(),
-    tailwindcss(),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+export default defineConfig(({ command, mode }) => {
+  if (command === 'build') {
+    resolveApiBaseUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_BASE_URL, true)
+  }
+  return {
+    plugins: [
+      devtools(),
+      tanstackRouter({
+        target: 'react',
+        autoCodeSplitting: true,
+        routeFileIgnorePattern: ".*((HeroSection)|(PartnersCollaborators)|(WhatWeAre)|(CommunityArchitecture)|(Events)|(Projects)|(VideoRevealSection))\\.tsx",
+      }),
+      viteReact(),
+      tailwindcss(),
+    ],
+    server: {
+      // functions/ runs separately in development: `pnpm functions:dev`.
+      proxy: { '/api/volunteer': 'http://127.0.0.1:8788' },
     },
-  },
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+  }
 })

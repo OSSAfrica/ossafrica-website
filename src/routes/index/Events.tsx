@@ -2,56 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
+import { EVENTS_DATA, type Event, type EventStatus } from "@/data/events";
+import { eventStatus } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
-export type EventStatus = "Upcoming" | "Ongoing" | "Past";
-
-export interface Event {
-  id: string;
-  slug: string;
-  title: string;
-  date: string;
-  time: string;
-  venue: string;
-  status: EventStatus;
-  image: string;
-  description?: string;
-  agenda?: { time: string; title: string }[];
-  registration_link?: string;
-}
-
-export const EVENTS_DATA: Event[] = [
-  {
-    id: "1",
-    slug: "advancing-open-source-security-in-africa",
-    title: "Advancing Open Source Security in Africa",
-    date: "Mar 27, 2026",
-    time: "08:00 PM GMT",
-    venue: "Online",
-    status: "Past",
-    image: "/events/advancing-security.png",
-    description:
-      "<p>Join us for the first OSSAfrica virtual event, “Advancing Open Source Security in Africa: " +
-      "OpenSSF and OSSAfrica.” This session will introduce the foundations of open source and " +
-      "open source security, why they matter in today’s technology ecosystem, and how communities " +
-      "across Africa can meaningfully participate in shaping the future of secure software.</p>" +
-      "<p class='mt-1.5'>Hosted by OSSAfrica in collaboration with members of the Open Source Security Foundation " +
-      "(OpenSSF) and the broader open source community, the discussion will explore the benefits " +
-      "of open source, current trends in open source security, and the opportunities available for " +
-      "developers, students, organizations, and institutions to get involved.</p>" +
-      "<p class='mt-1.5'>Through a panel conversation with experienced contributors and leaders in the open source " +
-      "security ecosystem, attendees will gain practical insights into how open collaboration " +
-      "strengthens software security and how African communities can play an active role in the " +
-      "global open source movement.</p>",
-    agenda: [
-      { time: "08:00 PM", title: "Opening Ceremony" },
-      { time: "08:10 PM", title: "Discussion: Open Source as Infrastructure" },
-      { time: "08:40 PM", title: "Q&A Session" },
-      { time: "09:00 PM", title: "Closing Remarks" },
-    ],
-    registration_link: "https://luma.com/0fxgi2da",
-  },
-];
+export { EVENTS_DATA, type Event, type EventStatus } from "@/data/events";
 
 export const getStatusColor = (status: EventStatus) => {
   switch (status) {
@@ -74,6 +29,7 @@ export function EventCard(
     event: Event;
     className?: string;
   }) {
+  const status = eventStatus(event);
   return (
     <Link
       to="/events/$slug"
@@ -85,7 +41,7 @@ export function EventCard(
     >
       <img
         src={event.image}
-        alt={event.title}
+        alt={event.image_alt}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
       />
       <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent"/>
@@ -98,17 +54,17 @@ export function EventCard(
 				<span
           className={cn(
             "px-3 py-1 text-xs font-bold uppercase tracking-widest text-white font-ibm-plex-mono flex items-center gap-2",
-            getStatusColor(event.status),
+            getStatusColor(status),
           )}
         >
-					{event.status === "Ongoing" && (
+					{status === "Ongoing" && (
             <span className="relative flex h-2 w-2 mr-1">
 							<span
                 className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75"/>
 							<span className="relative inline-flex rounded-full h-2 w-2 bg-success-500"/>
 						</span>
           )}
-          {event.status}
+          {status}
 				</span>
         <div className="text-white text-right">
           <p className="font-ibm-plex-mono text-base md:text-lg leading-none font-bold">
