@@ -83,6 +83,8 @@ To set it up:
 3. In each Cloudflare Pages project, add `VOLUNTEER_SHEET_URL` (the web app URL) and `VOLUNTEER_SHEET_SECRET` (the script's secret) as secrets, then redeploy.
 4. For the spam check, create a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) widget for the site's domains. Set the GitHub Actions variable `VITE_TURNSTILE_SITE_KEY` to its site key and deploy. **After that deploy**, add its secret key to the Pages project as `TURNSTILE_SECRET_KEY` and redeploy. In the other order, every application is refused until the site key is live.
 
+The Sheet's **Dashboard** tab and formatting come from [`apps-script/volunteer-dashboard.gs`](apps-script/volunteer-dashboard.gs), kept as a second file in the same Apps Script project. Run `setupDashboard` there to build or rebuild them. It never changes an application, and the web app does not need a new deployment.
+
 To run it locally, copy `.dev.vars.example` to `.dev.vars`, fill it in, and run `pnpm functions:dev` alongside `pnpm dev`. The form is always visible in development.
 
 ## Events Data
