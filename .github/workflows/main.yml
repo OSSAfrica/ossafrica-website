@@ -31,6 +31,7 @@ jobs:
       pnpm-version: '10'
       upload-artifacts: ${{ github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' }}
       volunteer-applications-open: ${{ vars.VITE_VOLUNTEER_APPLICATIONS_OPEN || 'false' }}
+      turnstile-site-key: ${{ vars.VITE_TURNSTILE_SITE_KEY || '' }}
     secrets:
       VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 

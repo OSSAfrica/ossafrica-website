@@ -8,22 +8,66 @@ import {
 interface Env {
 	VOLUNTEER_SHEET_URL?: string;
 	VOLUNTEER_SHEET_SECRET?: string;
+	/** Turns on the spam check. The site also needs VITE_TURNSTILE_SITE_KEY. */
+	TURNSTILE_SECRET_KEY?: string;
+	/** The website's own files. Cloudflare Pages provides it. */
+	ASSETS?: { fetch: (url: URL) => Promise<Response> };
 }
 
-/** The Sheet has one Link column, so put each link on its own line in it. */
+/**
+ * Fits an application to the Sheet's columns, which the form can change without
+ * touching: links share the Link column, and both written answers share the
+ * Experience column.
+ */
 function toSheetRow({
 	linkedin,
 	github,
 	links,
+	experience,
+	background,
 	...rest
 }: VolunteerApplication) {
 	return {
 		...rest,
+		experience: background
+			? `${experience}\n\nRelevant experience: ${background}`
+			: experience,
 		link: [linkedin, github, ...links].filter(Boolean).join("\n"),
 	};
 }
 
-const MAX_BODY_BYTES = 20_000;
+/**
+ * Whether this build of the site has applications open. vite.config.ts writes
+ * the file from the same setting that shows the form. Local development has no
+ * such file and counts as open.
+ */
+async function applicationsClosed(request: Request, env: Env) {
+	try {
+		const url = new URL("/volunteer-status.json", request.url);
+		const response = await env.ASSETS?.fetch(url);
+		const status = (await response?.json()) as { open?: boolean } | undefined;
+		return status?.open === false;
+	} catch {
+		return false;
+	}
+}
+
+async function passesSpamCheck(token: unknown, secret: string) {
+	if (typeof token !== "string" || !token) return false;
+	const response = await fetch(
+		"https://challenges.cloudflare.com/turnstile/v0/siteverify",
+		{
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ secret, response: token }),
+			signal: AbortSignal.timeout(10_000),
+		},
+	);
+	const result = (await response.json()) as { success?: boolean };
+	return result.success === true;
+}
+
+const MAX_BODY_BYTES = 30_000;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function reply(status: number, body: object) {
@@ -43,6 +87,12 @@ export async function onRequestPost({
 	// Other websites cannot send JSON here without a CORS check, which we refuse.
 	if (!request.headers.get("content-type")?.startsWith("application/json"))
 		return reply(415, { error: "Send the application as JSON." });
+
+	if (await applicationsClosed(request, env))
+		return reply(403, {
+			error: "Applications are closed right now.",
+			closed: true,
+		});
 
 	const body = await request.text();
 	if (new TextEncoder().encode(body).length > MAX_BODY_BYTES)
@@ -67,6 +117,18 @@ export async function onRequestPost({
 	if (!env.VOLUNTEER_SHEET_URL || !env.VOLUNTEER_SHEET_SECRET) {
 		console.error("Volunteer sheet is not configured");
 		return reply(503, { error: "Applications are unavailable right now." });
+	}
+
+	if (env.TURNSTILE_SECRET_KEY) {
+		const passed = await passesSpamCheck(
+			input.turnstileToken,
+			env.TURNSTILE_SECRET_KEY,
+		).catch(() => {
+			console.error("The spam check could not be reached");
+			return false;
+		});
+		if (!passed)
+			return reply(403, { error: "The spam check did not pass.", spam: true });
 	}
 
 	try {

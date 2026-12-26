@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { onRequestPost } from "../../functions/api/volunteer";
 import { normalizeLink, validateApplication } from "./volunteer-application";
@@ -22,7 +23,9 @@ const env = {
 	VOLUNTEER_SHEET_SECRET: "test-secret",
 };
 
-function post(body: unknown, settings: Partial<typeof env> = env) {
+type Env = Parameters<typeof onRequestPost>[0]["env"];
+
+function post(body: unknown, settings: Env = env) {
 	return onRequestPost({
 		request: new Request("https://ossafrica.org/api/volunteer", {
 			method: "POST",
@@ -72,6 +75,7 @@ describe("validateApplication", () => {
 		["role", "President"],
 		["hours", "100 hours"],
 		["experience", "x".repeat(2001)],
+		["background", "x".repeat(2001)],
 		["adult", "true"],
 		["consent", false],
 	])("rejects a bad %s", (field, value) => {
@@ -142,13 +146,89 @@ describe("POST /api/volunteer", () => {
 		});
 	});
 
+	it("puts both written answers in the Experience column", async () => {
+		const sheet = stubSheet(() => Response.json({ ok: true }));
+		await post({ ...valid, background: "Two years of meetups." });
+		const { application } = JSON.parse(String(sheet.mock.calls[0][1].body));
+		expect(application.experience).toBe(
+			"I run a local meetup.\n\nRelevant experience: Two years of meetups.",
+		);
+	});
+
+	it("only sends the Sheet script values it has a column for", async () => {
+		const sheet = stubSheet(() => Response.json({ ok: true }));
+		await post({
+			...valid,
+			background: "Some",
+			team: "Events",
+			links: ["a.dev"],
+		});
+		const { application } = JSON.parse(String(sheet.mock.calls[0][1].body));
+		const script = readFileSync(
+			"apps-script/volunteer-applications.gs",
+			"utf8",
+		);
+		const used = new Set([...script.matchAll(/\ba\.(\w+)/g)].map((m) => m[1]));
+		expect(Object.keys(application).sort()).toEqual([...used].sort());
+	});
+
+	it("accepts a full-length application in any script", async () => {
+		const sheet = stubSheet(() => Response.json({ ok: true }));
+		const long = "\u1200".repeat(2000);
+		const response = await post({
+			...valid,
+			experience: long,
+			background: long,
+		});
+		expect(response.status).toBe(200);
+		expect(sheet).toHaveBeenCalledOnce();
+	});
+
+	it("refuses applications while they are closed", async () => {
+		const sheet = stubSheet(() => Response.json({ ok: true }));
+		const site = (body: string) => ({
+			...env,
+			ASSETS: { fetch: async () => new Response(body) },
+		});
+		const closed = await post(valid, site('{"open":false}'));
+		expect(closed.status).toBe(403);
+		expect(await closed.json()).toMatchObject({ closed: true });
+		expect(sheet).not.toHaveBeenCalled();
+		expect((await post(valid, site('{"open":true}'))).status).toBe(200);
+		expect((await post(valid, site("<html>"))).status).toBe(200);
+	});
+
+	it("saves only after the spam check passes, when it is on", async () => {
+		const settings = { ...env, TURNSTILE_SECRET_KEY: "turnstile-secret" };
+		let check: () => Promise<Response>;
+		const calls: string[] = [];
+		vi.stubGlobal("fetch", async (url: string) => {
+			calls.push(url);
+			return url.includes("turnstile") ? check() : Response.json({ ok: true });
+		});
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const withToken = { ...valid, turnstileToken: "token" };
+
+		check = async () => Response.json({ success: true });
+		expect((await post(valid, settings)).status).toBe(403);
+		expect(calls).toEqual([]);
+		check = async () => Response.json({ success: false });
+		expect((await post(withToken, settings)).status).toBe(403);
+		check = () => Promise.reject(new Error("offline"));
+		expect((await post(withToken, settings)).status).toBe(403);
+		expect(calls).not.toContain(env.VOLUNTEER_SHEET_URL);
+		check = async () => Response.json({ success: true });
+		expect((await post(withToken, settings)).status).toBe(200);
+		expect(calls).toContain(env.VOLUNTEER_SHEET_URL);
+	});
+
 	it("does not save invalid, unreadable, oversized or bot applications", async () => {
 		const sheet = stubSheet(() => Response.json({ ok: true }));
 		expect((await post({ ...valid, email: "nope" })).status).toBe(400);
 		expect((await post({ ...valid, id: "nope" })).status).toBe(400);
 		expect((await post("{")).status).toBe(400);
 		expect((await post("null")).status).toBe(400);
-		expect((await post("x".repeat(20_001))).status).toBe(413);
+		expect((await post("x".repeat(30_001))).status).toBe(413);
 		expect((await post({ ...valid, website: "spam" })).status).toBe(200);
 		expect(sheet).not.toHaveBeenCalled();
 	});
