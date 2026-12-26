@@ -6,11 +6,11 @@ import OSSButton from "@/components/primitives/OSSButton";
 import SectionHeading from "@/components/primitives/SectionHeading";
 import PageHeader from "@/components/shared/PageHeader";
 import {
-	VOLUNTEER_APPLICATIONS_OPEN,
 	VOLUNTEER_STEPS,
 	VOLUNTEER_TEAMS,
 } from "@/data/volunteer";
 import { cn } from "@/lib/utils";
+import { VOLUNTEER_APPLICATIONS_OPEN } from "@/lib/volunteer-config";
 
 export const Route = createFileRoute("/volunteer/")({
 	component: VolunteerPage,

@@ -4,7 +4,7 @@ import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
 import ApplicationForm from "@/components/volunteer/ApplicationForm";
-import { VOLUNTEER_APPLICATIONS_OPEN } from "@/data/volunteer";
+import { VOLUNTEER_APPLICATIONS_OPEN } from "@/lib/volunteer-config";
 
 export const Route = createFileRoute("/volunteer/apply")({
 	component: ApplyPage,
