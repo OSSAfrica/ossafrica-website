@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
-import OSSButton from "@/components/primitives/OSSButton";
+import JoinButtons from "@/components/shared/JoinButtons";
 import PageHeader from "@/components/shared/PageHeader";
 import ApplicationForm from "@/components/volunteer/ApplicationForm";
 import { VOLUNTEER_APPLICATIONS_OPEN } from "@/lib/volunteer-config";
@@ -34,15 +34,10 @@ function ApplyPage() {
 					) : (
 						<div className="flex flex-col gap-4 max-w-2xl">
 							<p className="type-lead text-text-primary">
-								Applications aren't open right now. Join our Discord to hear
-								when they are.
+								Applications aren't open right now. Join us on Discord or
+								WhatsApp to hear when they are.
 							</p>
-							<OSSButton
-								href="https://discord.gg/PfqjfXxYzh"
-								rel="noopener noreferrer"
-							>
-								Join Discord
-							</OSSButton>
+							<JoinButtons />
 						</div>
 					)}
 				</Container>

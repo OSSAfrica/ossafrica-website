@@ -5,6 +5,7 @@ import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import SectionHeading from "@/components/primitives/SectionHeading";
+import JoinButtons from "@/components/shared/JoinButtons";
 import PageHeader from "@/components/shared/PageHeader";
 import { VOLUNTEER_STEPS, VOLUNTEER_TEAMS } from "@/data/volunteer";
 import { cn } from "@/lib/utils";
@@ -13,8 +14,6 @@ import { VOLUNTEER_APPLICATIONS_OPEN } from "@/lib/volunteer-config";
 export const Route = createFileRoute("/volunteer/")({
 	component: VolunteerPage,
 });
-
-const DISCORD_URL = "https://discord.gg/PfqjfXxYzh";
 
 const BENEFITS = [
 	"Practical experience on public work you can point to",
@@ -29,10 +28,10 @@ function ApplyCta() {
 		return (
 			<div className="flex flex-col gap-4">
 				<p className="type-body text-text-primary">
-					Applications aren't open right now. Join our Discord to hear when they
-					are.
+					Applications aren't open right now. Join us on Discord or WhatsApp to
+					hear when they are.
 				</p>
-				<OSSButton href={DISCORD_URL}>Join Discord</OSSButton>
+				<JoinButtons />
 			</div>
 		);
 	}
