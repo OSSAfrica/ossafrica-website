@@ -2,7 +2,7 @@
 //
 // Set this to true to open applications, or false to close them; the pages then
 // point people to Discord. Set up the Google Sheet before opening (see README).
-export const VOLUNTEER_APPLICATIONS_OPEN: boolean = false;
+export const VOLUNTEER_APPLICATIONS_OPEN: boolean = true;
 
 /** Where applicants can ask for help or for their details to be deleted. */
 export const VOLUNTEER_CONTACT_EMAIL = "hello@ossafrica.org";
