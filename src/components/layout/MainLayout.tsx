@@ -1,6 +1,5 @@
 import { Outlet } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import DevelopmentBanner from "@/components/layout/DevelopmentBanner";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import SocialMetadata from "@/components/shared/SocialMetadata";
@@ -35,7 +34,6 @@ export default function MainLayout() {
   return (
     <div className="">
       <SocialMetadata/>
-      <DevelopmentBanner/>
       <div
         className={`sticky top-0 z-50 pt-0 pb-0 border-b border-border/10 bg-background transition-transform duration-300 ease-in-out ${
           isHeaderVisible ? "translate-y-0" : "-translate-y-full"
