@@ -6,14 +6,14 @@ export default function ProjectsRefreshNotice({
 	refreshing: boolean;
 }) {
 	return (
-		<div role="status" className="font-inter text-sm text-text-primary my-6">
+		<div role="status" className="type-small text-text-primary mb-6">
 			Showing saved project details. The latest update is temporarily
 			unavailable.{" "}
 			<button
 				type="button"
 				onClick={retry}
 				disabled={refreshing}
-				className="text-primary underline underline-offset-4 disabled:opacity-60"
+				className="text-primary-strong underline underline-offset-4 disabled:opacity-60"
 			>
 				{refreshing ? "Updating…" : "Try again"}
 			</button>

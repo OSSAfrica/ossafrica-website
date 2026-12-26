@@ -9,32 +9,29 @@ import {
 } from "react-icons/bs";
 import ossAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-white pt-20 pb-10 md:px-6 lg:px-12">
+    <footer className="bg-secondary text-white pt-16 md:pt-24 pb-10">
       <Container>
-        {/* Newsletter Section */}
+        {/* Stay in touch */}
         <div
-          className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-20 gap-8">
+          className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-16 gap-8">
           <h2
-            className="font-ibm-plex-mono text-4xl md:text-5xl font-medium max-w-2xl leading-tight">
+            className="type-heading max-w-2xl">
             Stay in the Loop <br/> with{" "}
-            <span className="bg-footer-ossafrica text-secondary px-2">
-							OSSAfrica
-						</span>
+            <Highlight tone="dark">OSSAfrica</Highlight>
           </h2>
 
-          <div className="flex flex-col sm:flex-row gap-4 w-full max-w-2xl">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 bg-transparent border border-white/30 p-4 text-white focus:outline-none transition-colors font-ibm-plex-mono"
-            />
-            <OSSButton
-              className="bg-primary hover:bg-primary/90 text-white px-8 py-4 justify-center shadow-lg whitespace-nowrap cursor-pointer">
-              Subscribe
+          <div className="flex flex-col gap-4 max-w-md">
+            <p className="type-body text-white/85">
+              Join our Discord to hear about new events, projects, and ways to
+              contribute.
+            </p>
+            <OSSButton href="https://discord.gg/PfqjfXxYzh" variant="light">
+              Join the Discord
             </OSSButton>
           </div>
         </div>
@@ -42,22 +39,22 @@ export default function Footer() {
         <div className="border-t border-white/20 mb-16"/>
 
         {/* Main Content Flexbox Layout */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 mb-20 justify-between">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 mb-16 justify-between">
           {/* Brand Column */}
           <div className="flex flex-col gap-6 max-w-md">
-            <div className="bg-footer-ossafrica/50 drop-shadow-2xl drop-shadow-amber-900 w-fit p-4 rounded-lg">
+            <div className="bg-footer-ossafrica/50 w-fit p-4 rounded-lg">
               <img
                 src={ossAfricaLogo}
                 alt="OSSAfrica Logo"
                 className="h-30 w-auto object-contain"
               />
             </div>
-            <p className="font-inter text-white/80 leading-relaxed">
+            <p className="type-body text-white/85">
               Building a Secure and Open Future for Africa.
             </p>
             <OSSButton
               href="https://discord.gg/PfqjfXxYzh"
-              className="bg-primary hover:bg-primary/90 text-white px-8 py-4 shadow-lg w-fit mt-4 cursor-pointer"
+              variant="outlineLight"
             >
               Join Us
             </OSSButton>
@@ -66,22 +63,32 @@ export default function Footer() {
           {/* Links Columns Wrapper */}
           <div className="flex flex-wrap gap-12 lg:gap-24">
             <div className="space-y-6">
-              <h3 className="font-ibm-plex-mono text-xl font-medium text-white/90">
+              <h3 className="type-card">
                 Community
               </h3>
-              <ul className="space-y-4 font-inter text-white/60">
+              <ul className="-my-2 type-body text-white/85 [&_a]:inline-block [&_a]:py-2">
                 <li>
-                  <a href="/" className="hover:text-white transition-colors">
+                  <a
+                    href="https://github.com/OSSAfrica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
                     GitHub Organization
                   </a>
                 </li>
                 <li>
-                  <a href="/" className="hover:text-white transition-colors">
+                  <a
+                    href="https://discord.gg/PfqjfXxYzh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
                     Discord Server
                   </a>
                 </li>
                 <li>
-                  <a href="/" className="hover:text-white transition-colors">
+                  <a href="/events" className="hover:text-white transition-colors">
                     Events & Meetups
                   </a>
                 </li>
@@ -97,44 +104,44 @@ export default function Footer() {
             </div>
 
             <div className="space-y-6">
-              <h3 className="font-ibm-plex-mono text-xl font-medium text-white/90">
+              <h3 className="type-card">
                 Resources
               </h3>
-              <ul className="space-y-4 font-inter text-white/60">
+              <ul className="-my-2 type-body text-white/85 [&_a]:inline-block [&_a]:py-2">
                 <li>
-                  <a href="/" className="hover:text-white transition-colors">
-                    Security Guidelines
+                  <a
+                    href="https://github.com/OSSAfrica/Governance/blob/main/SECURITY.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    Security Policy
                   </a>
                 </li>
                 <li>
-                  <a href="/" className="hover:text-white transition-colors">
-                    Open Source Wiki
-                  </a>
-                </li>
-                <li>
-                  <a href="/" className="hover:text-white transition-colors">
-                    Partner Program
+                  <a
+                    href="https://github.com/OSSAfrica/Governance/blob/main/CHARTER.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    Governance Charter
                   </a>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-6">
-              <h3 className="font-ibm-plex-mono text-xl font-medium text-white/90">
+              <h3 className="type-card">
                 Legal
               </h3>
-              <ul className="space-y-4 font-inter text-white/60">
+              <ul className="-my-2 type-body text-white/85 [&_a]:inline-block [&_a]:py-2">
                 <li>
                   <a
                     href="/code-of-conduct"
                     className="hover:text-white transition-colors"
                   >
                     Code of Conduct
-                  </a>
-                </li>
-                <li>
-                  <a href="/" className="hover:text-white transition-colors">
-                    Privacy Policy
                   </a>
                 </li>
               </ul>
@@ -145,18 +152,19 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div
           className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="font-inter text-sm text-white/40">
+          <p className="type-small text-white/75">
             © 2025 - Present | OSSAfrica. All rights reserved.
           </p>
-          <p className="font-inter text-sm text-white/40">
+          <p className="type-small text-white/75">
             Site Developed with Caution by OSSAfrica
           </p>
-          <div className="flex items-center gap-6 text-white/60">
+          <div className="flex items-center gap-2 text-white/85">
             <a
               href="https://discord.gg/xKaFkRGvxq"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on Discord"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsDiscord className="w-5 h-5"/>
             </a>
@@ -164,7 +172,8 @@ export default function Footer() {
               href="https://x.com/ossafrica_org"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on X"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsTwitterX className="w-5 h-5"/>
             </a>
@@ -172,7 +181,8 @@ export default function Footer() {
               href="https://github.com/OSSAfrica"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on GitHub"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsGithub className="w-5 h-5"/>
             </a>
@@ -180,7 +190,8 @@ export default function Footer() {
               href="https://linkedin.com/company/OSSAfrica"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on LinkedIn"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsLinkedin className="w-5 h-5"/>
             </a>
@@ -188,7 +199,8 @@ export default function Footer() {
               href="https://youtube.com/@OSSAfrica"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on YouTube"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsYoutube className="w-5 h-5"/>
             </a>
@@ -196,7 +208,8 @@ export default function Footer() {
               href="https://instagram.com/ossafrica"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on Instagram"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsInstagram className="w-5 h-5"/>
             </a>
@@ -204,7 +217,8 @@ export default function Footer() {
               href="https://tiktok.com/@ossafrica"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              aria-label="OSSAfrica on TikTok"
+              className="p-2 hover:text-white transition-colors"
             >
               <BsTiktok className="w-5 h-5"/>
             </a>

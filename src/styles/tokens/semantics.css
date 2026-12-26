@@ -13,18 +13,28 @@
 	--primary-foreground: var(--neutral-100);
 	--secondary: var(--secondary-700);
 	--secondary-foreground: var(--neutral-100);
+	/* Primary is for shapes and icons. Text and buttons need the darker one. */
+	--primary-strong: var(--primary-700);
+	--primary-soft: #fff5f0;
+	--card-tint: #fbe6d6;
 	--accent: var(--primary-500);
 	--accent-foreground: var(--neutral-100);
 	--destructive: var(--error-500);
 	--destructive-foreground: var(--neutral-100);
 	--text-primary: var(--stone-600);
 
-	--border: var(--neutral-300);
+	--border: var(--neutral-200);
 	--input: var(--neutral-300);
+	--field-border: #8a8a8a;
+	--code-background: #1a1a1a;
+	--code-foreground: #e8e2d8;
 	--ring: var(--primary-500);
 
 	--muted: var(--neutral-200);
-	--muted-foreground: var(--neutral-600);
+	--muted-foreground: var(--neutral-800);
+
+	/* Space between the page edge and its content. */
+	--gutter: 1.5rem;
 
 	--radius: 0.625rem;
 	--sidebar: var(--neutral-100);
@@ -35,4 +45,15 @@
 	--sidebar-accent-foreground: var(--neutral-1000);
 	--sidebar-border: var(--neutral-300);
 	--sidebar-ring: var(--primary-500);
+}
+
+@media (width >= 48rem) {
+	:root {
+		--gutter: 3rem;
+	}
+}
+@media (width >= 64rem) {
+	:root {
+		--gutter: 4.5rem;
+	}
 }

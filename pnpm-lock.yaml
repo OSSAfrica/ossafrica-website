@@ -3564,8 +3564,8 @@ packages:
     peerDependencies:
       seroval: ^1.6.8
 
-  seroval@1.9.9:
-    resolution: {integrity: sha512-C1fhNOb6VQXButnD/W9EXi4JhCzBBgHqL+oYObvdF2FGjsmIkJDBO5TNn3E60qlOcUCtuByi+ioG3ph9Iy1E9w==}
+  seroval@1.9.5:
+    resolution: {integrity: sha512-oNr6ehlrUNc3AaxwYEiqWxolMnAXj4GZmQ6IlNrgfUmkMzJ6Bg2+RWcIPIfldhpYVOwkI61TJBujemAPfMsc7A==}
     engines: {node: '>=20'}
 
   sharp@0.35.6:
@@ -5663,8 +5663,8 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.162.1
       cookie-es: 3.1.1
-      seroval: 1.9.9
-      seroval-plugins: 1.6.2(seroval@1.9.9)
+      seroval: 1.9.5
+      seroval-plugins: 1.6.2(seroval@1.9.5)
 
   '@tanstack/router-devtools-core@1.168.1(@tanstack/router-core@1.171.24)(csstype@3.2.3)':
     dependencies:
@@ -7452,15 +7452,15 @@ snapshots:
 
   semver@7.8.6: {}
 
-  seroval-plugins@1.5.4(seroval@1.9.9):
+  seroval-plugins@1.5.4(seroval@1.9.5):
     dependencies:
-      seroval: 1.9.9
+      seroval: 1.9.5
 
-  seroval-plugins@1.6.2(seroval@1.9.9):
+  seroval-plugins@1.6.2(seroval@1.9.5):
     dependencies:
-      seroval: 1.9.9
+      seroval: 1.9.5
 
-  seroval@1.9.9: {}
+  seroval@1.9.5: {}
 
   sharp@0.35.6(@types/node@26.2.0):
     dependencies:
@@ -7502,8 +7502,8 @@ snapshots:
   solid-js@1.9.13:
     dependencies:
       csstype: 3.2.3
-      seroval: 1.9.9
-      seroval-plugins: 1.5.4(seroval@1.9.9)
+      seroval: 1.9.5
+      seroval-plugins: 1.5.4(seroval@1.9.5)
 
   source-map-js@1.3.0: {}
 

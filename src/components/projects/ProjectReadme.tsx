@@ -44,27 +44,25 @@ function resolveGithubLink(
 function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 	return {
 		h1: ({ children }: { children?: ReactNode }) => (
-			<h1 className="font-ibm-plex-mono text-2xl md:text-3xl font-bold text-dirt-color mt-10 mb-4">
+			<h1 className="type-subheading font-bold text-dirt-color mt-10 mb-4">
 				{children}
 			</h1>
 		),
 		h2: ({ children }: { children?: ReactNode }) => (
-			<h2 className="font-ibm-plex-mono text-xl md:text-2xl font-semibold text-dirt-color mt-12 mb-4 pb-3 border-b-2 border-[#E5E5E5]">
+			<h2 className="type-subheading text-dirt-color mt-12 mb-4 pb-3 border-b-2 border-border">
 				{children}
 			</h2>
 		),
 		h3: ({ children }: { children?: ReactNode }) => (
-			<h3 className="font-ibm-plex-mono text-base font-semibold text-dirt-color mt-8 mb-3">
-				{children}
-			</h3>
+			<h3 className="type-card text-dirt-color mt-8 mb-3">{children}</h3>
 		),
 		h4: ({ children }: { children?: ReactNode }) => (
-			<h4 className="font-ibm-plex-mono text-sm font-semibold text-[#666] uppercase tracking-wide mt-6 mb-2">
+			<h4 className="font-ibm-plex-mono text-base font-semibold text-dirt-color mt-6 mb-2">
 				{children}
 			</h4>
 		),
 		p: ({ children }: { children?: ReactNode }) => (
-			<p className="font-inter text-[15px] text-text-primary leading-[1.8] mb-5">
+			<p className="font-inter text-base text-text-primary leading-relaxed mb-5">
 				{children}
 			</p>
 		),
@@ -72,13 +70,13 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 			<ul className="mb-5 space-y-2">{children}</ul>
 		),
 		ol: ({ children }: { children?: ReactNode }) => (
-			<ol className="mb-5 space-y-2 list-decimal pl-5 font-inter text-[15px] text-text-primary leading-[1.8]">
+			<ol className="mb-5 space-y-2 list-decimal pl-5 font-inter text-base text-text-primary leading-relaxed">
 				{children}
 			</ol>
 		),
 		li: ({ children }: { children?: ReactNode }) => (
-			<li className="font-inter text-[15px] text-text-primary leading-[1.8] flex gap-3 items-start">
-				<span className="text-primary shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-primary block" />
+			<li className="font-inter text-base text-text-primary leading-relaxed flex gap-3 items-start">
+				<span className="shrink-0 mt-2.5 w-1.5 h-1.5 rounded-full bg-primary block" />
 				<span className="min-w-0">{children}</span>
 			</li>
 		),
@@ -87,13 +85,13 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 				href={href ? resolveGithubLink(owner, repo, defaultBranch, href) : href}
 				target="_blank"
 				rel="noopener noreferrer"
-				className="text-primary underline underline-offset-2 hover:text-dirt-color transition-colors"
+				className="text-primary-strong underline underline-offset-2 hover:text-dirt-color transition-colors"
 			>
 				{children}
 			</a>
 		),
 		blockquote: ({ children }: { children?: ReactNode }) => (
-			<blockquote className="border-l-4 border-primary bg-primary/5 pl-5 pr-4 py-4 my-6 font-inter text-[15px] text-text-primary italic">
+			<blockquote className="border-l-4 border-primary bg-primary/5 pl-5 pr-4 py-4 my-6 font-inter text-base text-text-primary italic">
 				{children}
 			</blockquote>
 		),
@@ -125,13 +123,13 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 			}
 			if (lang || code.includes("\n")) {
 				return (
-					<pre className="bg-[#1a1a1a] text-[#e8e2d8] p-5 my-6 overflow-x-auto rounded-sm font-ibm-plex-mono text-sm leading-relaxed whitespace-pre">
+					<pre className="bg-code-background text-code-foreground p-5 my-6 overflow-x-auto font-ibm-plex-mono text-sm leading-relaxed whitespace-pre">
 						<code>{children}</code>
 					</pre>
 				);
 			}
 			return (
-				<code className="bg-[#FFF5F0] text-[#D47E53] px-1.5 py-0.5 font-ibm-plex-mono text-sm wrap-break-word">
+				<code className="bg-primary-soft text-primary-strong px-1.5 py-0.5 font-ibm-plex-mono text-sm wrap-break-word">
 					{children}
 				</code>
 			);
@@ -150,14 +148,12 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 			</th>
 		),
 		td: ({ children }: { children?: ReactNode }) => (
-			<td className="py-2 pr-4 border-t border-[#E5E5E5] align-top">
-				{children}
-			</td>
+			<td className="py-2 pr-4 border-t border-border align-top">{children}</td>
 		),
 		details: ({ children, open }: { children?: ReactNode; open?: boolean }) => (
 			<details
 				open={open}
-				className="my-6 min-w-0 rounded-sm border border-[#E5E5E5] px-4 pb-1 open:pb-4"
+				className="my-6 min-w-0 rounded-sm border border-border px-4 pb-1 open:pb-4"
 			>
 				{children}
 			</details>
@@ -167,7 +163,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 				{children}
 			</summary>
 		),
-		hr: () => <hr className="border-[#E5E5E5] my-10" />,
+		hr: () => <hr className="border-border my-10" />,
 		strong: ({ children }: { children?: ReactNode }) => (
 			<strong className="font-semibold text-dirt-color">{children}</strong>
 		),
@@ -193,7 +189,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 				src={src ? toRawImageUrl(owner, repo, defaultBranch, src) : src}
 				alt={alt ?? ""}
 				loading="lazy"
-				className="inline-block max-w-full h-auto align-middle my-2 border border-[#E5E5E5]"
+				className="inline-block max-w-full h-auto align-middle my-2 border border-border"
 			/>
 		),
 	};
@@ -220,9 +216,7 @@ export default function ProjectReadme({
 			className="mt-4 min-w-0 max-w-full [overflow-wrap:anywhere]"
 		>
 			<style>{highlightCss}</style>
-			<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-dirt-color mb-6">
-				README
-			</h2>
+			<h2 className="type-heading text-dirt-color mb-6">README</h2>
 			<ReactMarkdown
 				remarkPlugins={[remarkGfm]}
 				rehypePlugins={[rehypeRaw, [rehypeSanitize, readmeSchema]]}

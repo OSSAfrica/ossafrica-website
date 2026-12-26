@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+/** Sets the page width and side margins. Sections must not add their own. */
 export default function Container({
 	children,
 	className,
@@ -8,7 +9,9 @@ export default function Container({
 	className?: string;
 }) {
 	return (
-		<div className={cn("mx-auto max-w-container-wide px-6", className)}>
+		<div
+			className={cn("mx-auto max-w-container-wide px-(--gutter)", className)}
+		>
 			{children}
 		</div>
 	);

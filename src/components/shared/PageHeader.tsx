@@ -11,7 +11,7 @@ export default function PageHeader({ title, className }: PageHeaderProps) {
   return (
     <div
       className={cn(
-        "py-16 md:py-18 relative overflow-hidden bg-stone-50/50",
+        "py-16 md:py-20 relative overflow-hidden bg-stone-50/50",
         className,
       )}
     >
@@ -32,7 +32,7 @@ export default function PageHeader({ title, className }: PageHeaderProps) {
       />
 
       <Container className="relative z-10">
-        <h1 className="text-4xl md:text-6xl font-ibm-plex-mono font-medium">
+        <h1 className="type-title max-w-5xl text-dirt-color">
           {title}
         </h1>
       </Container>

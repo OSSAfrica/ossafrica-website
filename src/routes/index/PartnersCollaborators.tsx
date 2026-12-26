@@ -1,5 +1,7 @@
 import AutoScroll from "embla-carousel-auto-scroll";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
+import SectionHeading from "@/components/primitives/SectionHeading";
 import {
 	Carousel,
 	CarouselContent,
@@ -7,8 +9,8 @@ import {
 } from "@/components/ui/carousel";
 import { PARTNERS, type Partner } from "@/data/partners";
 
-/** The carousel shows 6 logos at a time on wide screens; fewer don't need to scroll. */
-const CAROUSEL_MIN = 7;
+/** The carousel shows 4 logos at a time on wide screens; fewer don't need to scroll. */
+const CAROUSEL_MIN = 5;
 
 function PartnerLogo({ partner }: { partner: Partner }) {
 	return (
@@ -16,12 +18,12 @@ function PartnerLogo({ partner }: { partner: Partner }) {
 			href={partner.url}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="flex justify-center items-center h-20 grayscale brightness-70 hover:grayscale-0 hover:brightness-100 transition-[filter] duration-300"
+			className="flex justify-center items-center h-28 md:h-36 transition-opacity duration-300 hover:opacity-80"
 		>
 			<img
 				src={partner.logo}
 				alt={`${partner.name} logo`}
-				className="max-h-full max-w-full object-contain outline-none"
+				className="max-h-full max-w-64 md:max-w-96 object-contain outline-none"
 			/>
 		</a>
 	);
@@ -31,18 +33,19 @@ export default function PartnersCollaborators() {
 	if (!PARTNERS.length) return null;
 
 	return (
-		<section className="py-12 md:py-16 pb-16 md:pb-24">
+		<section className="section">
 			<Container>
-				<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-medium text-dirt-color mb-15">
-					Our Partners &{" "}
-					<span className="text-white bg-dirt-color px-2 py-0">
-						Collaborators
-					</span>
-				</h2>
+				<SectionHeading
+					title={
+						<>
+							Our Partners & <Highlight>Collaborators</Highlight>
+						</>
+					}
+				/>
 				{PARTNERS.length < CAROUSEL_MIN && (
 					<ul className="flex flex-wrap items-center gap-x-16 gap-y-8">
 						{PARTNERS.map((partner) => (
-							<li key={partner.name} className="w-40 md:w-56">
+							<li key={partner.name}>
 								<PartnerLogo partner={partner} />
 							</li>
 						))}
@@ -59,13 +62,13 @@ export default function PartnersCollaborators() {
 							stopOnMouseEnter: true,
 						}),
 					]}
-					className="w-full min-h-20"
+					className="w-full min-h-28 md:min-h-36"
 				>
 					<CarouselContent className="items-center">
 						{PARTNERS.map((partner) => (
 							<CarouselItem
 								key={partner.name}
-								className="basis-1/2 md:basis-1/4 lg:basis-1/6 pl-10"
+								className="basis-2/3 md:basis-1/3 lg:basis-1/4 pl-10"
 							>
 								<PartnerLogo partner={partner} />
 							</CarouselItem>

@@ -6,16 +6,13 @@
 
 body {
 	@apply m-0;
-	font-family:
-		-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-		"Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-family: var(--font-inter);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
 
 code {
-	font-family:
-		source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+	font-family: var(--font-ibm-plex-mono);
 }
 
 @theme inline {
@@ -27,6 +24,11 @@ code {
 	--color-popover-foreground: var(--popover-foreground);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
+	--color-primary-strong: var(--primary-strong);
+	--color-primary-soft: var(--primary-soft);
+	--color-field-border: var(--field-border);
+	--color-code-background: var(--code-background);
+	--color-code-foreground: var(--code-foreground);
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
 	--color-muted: var(--muted);
@@ -82,7 +84,7 @@ code {
 @theme {
 	--font-ibm-plex-mono: "IBM Plex Mono", monospace;
 	--font-inter: "Inter", sans-serif;
-	--max-width-container-wide: 100rem;
+	--max-width-container-wide: 106rem;
 
 	--animate-progress: progress 12s linear forwards;
 	--animate-spin-slow: spin-slow 8s linear infinite;
@@ -103,5 +105,130 @@ code {
 		to {
 			transform: rotate(360deg);
 		}
+	}
+}
+
+/*
+ * The site's type scale. Use these instead of text-* sizes:
+ * display (hero), title (page), heading (section), subheading (group),
+ * card (card title), lead (intro), body and small.
+ */
+@utility type-display {
+	font-family: var(--font-ibm-plex-mono);
+	font-size: clamp(2.75rem, 7vw, 6rem);
+	line-height: 1.05;
+}
+@utility type-title {
+	font-family: var(--font-ibm-plex-mono);
+	font-size: clamp(2.25rem, 5vw, 3.75rem);
+	font-weight: 500;
+	line-height: 1.15;
+}
+@utility type-heading {
+	font-family: var(--font-ibm-plex-mono);
+	font-size: clamp(1.875rem, 4vw, 3rem);
+	font-weight: 500;
+	line-height: 1.2;
+}
+@utility type-subheading {
+	font-family: var(--font-ibm-plex-mono);
+	font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.35;
+}
+@utility type-card {
+	font-family: var(--font-ibm-plex-mono);
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+@utility type-lead {
+	font-family: var(--font-inter);
+	font-size: 1.125rem;
+	line-height: 1.65;
+}
+@utility type-body {
+	font-family: var(--font-inter);
+	font-size: 1rem;
+	line-height: 1.65;
+}
+@utility type-small {
+	font-family: var(--font-inter);
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
+/* Vertical space of a page section. Add pt-0 when it continues the one above. */
+@utility section {
+	padding-block: 4rem;
+
+	@media (width >= 48rem) {
+		padding-block: 6rem;
+	}
+}
+
+/* Left edge of the page content, for rows that run off the right of the screen. */
+@utility pl-page {
+	padding-left: max(
+		var(--gutter),
+		calc((100% - 106rem) / 2 + var(--gutter))
+	);
+}
+
+/*
+ * Card background: a warm tint with a piece of the OSSAfrica logo in the
+ * bottom right corner. Neighbouring cards show different pieces, and every
+ * fourth shows the whole map.
+ */
+@utility card-art {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background-image: linear-gradient(
+		135deg,
+		white 15%,
+		var(--primary-soft) 55%,
+		var(--card-tint)
+	);
+
+	&::after {
+		content: "";
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		z-index: -1;
+		width: 11rem;
+		height: 11rem;
+		background: url("../assets/images/ossafrica-logo.png") no-repeat;
+		background-size: 28.75rem auto;
+		background-position: var(--card-art-position, 0 0);
+		opacity: 0.18;
+		mask-image: linear-gradient(315deg, black 45%, transparent 85%);
+		scale: var(--card-art-scale, 1);
+		transform-origin: bottom right;
+		transition: scale 500ms;
+		pointer-events: none;
+	}
+	&:hover::after {
+		scale: calc(var(--card-art-scale, 1) * 1.12);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		&::after {
+			transition: none;
+		}
+	}
+
+	&:nth-child(4n + 2),
+	:is(li, [data-slot="carousel-item"]):nth-child(4n + 2) > & {
+		--card-art-position: -17.75rem -12.5rem;
+	}
+	&:nth-child(4n + 3),
+	:is(li, [data-slot="carousel-item"]):nth-child(4n + 3) > & {
+		--card-art-position: -13.25rem -22rem;
+	}
+	&:nth-child(4n + 4)::after,
+	:is(li, [data-slot="carousel-item"]):nth-child(4n + 4) > &::after {
+		background-size: contain;
+		background-position: right 0.5rem bottom 0.5rem;
 	}
 }
