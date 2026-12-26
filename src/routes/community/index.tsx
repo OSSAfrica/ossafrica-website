@@ -96,7 +96,7 @@ function CommunityPage() {
       />
 
       {/* Get Involved */}
-      <section className="section">
+      <section id="get-involved" className="section scroll-mt-20">
         <Container>
           <SectionHeading
             title="Get Involved"
