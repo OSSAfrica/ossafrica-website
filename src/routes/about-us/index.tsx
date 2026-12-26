@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import Highlight from "@/components/primitives/Highlight";
 import PageHeader from "@/components/shared/PageHeader";
 import MissionVision from "./-MissionVision";
 import OurValues from "./-OurValues";
@@ -14,10 +15,7 @@ function RouteComponent() {
 			<PageHeader
 				title={
 					<>
-						<span className="text-black py-1 mt-2 mr-5 inline-block md:px-6 lg:px-12">
-							About
-						</span>
-						<span className="text-dirt-color">Us</span>
+						About <Highlight>Us</Highlight>
 					</>
 				}
 			/>

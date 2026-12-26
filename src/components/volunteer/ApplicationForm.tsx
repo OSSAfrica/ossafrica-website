@@ -57,19 +57,18 @@ import {
 } from "@/lib/volunteer-application";
 
 const DISCORD_URL = "https://discord.gg/PfqjfXxYzh";
-const buttonClass =
-	"bg-dirt-color text-white px-8 py-4 hover:bg-dirt-color/90 text-base w-full sm:w-fit justify-center cursor-pointer disabled:opacity-60 disabled:cursor-wait";
+const buttonClass = "w-full sm:w-fit disabled:cursor-wait disabled:opacity-60";
 
 // The site uses square corners and needs a darker outline than the theme's.
 // scroll-mt keeps a focused field clear of the sticky header.
-const outlineClass = "scroll-mt-40 border-[#8a8a8a] bg-white shadow-none";
+const outlineClass = "scroll-mt-40 border-field-border bg-white shadow-none";
 const inputClass = `${outlineClass} h-12 rounded-none px-4 font-inter text-dirt-color md:text-base`;
 const comboboxClass = `${outlineClass} h-12 rounded-none [&_input]:h-full [&_input]:scroll-mt-40 [&_input]:px-4 [&_input]:font-inter [&_input]:text-dirt-color [&_input]:placeholder:text-text-primary md:[&_input]:text-base`;
 const popupClass = "rounded-none font-inter";
 const itemClass =
 	"rounded-none py-2 text-base text-dirt-color data-highlighted:bg-dirt-color data-highlighted:text-white";
 const checkClass =
-	"scroll-mt-40 border-[#8a8a8a] bg-white text-dirt-color [&_svg]:fill-none data-[state=checked]:border-dirt-color";
+	"scroll-mt-40 border-field-border bg-white text-dirt-color [&_svg]:fill-none data-[state=checked]:border-dirt-color";
 const labelClass = "font-ibm-plex-mono text-base font-bold text-dirt-color";
 const choiceClass = "font-inter text-base font-normal text-text-primary";
 
@@ -182,7 +181,7 @@ function Section({
 	return (
 		<section
 			aria-labelledby={`section-${number}`}
-			className="bg-white border border-[#E5E5E5] p-6 md:p-8 flex flex-col gap-6"
+			className="bg-white border border-border p-6 md:p-8 flex flex-col gap-6"
 		>
 			<div className="flex gap-4 items-start">
 				<span
@@ -194,11 +193,11 @@ function Section({
 				<div>
 					<h2
 						id={`section-${number}`}
-						className="font-ibm-plex-mono text-2xl font-medium text-dirt-color"
+						className="type-subheading text-dirt-color"
 					>
 						{title}
 					</h2>
-					{hint && <p className="font-inter text-text-primary mt-1">{hint}</p>}
+					{hint && <p className="type-body text-text-primary mt-1">{hint}</p>}
 				</div>
 			</div>
 			{children}
@@ -332,12 +331,10 @@ export default function ApplicationForm() {
 		return (
 			<div
 				role="status"
-				className="bg-white border border-[#E5E5E5] p-8 md:p-12 flex flex-col gap-4 max-w-2xl"
+				className="bg-white border border-border p-6 md:p-8 flex flex-col gap-4 max-w-2xl"
 			>
-				<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-medium text-dirt-color">
-					Application received
-				</h2>
-				<p className="font-inter text-lg text-text-primary">
+				<h2 className="type-heading text-dirt-color">Application received</h2>
+				<p className="type-lead text-text-primary">
 					Thanks for applying. We'll review your application and reply by email.
 					In the meantime, say hello on Discord.
 				</p>
@@ -501,7 +498,7 @@ export default function ApplicationForm() {
 									<label
 										key={option}
 										htmlFor={optionId}
-										className={`flex items-center gap-3 border p-4 font-inter text-dirt-color cursor-pointer transition-colors hover:bg-dirt-color/5 has-data-[state=checked]:border-dirt-color has-data-[state=checked]:bg-dirt-color/10 ${errors.hours ? "border-red-700" : "border-[#8a8a8a]"}`}
+										className={`flex items-center gap-3 border p-4 font-inter text-dirt-color cursor-pointer transition-colors hover:bg-dirt-color/5 has-data-[state=checked]:border-dirt-color has-data-[state=checked]:bg-dirt-color/10 ${errors.hours ? "border-red-700" : "border-field-border"}`}
 									>
 										<RadioGroupItem
 											id={optionId}
@@ -679,7 +676,7 @@ export default function ApplicationForm() {
 
 			<aside className="order-first lg:order-none">
 				<div className="lg:sticky lg:top-28 bg-primary/10 p-6 md:p-8 flex flex-col gap-6">
-					<p className="font-inter text-text-primary">
+					<p className="type-body text-text-primary">
 						This takes about two minutes. Not sure which role fits?{" "}
 						<Link
 							to="/volunteer"
@@ -690,15 +687,11 @@ export default function ApplicationForm() {
 						.
 					</p>
 					<div className="hidden lg:flex flex-col gap-4">
-						<h2 className="font-ibm-plex-mono text-xl font-medium text-dirt-color">
-							After you apply
-						</h2>
+						<h2 className="type-subheading text-dirt-color">After you apply</h2>
 						{VOLUNTEER_STEPS.slice(1).map((step) => (
 							<div key={step.title}>
-								<h3 className="font-ibm-plex-mono font-bold text-dirt-color">
-									{step.title}
-								</h3>
-								<p className="font-inter text-text-primary">
+								<h3 className="type-card text-dirt-color">{step.title}</h3>
+								<p className="type-body text-text-primary">
 									{step.description}
 								</p>
 							</div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import communityImage1 from "@/assets/community/images/image-1.jpg";
 import communityImage2 from "@/assets/community/images/image-2.jpg";
 import communityImage3 from "@/assets/community/images/image-3.jpg";
+import Highlight from "@/components/primitives/Highlight";
 
 const accordionItems = [
 	{
@@ -46,13 +47,10 @@ export default function WhatWeAre() {
 	}, [activeItem, prefersReducedMotion]);
 
 	return (
-		<section className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start py-12 md:py-20">
+		<section className="flex flex-col lg:flex-row section gap-12 pt-0 lg:gap-20 items-start">
 			<div className="lg:w-2/5 flex flex-col gap-8 lg:min-h-[600px] justify-center">
-				<h2 className="font-ibm-plex-mono text-4xl md:text-5xl text-dirt-color font-medium mb-2 text-balance">
-					What is{" "}
-					<span className="inline-block text-white bg-dirt-color px-2 py-0 mt-2">
-						OSSAfrica?
-					</span>
+				<h2 className="type-heading text-dirt-color">
+					What is <Highlight>OSSAfrica?</Highlight>
 				</h2>
 
 				<div className="flex flex-col">
@@ -61,23 +59,21 @@ export default function WhatWeAre() {
 							key={item.title}
 							type="button"
 							onClick={() => setActiveItem(index)}
-							className={`w-full text-left relative py-4 cursor-pointer group transition-opacity duration-300 border-b ${
+							className={`w-full text-left relative py-4 cursor-pointer group transition-colors duration-300 border-b ${
 								activeItem === index
-									? "opacity-100 border-transparent"
-									: "opacity-60 hover:opacity-80 border-border"
+									? "text-dirt-color border-transparent"
+									: "text-text-primary hover:text-dirt-color border-border"
 							}`}
 						>
-							<h3 className="font-ibm-plex-mono text-lg md:text-xl lg:text-2xl font-medium mb-3 flex items-center justify-between">
-								{item.title}
-							</h3>
+							<h3 className="type-subheading mb-2">{item.title}</h3>
 							<div
-								className={`font-inter text-base lg:text-lg text-muted-foreground overflow-hidden transition-all duration-500 ease-in-out ${
+								className={`type-body text-text-primary overflow-hidden transition-all duration-500 ease-in-out ${
 									activeItem === index
 										? "max-h-[500px] opacity-100 pb-4"
 										: "max-h-0 opacity-0"
 								}`}
 							>
-								<p className="leading-relaxed">{item.content}</p>
+								<p>{item.content}</p>
 							</div>
 
 							{/* Progress Bar for Active Item */}
@@ -94,7 +90,7 @@ export default function WhatWeAre() {
 				</div>
 			</div>
 
-			<div className="w-full lg:w-3/5 relative lg:sticky lg:top-32 self-start shadow-2xl aspect-4/3 lg:aspect-auto lg:h-[600px]">
+			<div className="w-full lg:w-3/5 relative lg:sticky lg:top-32 self-start aspect-4/3 lg:aspect-auto lg:h-[600px]">
 				{/* Ghost image to maintain aspect ratio */}
 				<img
 					src={images[0]}

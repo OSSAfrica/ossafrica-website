@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	AlertCircle,
 	ArrowLeft,
@@ -6,18 +6,22 @@ import {
 	GitFork,
 	Globe,
 	Scale,
-	Settings,
 	Star,
 	Users,
 } from "lucide-react";
+import { cardClass } from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
+import {
+	Badge,
+	ExternalBadge,
+	StatusBadge,
+} from "@/components/projects/ProjectBadges";
+import { ProjectLogo } from "@/components/projects/ProjectCard";
 import ProjectReadme from "@/components/projects/ProjectReadme";
 import ErrorPage from "@/components/shared/ErrorPage";
-import {
-	ExternalBadge,
-	ExternalProjectNotice,
-} from "@/components/shared/ExternalProjectNotice";
+import { ExternalProjectNotice } from "@/components/shared/ExternalProjectNotice";
+import NotFound from "@/components/shared/NotFound";
 import PageHeader from "@/components/shared/PageHeader";
 import { useProject } from "@/hooks/useProjects";
 
@@ -25,20 +29,6 @@ export const Route = createFileRoute("/projects/$slug")({
 	component: ProjectDetail,
 	errorComponent: ErrorPage,
 });
-
-const STATUS_LABELS: Record<string, string> = {
-	active: "Active",
-	seeking_contributors: "Seeking Contributors",
-	completed: "Completed",
-	archived: "Archived",
-};
-
-const STATUS_STYLES: Record<string, string> = {
-	active: "bg-green-100 text-green-700",
-	seeking_contributors: "bg-yellow-100 text-yellow-700",
-	completed: "bg-blue-100 text-blue-700",
-	archived: "bg-gray-100 text-gray-600",
-};
 
 const LANG_COLORS = [
 	"#3178c6",
@@ -55,18 +45,19 @@ const LANG_COLORS = [
 
 function ProjectDetail() {
 	const { slug } = Route.useParams();
-	const { data, isLoading, isError } = useProject(slug);
+	const { data, isFetching } = useProject(slug);
 
-	if (isLoading) {
+	// The saved list may not have a new project yet, so wait for the latest one.
+	if (!data && isFetching) {
 		return (
 			<div>
-				<div className="h-48 bg-[#1a1a1a] animate-pulse md:px-6 lg:px-12" />
-				<section className="py-16 md:py-24 md:px-6 lg:px-12">
+				<div className="h-48 animate-pulse bg-primary/10" />
+				<section className="section">
 					<Container>
 						<div className="space-y-6 animate-pulse">
-							<div className="h-4 w-32 bg-gray-200 rounded" />
-							<div className="h-8 w-64 bg-gray-200 rounded" />
-							<div className="h-32 bg-gray-200 rounded" />
+							<div className="h-4 w-32 bg-muted" />
+							<div className="h-8 w-64 bg-muted" />
+							<div className="h-32 bg-muted" />
 						</div>
 					</Container>
 				</section>
@@ -74,16 +65,12 @@ function ProjectDetail() {
 		);
 	}
 
-	if (isError || !data) {
-		throw notFound();
-	}
+	if (!data) return <NotFound />;
 
 	const project = data.data;
 	const a = project.attributes;
 
 	const [owner, repo] = project.id.split("/");
-
-	const imageUrl = a.logo || a.github_avatar_url || null;
 
 	const pushedDate = a.last_pushed_at
 		? new Date(a.last_pushed_at).toLocaleDateString("en-GB", {
@@ -95,16 +82,13 @@ function ProjectDetail() {
 
 	return (
 		<div>
-			<PageHeader
-				className="md:px-6 lg:px-12"
-				title={<span className="text-dirt-color">{a.title}</span>}
-			/>
+			<PageHeader title={a.title} />
 
-			<section className="py-16 md:py-24 md:px-6 lg:px-12">
+			<section className="section">
 				<Container>
 					<Link
 						to="/projects"
-						className="inline-flex items-center gap-2 font-ibm-plex-mono text-sm text-primary mb-12 hover:underline"
+						className="-mt-3 mb-9 inline-flex min-h-11 items-center gap-2 font-ibm-plex-mono text-sm text-primary-strong hover:underline"
 					>
 						<ArrowLeft size={16} />
 						Back to Projects
@@ -114,32 +98,18 @@ function ProjectDetail() {
 						{/* Main content */}
 						<div className="min-w-0 flex-1 flex flex-col gap-8">
 							<div className="flex items-center gap-3">
-								<div className="bg-[#FFF5F0] p-3">
-									{imageUrl ? (
-										<img
-											src={imageUrl}
-											alt={a.title}
-											className="w-8 h-8 object-contain"
-										/>
-									) : (
-										<Settings className="text-[#D47E53]" size={32} />
-									)}
-								</div>
-								{a.is_external && <ExternalBadge size={14} />}
-								<span
-									className={`font-ibm-plex-mono text-sm px-3 py-1 font-semibold ${STATUS_STYLES[a.status] ?? ""}`}
-								>
-									{STATUS_LABELS[a.status] ?? a.status}
-								</span>
+								<ProjectLogo project={a} />
+								{a.is_external && <ExternalBadge />}
+								<StatusBadge status={a.status} />
 							</div>
 
 							<ExternalProjectNotice project={a} />
 
 							<div>
-								<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-bold text-dirt-color mb-4">
+								<h2 className="type-heading text-dirt-color mb-4">
 									About This Project
 								</h2>
-								<p className="font-inter text-lg text-text-primary leading-relaxed">
+								<p className="type-lead max-w-3xl text-text-primary">
 									{a.long_description || a.description}
 								</p>
 							</div>
@@ -155,17 +125,12 @@ function ProjectDetail() {
 
 							{a.tags.length > 0 && (
 								<div>
-									<h3 className="font-ibm-plex-mono text-lg font-semibold text-dirt-color mb-3">
+									<h3 className="type-subheading text-dirt-color mb-4">
 										Tech Stack
 									</h3>
 									<div className="flex flex-wrap gap-2">
 										{a.tags.map((tag) => (
-											<span
-												key={tag}
-												className="bg-[#FFF5F0] text-[#D47E53] px-4 py-2 font-ibm-plex-mono text-sm"
-											>
-												{tag}
-											</span>
+											<Badge key={tag}>{tag}</Badge>
 										))}
 									</div>
 								</div>
@@ -174,65 +139,59 @@ function ProjectDetail() {
 
 						{/* Sidebar */}
 						<div className="min-w-0 lg:w-80 shrink-0 flex flex-col gap-6">
-							<div className="bg-secondary text-white p-8 flex flex-col gap-6">
-								<h3 className="font-ibm-plex-mono text-lg font-bold tracking-widest uppercase">
-									Project Stats
-								</h3>
+							<div className="bg-secondary text-white p-6 md:p-8 flex flex-col gap-6">
+								<h3 className="type-card">Project Stats</h3>
 
 								<div className="grid grid-cols-2 gap-4">
 									<div className="flex items-center gap-2">
 										<Star size={16} className="opacity-70 shrink-0" />
 										<div>
-											<p className="font-ibm-plex-mono text-xl font-bold">
+											<p className="type-card">
 												{a.github_stars.toLocaleString()}
 											</p>
-											<p className="font-inter text-xs opacity-70">Stars</p>
+											<p className="type-small text-white/85">Stars</p>
 										</div>
 									</div>
 									<div className="flex items-center gap-2">
 										<GitFork size={16} className="opacity-70 shrink-0" />
 										<div>
-											<p className="font-ibm-plex-mono text-xl font-bold">
+											<p className="type-card">
 												{a.github_forks.toLocaleString()}
 											</p>
-											<p className="font-inter text-xs opacity-70">Forks</p>
+											<p className="type-small text-white/85">Forks</p>
 										</div>
 									</div>
 									<div className="flex items-center gap-2">
 										<Users size={16} className="opacity-70 shrink-0" />
 										<div>
-											<p className="font-ibm-plex-mono text-xl font-bold">
+											<p className="type-card">
 												{a.contributors_count.toLocaleString()}
 											</p>
-											<p className="font-inter text-xs opacity-70">
-												Contributors
-											</p>
+											<p className="type-small text-white/85">Contributors</p>
 										</div>
 									</div>
 									<div className="flex items-center gap-2">
 										<AlertCircle size={16} className="opacity-70 shrink-0" />
 										<div>
-											<p className="font-ibm-plex-mono text-xl font-bold">
+											<p className="type-card">
 												{a.open_issues_count.toLocaleString()}
 											</p>
-											<p className="font-inter text-xs opacity-70">
-												Open Issues
-											</p>
+											<p className="type-small text-white/85">Open Issues</p>
 										</div>
 									</div>
 								</div>
 
 								{a.license && (
-									<div className="flex items-center gap-2 opacity-80">
+									<div className="flex items-center gap-2">
 										<Scale size={14} className="shrink-0" />
-										<span className="font-ibm-plex-mono text-xs">
+										<span className="font-ibm-plex-mono text-sm">
 											{a.license}
 										</span>
 									</div>
 								)}
 
 								{pushedDate && (
-									<p className="font-inter text-xs opacity-60">
+									<p className="type-small text-white/85">
 										Last pushed {pushedDate}
 									</p>
 								)}
@@ -240,7 +199,9 @@ function ProjectDetail() {
 								<OSSButton
 									href={a.github_url}
 									icon={false}
-									className="bg-white text-dirt-color px-5 py-3 hover:bg-primary hover:text-white justify-center gap-2"
+									variant="light"
+									size="small"
+									className="w-full"
 								>
 									<ExternalLink size={16} />
 									View Repository
@@ -250,7 +211,9 @@ function ProjectDetail() {
 									<OSSButton
 										href={a.homepage_url}
 										icon={false}
-										className="border border-white/40 text-white px-5 py-3 hover:bg-white/10 justify-center gap-2"
+										variant="outlineLight"
+										size="small"
+										className="w-full"
 									>
 										<Globe size={16} />
 										Visit Homepage
@@ -259,11 +222,9 @@ function ProjectDetail() {
 							</div>
 
 							{a.language_breakdown.length > 0 && (
-								<div className="border border-[#E5E5E5] p-8">
-									<h3 className="font-ibm-plex-mono text-base font-bold text-dirt-color mb-5 tracking-widest uppercase">
-										Languages
-									</h3>
-									<div className="flex h-3 w-full overflow-hidden rounded-sm mb-4">
+								<div className={cardClass}>
+									<h3 className="type-card text-dirt-color">Languages</h3>
+									<div className="flex h-3 w-full overflow-hidden">
 										{a.language_breakdown.map((lang, i) => (
 											<div
 												key={lang.name}
@@ -279,7 +240,7 @@ function ProjectDetail() {
 										{a.language_breakdown.map((lang, i) => (
 											<span
 												key={lang.name}
-												className="flex items-center gap-1.5 font-ibm-plex-mono text-xs text-[#666666]"
+												className="flex items-center gap-1.5 font-ibm-plex-mono text-sm text-text-primary"
 											>
 												<span
 													className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
@@ -289,9 +250,7 @@ function ProjectDetail() {
 													}}
 												/>
 												{lang.name}
-												<span className="opacity-70 ml-auto">
-													{lang.percentage}%
-												</span>
+												<span className="ml-auto">{lang.percentage}%</span>
 											</span>
 										))}
 									</div>
@@ -299,10 +258,8 @@ function ProjectDetail() {
 							)}
 
 							{a.contributors.length > 0 && (
-								<div className="border border-[#E5E5E5] p-8">
-									<h3 className="font-ibm-plex-mono text-base font-bold text-dirt-color mb-5 tracking-widest uppercase">
-										Contributors
-									</h3>
+								<div className={cardClass}>
+									<h3 className="type-card text-dirt-color">Contributors</h3>
 									<ul className="flex flex-col gap-4">
 										{a.contributors.map((c) => (
 											<li key={c.login}>
@@ -315,13 +272,13 @@ function ProjectDetail() {
 													<img
 														src={c.avatar_url}
 														alt={c.login}
-														className="w-10 h-10 rounded-full object-cover border border-[#E5E5E5]"
+														className="w-10 h-10 rounded-full object-cover border border-border"
 													/>
 													<div className="flex-1 min-w-0">
-														<p className="font-ibm-plex-mono text-sm font-semibold text-dirt-color group-hover:text-primary transition-colors truncate">
+														<p className="font-ibm-plex-mono text-sm font-semibold text-dirt-color group-hover:text-primary-strong transition-colors truncate">
 															{c.login}
 														</p>
-														<p className="font-inter text-xs text-[#666666]">
+														<p className="type-small text-text-primary">
 															{c.contributions.toLocaleString()} contributions
 														</p>
 													</div>
@@ -332,18 +289,15 @@ function ProjectDetail() {
 								</div>
 							)}
 
-							<div className="border border-[#E5E5E5] p-8">
-								<h3 className="font-ibm-plex-mono text-base font-bold text-dirt-color mb-4 tracking-widest uppercase">
+							<div className={cardClass}>
+								<h3 className="type-card text-dirt-color">
 									Want to Contribute?
 								</h3>
-								<p className="font-inter text-sm text-text-primary leading-relaxed mb-5">
+								<p className="type-body text-text-primary">
 									Check the contribution guidance in the repository and help
 									build open source solutions for Africa.
 								</p>
-								<OSSButton
-									href={a.github_url}
-									className="text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white text-sm"
-								>
+								<OSSButton href={a.github_url} variant="outline" size="small">
 									Contribution Guide
 								</OSSButton>
 							</div>

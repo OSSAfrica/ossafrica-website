@@ -1,7 +1,10 @@
 import { BsPeopleFill } from "react-icons/bs";
 import { FaCalendarDays, FaCodePullRequest } from "react-icons/fa6";
 import { IoShieldSharp } from "react-icons/io5";
+import { IconCard } from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
+import SectionHeading from "@/components/primitives/SectionHeading";
 
 // 1. Define the Data Object
 // We organize the cards into Rows to maintain the specific Flex layout
@@ -53,56 +56,29 @@ const ARCHITECTURE_DATA = [
 
 export default function CommunityArchitecture() {
 	return (
-		<section className="bg-secondary py-16 md:py-24 text-white overflow-hidden md:px-6 lg:px-12">
+		<section className="section overflow-hidden bg-secondary text-white">
 			<Container>
-				{/* Header Section */}
-				<div className="flex flex-col gap-6 mb-16 max-w-3xl">
-					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium leading-tight">
-						Architecture of Our <br />
-						<span className="bg-footer-ossafrica text-dirt-color px-3 py-1 inline-block mt-2">
-							Community
-						</span>
-					</h2>
-					<p className="font-inter text-lg lg:text-xl opacity-80 leading-relaxed">
-						We are building a decentralised hub where security researchers,
-						developers, and open source enthusiasts converge to solve local
-						problems with global standards.
-					</p>
-				</div>
-
-				{/* Flex Grid Container */}
+				<SectionHeading
+					tone="dark"
+					title={
+						<>
+							Architecture of Our <Highlight tone="dark">Community</Highlight>
+						</>
+					}
+					description="We are building a decentralised hub where security researchers, developers, and open source enthusiasts converge to solve local problems with global standards."
+				/>
 				<div className="flex flex-col gap-6">
-					{/* We map through each row in our data */}
 					{ARCHITECTURE_DATA.map((row) => (
-						<div
-							key={row.id}
-							className="flex flex-col lg:flex-row gap-6 w-full"
-						>
-							{/* Then we map through each card within that row */}
-							{row.cards.map((card) => {
-								const { Icon, title, description, flexClass } = card;
-								return (
-									<div
-										key={card.id}
-										className={`bg-white p-6 md:p-10 lg:p-12 flex flex-col relative overflow-hidden group ${flexClass}`}
-									>
-										{/* Background Large Icon - using the absolute positioning and low opacity */}
-										<Icon className="size-30 text-primary/10 absolute top-5 right-0 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
-
-										{/* Small Header Icon - wrapped in the border and semi-transparent background */}
-										<div className="p-2 border-primary border inline-block mb-6 bg-primary/10 w-fit relative z-10">
-											<Icon className="text-primary size-7" />
-										</div>
-
-										<h3 className="text-dirt-color font-ibm-plex-mono font-semibold text-lg md:text-xl lg:text-2xl mb-2 relative z-10">
-											{title}
-										</h3>
-										<p className="text-text-primary font-inter mb-6 relative z-10">
-											{description}
-										</p>
-									</div>
-								);
-							})}
+						<div key={row.id} className="flex flex-col gap-6 lg:flex-row">
+							{row.cards.map((card) => (
+								<IconCard
+									key={card.id}
+									Icon={card.Icon}
+									title={card.title}
+									description={card.description}
+									className={card.flexClass}
+								/>
+							))}
 						</div>
 					))}
 				</div>

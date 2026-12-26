@@ -18,7 +18,8 @@ function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 		<OSSButton
 			href="https://discord.gg/PfqjfXxYzh"
 			onClick={onClick}
-			className="bg-primary/10 text-primary px-6 py-3 outline outline-primary hover:bg-primary/20 text-sm"
+			variant="outline"
+			size="small"
 		>
 			Join Us
 		</OSSButton>
@@ -35,9 +36,9 @@ function NavList() {
 					<li key={item.name}>
 						<Link
 							to={item.href}
-							className={`relative text-sm font-medium pb-1 transition-colors duration-200 hover:text-primary ${
+							className={`relative text-sm font-medium pb-1 transition-colors duration-200 hover:text-primary-strong ${
 								isActive
-									? "text-primary after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:content-[''] after:rounded-full"
+									? "text-primary-strong after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:content-[''] after:rounded-full"
 									: "text-nav-text"
 							}`}
 						>
@@ -81,7 +82,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 			}`}
 		>
 			{/* Header row - mirrors the real header */}
-			<div className="flex items-center justify-between px-6 md:px-6 lg:px-12 h-20 border-b border-border/15 shrink-0">
+			<div className="flex items-center justify-between px-(--gutter) h-20 border-b border-border/15 shrink-0">
 				<Link to="/" onClick={onClose} className="shrink-0">
 					<img
 						src={transparentLogo}
@@ -102,7 +103,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 			{/* Nav links */}
 			<nav className="flex-1 overflow-y-auto">
-				<ul className="px-6">
+				<ul className="px-(--gutter)">
 					{NavLinks.map((item) => {
 						const isActive = location.pathname === item.href;
 						return (
@@ -115,8 +116,8 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 									onClick={onClose}
 									className={`flex items-center justify-between py-5 text-sm tracking-wide transition-colors duration-150 ${
 										isActive
-											? "text-primary"
-											: "text-nav-text hover:text-primary"
+											? "text-primary-strong"
+											: "text-nav-text hover:text-primary-strong"
 									}`}
 								>
 									<span>{item.name}</span>
@@ -131,7 +132,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 			</nav>
 
 			{/* CTA */}
-			<div className="px-6 pb-8 pt-4 border-t border-border/10 shrink-0">
+			<div className="px-(--gutter) pb-8 pt-4 border-t border-border/10 shrink-0">
 				<JoinOurNetwork onClick={onClose} />
 			</div>
 		</div>,

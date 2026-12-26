@@ -9,16 +9,14 @@ export default function WhoWeAre() {
 	// const videoId = "EdbWL9yeP9Y";
 
 	return (
-		<section className="py-16 md:py-24 md:px-6 lg:px-12">
+		<section className="section">
 			<Container>
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
 					{/* Left - text content */}
-					<div className="flex flex-col gap-8">
-						<h2 className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-medium text-dirt-color leading-tight">
-							Who We Are
-						</h2>
+					<div className="flex w-full flex-col gap-8">
+						<h2 className="type-heading text-dirt-color">Who We Are</h2>
 
-						<div className="flex flex-col gap-4 font-inter text-base md:text-lg lg:text-xl text-text-primary leading-relaxed">
+						<div className="type-lead flex max-w-4xl flex-col gap-4 text-text-primary">
 							<p>
 								OSSAfrica (Open Source and Security Africa) is a pan-African
 								community focused on advancing open source collaboration and
@@ -33,17 +31,16 @@ export default function WhoWeAre() {
 						</div>
 
 						{/* Charter card */}
-						<div className="bg-secondary text-white p-8 flex flex-col gap-4">
-							<h3 className="font-ibm-plex-mono text-lg font-bold tracking-widest uppercase">
-								Our Charter
-							</h3>
-							<p className="font-inter text-base md:text-lg lg:text-xl leading-relaxed opacity-90">
+						<div className="bg-secondary text-white p-6 md:p-8 flex flex-col gap-4">
+							<h3 className="type-subheading">Our Charter</h3>
+							<p className="type-lead text-white/85">
 								The mission of the OSSAfrica is to inspire and enable the
 								community to secure the open source software we all depend on.
 							</p>
 							<OSSButton
-								href="/"
-								className="bg-white text-dirt-color px-5 py-3 mt-2 hover:bg-secondary hover:text-white w-fit text-base"
+								href="https://github.com/OSSAfrica/Governance/blob/main/CHARTER.md"
+								variant="light"
+								size="small"
 							>
 								Check Our OSSAfrica Charter
 							</OSSButton>

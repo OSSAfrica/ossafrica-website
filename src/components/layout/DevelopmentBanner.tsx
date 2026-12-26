@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
+import Container from "@/components/primitives/Container";
 
 export default function DevelopmentBanner() {
 	const [isVisible, setIsVisible] = useState(true);
@@ -21,22 +22,22 @@ export default function DevelopmentBanner() {
 
 	return (
 		<div className="w-full bg-primary/10 border-b border-primary/20">
-			<div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-2.5">
+			<Container className="flex items-center justify-between py-2">
 				<div className="flex items-center gap-3 flex-1">
 					<span className="text-base">🚧</span>
-					<p className="text-xs md:text-sm font-ibm-plex-mono text-primary/90 flex-1">
+					<p className="type-small text-dirt-color flex-1">
 						Site under development - Some features may not work as expected
 					</p>
 				</div>
 				<button
 					onClick={handleDismiss}
-					className="ml-4 p-1 hover:bg-primary/10 rounded-full transition-all duration-200 shrink-0 text-primary/70 hover:text-primary"
+					className="ml-4 p-1.5 hover:bg-primary/10 rounded-full transition-all duration-200 shrink-0 text-dirt-color"
 					aria-label="Dismiss development banner"
 					type="button"
 				>
-					<X className="w-3.5 h-3.5 md:w-4 md:h-4" />
+					<X className="size-4" />
 				</button>
-			</div>
+			</Container>
 		</div>
 	);
 }

@@ -4,6 +4,8 @@ import { ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
+import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
 
 export const Route = createFileRoute("/code-of-conduct/")({
@@ -52,7 +54,7 @@ function TableOfContents({ sections }: { sections: string[] }) {
     <nav className="hidden lg:block w-64 shrink-0 sticky top-24 self-start">
       <div>
         <p
-          className="font-ibm-plex-mono text-xs font-semibold text-[#999] uppercase tracking-widest mb-4">
+          className="type-card text-dirt-color mb-4">
           On this page
         </p>
         <ul className="space-y-1">
@@ -60,19 +62,19 @@ function TableOfContents({ sections }: { sections: string[] }) {
             <li key={section}>
               <a
                 href={`#${slugify(section)}`}
-                className="block font-inter text-sm text-[#666] hover:text-primary transition-colors duration-150 py-1 border-l-2 border-transparent hover:border-primary pl-3"
+                className="block font-inter text-sm text-text-primary hover:text-primary-strong transition-colors duration-150 py-1 border-l-2 border-transparent hover:border-primary pl-3"
               >
                 {section}
               </a>
             </li>
           ))}
         </ul>
-        <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
+        <div className="mt-8 pt-6 border-t border-border">
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-inter text-xs text-primary hover:text-dirt-color transition-colors duration-150"
+            className="inline-flex items-center gap-2 type-small text-primary-strong hover:text-dirt-color transition-colors duration-150"
           >
             <ExternalLink size={12}/>
             View on GitHub
@@ -90,43 +92,38 @@ function CodeOfConductPage() {
   return (
     <div>
       <PageHeader
-        className="md:px-6 lg:px-12"
         title={
           <>
-            <span className="text-dirt-color">Code of </span>
-            <span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
-							Conduct
-						</span>
+            Code of{" "}
+            <Highlight>Conduct</Highlight>
           </>
         }
       />
 
-      <section className="py-16 md:py-24 md:px-6 lg:px-12">
+      <section className="section">
         <Container>
           {/* Mobile GitHub link */}
-          <a
+          <OSSButton
             href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="lg:hidden inline-flex items-center gap-2 font-inter text-sm text-primary border border-primary px-4 py-2 hover:bg-primary hover:text-white transition-colors duration-200 mb-10"
+            variant="outline"
+            className="mb-12 lg:hidden"
           >
-            <ExternalLink size={14}/>
             View on GitHub
-          </a>
+          </OSSButton>
 
           <div className="flex gap-16">
             {/* Sidebar TOC */}
             {sections.length > 0 && <TableOfContents sections={sections}/>}
 
             {/* Main content */}
-            <div className="flex-1 min-w-0">
+            <div className="max-w-3xl min-w-0 flex-1">
               {/* Loading */}
               {isLoading && (
                 <div className="space-y-4 animate-pulse">
                   {[90, 70, 100, 60, 80, 75, 85, 55, 91, 65].map((w) => (
                     <div
                       key={w}
-                      className="h-4 bg-[#E5E5E5] rounded"
+                      className="h-4 bg-muted"
                       style={{ width: `${w}%` }}
                     />
                   ))}
@@ -135,15 +132,15 @@ function CodeOfConductPage() {
 
               {/* Error */}
               {isError && (
-                <div className="border border-[#E5E5E5] p-8">
-                  <p className="font-inter text-[#666] mb-4">
+                <div className="border border-border p-6 md:p-8">
+                  <p className="font-inter text-text-primary mb-4">
                     Unable to load the Code of Conduct right now.
                   </p>
                   <a
                     href={GITHUB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-inter text-sm text-primary underline"
+                    className="inline-flex items-center gap-2 font-inter text-sm text-primary-strong underline"
                   >
                     <ExternalLink size={14}/>
                     Read it on GitHub
@@ -163,7 +160,7 @@ function CodeOfConductPage() {
                       return (
                         <h2
                           id={id}
-                          className="font-ibm-plex-mono text-xl md:text-2xl font-semibold text-dirt-color mt-14 mb-5 pb-3 border-b-2 border-[#E5E5E5] first:mt-0 scroll-mt-28"
+                          className="type-subheading text-dirt-color mt-14 mb-5 pb-3 border-b-2 border-border first:mt-0 scroll-mt-28"
                         >
                           {children}
                         </h2>
@@ -174,7 +171,7 @@ function CodeOfConductPage() {
                       return (
                         <h3
                           id={id}
-                          className="font-ibm-plex-mono text-base font-semibold text-dirt-color mt-8 mb-3 scroll-mt-28"
+                          className="type-card text-dirt-color mt-8 mb-3 scroll-mt-28"
                         >
                           {children}
                         </h3>
@@ -182,12 +179,12 @@ function CodeOfConductPage() {
                     },
                     h4: ({ children }) => (
                       <h4
-                        className="font-ibm-plex-mono text-sm font-semibold text-[#666] uppercase tracking-wide mt-6 mb-2">
+                        className="font-ibm-plex-mono text-base font-semibold text-dirt-color mt-6 mb-2">
                         {children}
                       </h4>
                     ),
                     p: ({ children }) => (
-                      <p className="font-inter text-[15px] text-text-primary leading-[1.8] mb-5">
+                      <p className="font-inter text-base text-text-primary leading-relaxed mb-5">
                         {children}
                       </p>
                     ),
@@ -196,15 +193,15 @@ function CodeOfConductPage() {
                     ),
                     ol: ({ children }) => (
                       <ol
-                        className="mb-5 space-y-2 list-decimal pl-5 font-inter text-[15px] text-text-primary leading-[1.8]">
+                        className="mb-5 space-y-2 list-decimal pl-5 font-inter text-base text-text-primary leading-relaxed">
                         {children}
                       </ol>
                     ),
                     li: ({ children }) => (
                       <li
-                        className="font-inter text-[15px] text-text-primary leading-[1.8] flex gap-3 items-start">
+                        className="font-inter text-base text-text-primary leading-relaxed flex gap-3 items-start">
                         <span
-                          className="text-primary shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-primary block"/>
+                          className="shrink-0 mt-2.5 w-1.5 h-1.5 rounded-full bg-primary block"/>
                         <span>{children}</span>
                       </li>
                     ),
@@ -213,24 +210,24 @@ function CodeOfConductPage() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-primary underline underline-offset-2 hover:text-dirt-color transition-colors"
+                        className="text-primary-strong underline underline-offset-2 hover:text-dirt-color transition-colors"
                       >
                         {children}
                       </a>
                     ),
                     blockquote: ({ children }) => (
                       <blockquote
-                        className="border-l-4 border-primary bg-primary/5 pl-5 pr-4 py-4 my-6 font-inter text-[15px] text-text-primary italic">
+                        className="border-l-4 border-primary bg-primary/5 pl-5 pr-4 py-4 my-6 font-inter text-base text-text-primary italic">
                         {children}
                       </blockquote>
                     ),
                     code: ({ children }) => (
                       <code
-                        className="bg-[#FFF5F0] text-[#D47E53] px-1.5 py-0.5 font-ibm-plex-mono text-sm">
+                        className="bg-primary-soft text-primary-strong px-1.5 py-0.5 font-ibm-plex-mono text-sm">
                         {children}
                       </code>
                     ),
-                    hr: () => <hr className="border-[#E5E5E5] my-10"/>,
+                    hr: () => <hr className="border-border my-10"/>,
                     strong: ({ children }) => (
                       <strong className="font-semibold text-dirt-color">
                         {children}

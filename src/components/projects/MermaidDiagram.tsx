@@ -42,7 +42,7 @@ export default function MermaidDiagram({ code }: { code: string }) {
 	return (
 		<div className="my-6 min-w-0 max-w-full">
 			{failed ? (
-				<p className="font-inter text-sm text-text-primary">
+				<p className="type-small text-text-primary">
 					This diagram could not be displayed. Its source is available below.
 				</p>
 			) : (
@@ -50,14 +50,14 @@ export default function MermaidDiagram({ code }: { code: string }) {
 					ref={container}
 					role="img"
 					aria-label="Project flow diagram"
-					className="max-w-full overflow-x-auto rounded-sm border border-[#E5E5E5] p-4 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full"
+					className="max-w-full overflow-x-auto rounded-sm border border-border p-4 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full"
 				/>
 			)}
 			<details className="mt-3">
-				<summary className="cursor-pointer py-2 text-sm font-ibm-plex-mono text-primary focus-visible:outline-2 focus-visible:outline-primary">
+				<summary className="cursor-pointer py-2 text-sm font-ibm-plex-mono text-primary-strong focus-visible:outline-2 focus-visible:outline-primary">
 					View diagram source
 				</summary>
-				<pre className="max-w-full overflow-x-auto bg-[#1a1a1a] p-4 text-sm text-white">
+				<pre className="max-w-full overflow-x-auto bg-code-background p-4 text-sm text-white">
 					<code>{code}</code>
 				</pre>
 			</details>

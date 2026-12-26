@@ -1,12 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import Card, { cardClass } from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
+import SectionHeading from "@/components/primitives/SectionHeading";
 import PageHeader from "@/components/shared/PageHeader";
 import {
 	VOLUNTEER_APPLICATIONS_OPEN,
 	VOLUNTEER_STEPS,
 	VOLUNTEER_TEAMS,
 } from "@/data/volunteer";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/volunteer/")({
 	component: VolunteerPage,
@@ -20,36 +24,23 @@ const BENEFITS = [
 ];
 
 function ApplyCta() {
-	const buttonClass =
-		"bg-dirt-color text-white px-6 py-3 hover:bg-dirt-color/90 text-sm w-fit";
-
 	// Always shown in development so the form can be worked on.
 	if (!VOLUNTEER_APPLICATIONS_OPEN && !import.meta.env.DEV) {
 		return (
 			<div className="flex flex-col gap-4">
-				<p className="font-inter text-text-primary">
+				<p className="type-body text-text-primary">
 					Applications aren't open right now. Join our Discord to hear when they
 					are.
 				</p>
-				<OSSButton
-					href={DISCORD_URL}
-					rel="noopener noreferrer"
-					className={buttonClass}
-				>
-					Join Discord
-				</OSSButton>
+				<OSSButton href={DISCORD_URL}>Join Discord</OSSButton>
 			</div>
 		);
 	}
 
 	return (
 		<div className="flex flex-col gap-3">
-			<OSSButton to="/volunteer/apply" className={buttonClass}>
-				Apply to Volunteer
-			</OSSButton>
-			<p className="font-inter text-sm text-text-primary">
-				Takes about two minutes.
-			</p>
+			<OSSButton to="/volunteer/apply">Apply to Volunteer</OSSButton>
+			<p className="type-small text-text-primary">Takes about two minutes.</p>
 		</div>
 	);
 }
@@ -58,53 +49,69 @@ function VolunteerPage() {
 	return (
 		<div>
 			<PageHeader
-				className="md:px-6 lg:px-12"
 				title={
 					<>
-						<span className="text-dirt-color">Volunteer </span>
-						<span className="bg-dirt-color text-white px-3 py-1 inline-block mt-2">
-							With Us
-						</span>
+						Volunteer <Highlight>With Us</Highlight>
 					</>
 				}
 			/>
 
-			<section className="pt-16 md:pt-24 md:px-6 lg:px-12">
+			<section className="section">
 				<Container>
-					<p className="font-inter text-lg text-text-primary mb-8 max-w-2xl">
+					<p className="type-lead text-text-primary mb-8 max-w-2xl">
 						OSSAfrica is growing open source and software security across
-						Africa, and volunteers help make that happen. Pick a role, tell us
-						how much time you have, and help us build it.
+						Africa, and volunteers help make that happen. There are two ways to
+						get involved.
 					</p>
-					<ApplyCta />
+					<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+						<Card>
+							<h2 className="type-subheading text-dirt-color">
+								Volunteer for a role
+							</h2>
+							<p className="type-body flex-1 text-text-primary">
+								Join one of our teams and help run events, support members, or
+								create content.
+							</p>
+							<ApplyCta />
+						</Card>
+						<Card>
+							<h2 className="type-subheading text-dirt-color">
+								Contribute to a project
+							</h2>
+							<p className="type-body flex-1 text-text-primary">
+								Pick an open source project, then fix a bug, improve the docs,
+								or review a pull request. You don't need to apply.
+							</p>
+							<OSSButton to="/projects" variant="outline">
+								Browse Projects
+							</OSSButton>
+						</Card>
+					</div>
 				</Container>
 			</section>
 
-			<section className="py-16 md:py-24 md:px-6 lg:px-12">
+			<section className="section pt-0">
 				<Container>
-					<h2 className="font-ibm-plex-mono text-4xl md:text-5xl font-medium text-dirt-color mb-4">
-						Roles
-					</h2>
-					<p className="font-inter text-lg text-text-primary mb-12 max-w-2xl">
-						You don't need to be a developer to help. If you're not sure where
-						you fit, we'll work it out together.
-					</p>
+					<SectionHeading
+						title="Roles"
+						description="You don't need to be a developer to help. If you're not sure where you fit, we'll work it out together."
+					/>
 					<div className="space-y-12">
 						{VOLUNTEER_TEAMS.map((team) => (
 							<div key={team.name}>
-								<h3 className="font-ibm-plex-mono text-2xl font-medium text-dirt-color mb-6">
+								<h3 className="type-subheading text-dirt-color mb-6">
 									{team.name}
 								</h3>
-								<ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+								<ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 									{team.roles.map((role) => (
 										<li
 											key={role.title}
-											className="bg-white border border-[#E5E5E5] p-6"
+											className={cn(cardClass, "gap-2 [--card-art-scale:0.65]")}
 										>
-											<h4 className="font-ibm-plex-mono text-lg font-bold text-dirt-color mb-2">
+											<h4 className="type-card text-dirt-color">
 												{role.title}
 											</h4>
-											<p className="font-inter text-sm text-[#666666] leading-relaxed">
+											<p className="type-body text-text-primary">
 												{role.description}
 											</p>
 										</li>
@@ -116,20 +123,20 @@ function VolunteerPage() {
 				</Container>
 			</section>
 
-			<section className="py-16 md:py-24 md:px-6 lg:px-12 bg-primary/10">
+			<section className="section bg-primary/10">
 				<Container className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 					<div>
-						<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-medium text-dirt-color mb-6">
+						<h2 className="type-heading text-dirt-color mb-6">
 							What you'll get
 						</h2>
-						<ul className="list-disc pl-5 space-y-3 font-inter text-text-primary">
+						<ul className="list-disc pl-5 space-y-3 type-body text-text-primary">
 							{BENEFITS.map((benefit) => (
 								<li key={benefit}>{benefit}</li>
 							))}
 						</ul>
 					</div>
 					<div>
-						<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-medium text-dirt-color mb-6">
+						<h2 className="type-heading text-dirt-color mb-6">
 							What happens next
 						</h2>
 						<ol className="space-y-5">
@@ -137,15 +144,13 @@ function VolunteerPage() {
 								<li key={step.title} className="flex gap-4">
 									<span
 										aria-hidden="true"
-										className="font-ibm-plex-mono font-bold text-dirt-color"
+										className="type-card text-dirt-color"
 									>
 										{index + 1}.
 									</span>
 									<div>
-										<h3 className="font-ibm-plex-mono font-bold text-dirt-color">
-											{step.title}
-										</h3>
-										<p className="font-inter text-text-primary">
+										<h3 className="type-card text-dirt-color">{step.title}</h3>
+										<p className="type-body text-text-primary">
 											{step.description}
 										</p>
 									</div>
@@ -156,16 +161,14 @@ function VolunteerPage() {
 				</Container>
 			</section>
 
-			<section className="py-16 md:py-24 md:px-6 lg:px-12">
+			<section className="section">
 				<Container>
-					<h2 className="font-ibm-plex-mono text-3xl md:text-4xl font-medium text-dirt-color mb-4">
-						Ready to help?
-					</h2>
-					<p className="font-inter text-text-primary mb-8 max-w-2xl">
+					<h2 className="type-heading text-dirt-color mb-4">Ready to help?</h2>
+					<p className="type-body text-text-primary mb-8 max-w-2xl">
 						Volunteer roles are unpaid, and all volunteers follow our{" "}
 						<Link
 							to="/code-of-conduct"
-							className="text-dirt-color underline underline-offset-2 hover:text-primary transition-colors"
+							className="text-dirt-color underline underline-offset-2 hover:text-primary-strong transition-colors"
 						>
 							Code of Conduct
 						</Link>
