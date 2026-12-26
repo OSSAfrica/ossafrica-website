@@ -5,6 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      // Runs before the app. If a script or stylesheet from /assets/ fails to load,
+      // which can happen in the seconds around a deploy, the browser may keep the bad
+      // copy for hours and show a blank page. This downloads the files again, past the
+      // cache, and reloads. It stops after three tries within a minute.
+      (() => {
+        const KEY = "asset-recovery";
+        let running = false;
+
+        function recover(failedUrl) {
+          if (running) return;
+          let tries = 0;
+          try {
+            const last = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+            if (Date.now() - last.at < 60_000) tries = last.tries;
+            if (tries >= 3) return;
+            sessionStorage.setItem(
+              KEY,
+              JSON.stringify({ tries: tries + 1, at: Date.now() }),
+            );
+          } catch {
+            return; // Without storage we could not stop a reload loop.
+          }
+          running = true;
+          const base = `${location.origin}/assets/`;
+          const urls = new Set(
+            performance
+              .getEntriesByType("resource")
+              .map((entry) => entry.name)
+              .concat(failedUrl || [])
+              .filter((url) => url.startsWith(base) && /\.(js|css)$/.test(url)),
+          );
+          setTimeout(async () => {
+            await Promise.allSettled(
+              [...urls].map((url) => fetch(url, { cache: "reload" })),
+            );
+            location.reload();
+          }, tries * 3000);
+        }
+
+        addEventListener(
+          "error",
+          (event) => {
+            const el = event.target;
+            const url = el instanceof Element ? el.src || el.href : "";
+            if (/^(SCRIPT|LINK)$/.test(el?.tagName) && url.includes("/assets/")) {
+              recover(url);
+            }
+          },
+          true,
+        );
+        // Browsers do not report a stylesheet that is really a web page. It is just empty.
+        addEventListener("load", () => {
+          for (const link of document.querySelectorAll('link[rel="stylesheet"][href*="/assets/"]')) {
+            if (!link.sheet?.cssRules.length) recover(link.href);
+          }
+        });
+        // Pages load their code on demand; Vite reports a failure with this event.
+        addEventListener("vite:preloadError", (event) => {
+          recover(/https?:\S+\.(?:js|css)/.exec(event.payload?.message)?.[0]);
+        });
+      })();
+    </script>
     <!-- social:head:start -->
     <meta name="description" content="A community growing open source and software security across Africa." />
     <title>OSSAfrica — Open Source &amp; Security Africa</title>
