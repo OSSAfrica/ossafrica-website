@@ -2,3 +2,5 @@
 # The Apps Script web app that adds volunteer applications to the Google Sheet.
 VOLUNTEER_SHEET_URL=
 VOLUNTEER_SHEET_SECRET=
+# Spam check. This is Cloudflare's test secret, which passes everyone.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

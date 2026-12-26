@@ -1,14 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import Card, { cardClass } from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import SectionHeading from "@/components/primitives/SectionHeading";
 import PageHeader from "@/components/shared/PageHeader";
-import {
-	VOLUNTEER_STEPS,
-	VOLUNTEER_TEAMS,
-} from "@/data/volunteer";
+import { VOLUNTEER_STEPS, VOLUNTEER_TEAMS } from "@/data/volunteer";
 import { cn } from "@/lib/utils";
 import { VOLUNTEER_APPLICATIONS_OPEN } from "@/lib/volunteer-config";
 
@@ -23,9 +21,11 @@ const BENEFITS = [
 	"A network of contributors and security practitioners across Africa",
 ];
 
+// Always shown in development so the form can be worked on.
+const canApply = VOLUNTEER_APPLICATIONS_OPEN || import.meta.env.DEV;
+
 function ApplyCta() {
-	// Always shown in development so the form can be worked on.
-	if (!VOLUNTEER_APPLICATIONS_OPEN && !import.meta.env.DEV) {
+	if (!canApply) {
 		return (
 			<div className="flex flex-col gap-4">
 				<p className="type-body text-text-primary">
@@ -111,9 +111,20 @@ function VolunteerPage() {
 											<h4 className="type-card text-dirt-color">
 												{role.title}
 											</h4>
-											<p className="type-body text-text-primary">
+											<p className="type-body flex-1 text-text-primary">
 												{role.description}
 											</p>
+											{canApply && (
+												<Link
+													to="/volunteer/apply"
+													search={{ role: role.title }}
+													aria-label={`Apply for ${role.title}`}
+													className="inline-flex min-h-11 w-fit items-center gap-2 font-ibm-plex-mono text-sm font-bold text-primary-strong hover:underline"
+												>
+													Apply
+													<ArrowUpRight size={16} aria-hidden="true" />
+												</Link>
+											)}
 										</li>
 									))}
 								</ul>

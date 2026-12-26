@@ -42,6 +42,7 @@ The app will be available at `http://localhost:3000`.
 |---|---|---|
 | `VITE_API_BASE_URL` | Required. The OSSAfrica API, read at build time for events | `https://ossafrica.org/api/v1` |
 | `VITE_VOLUNTEER_APPLICATIONS_OPEN` | Shows or hides the application form at build time. Only the exact value `true` opens it. | `false` |
+| `VITE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key for the volunteer form. Empty turns the spam check off. | `1x00000000000000000000AA` (test key) |
 | `GITHUB_TOKEN` | Optional for a manual project refresh; used only by the Node script, never exposed to the browser. Ordinary CI builds do not fetch GitHub data. | - |
 
 Production builds require a public HTTPS API URL and reject missing values and
@@ -71,13 +72,16 @@ Up to six partners show as a row; from seven they scroll in a carousel.
 
 Roles and the contact email are in [`src/data/volunteer.ts`](src/data/volunteer.ts). Application visibility is controlled by `VITE_VOLUNTEER_APPLICATIONS_OPEN` at build time.
 
-The form at `/volunteer/apply` posts to a Cloudflare Pages Function, [`functions/api/volunteer.ts`](functions/api/volunteer.ts). It checks the answers and passes them to a Google Apps Script web app, which adds a row to the Sheet. Nothing is stored on Cloudflare.
+The form at `/volunteer/apply` posts to a Cloudflare Pages Function, [`functions/api/volunteer.ts`](functions/api/volunteer.ts). It checks the answers and passes them to a Google Apps Script web app, which adds a row to the Sheet. Nothing is stored on Cloudflare. The function refuses applications when the site was built with them closed.
+
+The script fills the Sheet's columns by position, so the function keeps sending the same values whatever the form looks like: all links go in **Link**, and both written answers go in **Experience**. To add a column, add it at the end of `HEADERS` and of the row in the script, add the heading to the existing Sheet by hand, deploy a new version of the web app, and only then change the function.
 
 To set it up:
 
 1. As the OSSAfrica Google account, create an Apps Script project from [`apps-script/volunteer-applications.gs`](apps-script/volunteer-applications.gs). Fill in `SHEET_ID` there, then run `setup` once; it creates the secret under **Project Settings > Script properties**.
 2. Deploy it as a web app that runs as that account and that anyone can access. Requests without the secret are refused.
 3. In each Cloudflare Pages project, add `VOLUNTEER_SHEET_URL` (the web app URL) and `VOLUNTEER_SHEET_SECRET` (the script's secret) as secrets, then redeploy.
+4. For the spam check, create a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) widget for the site's domains. Set the GitHub Actions variable `VITE_TURNSTILE_SITE_KEY` to its site key and deploy. **After that deploy**, add its secret key to the Pages project as `TURNSTILE_SECRET_KEY` and redeploy. In the other order, every application is refused until the site key is live.
 
 To run it locally, copy `.dev.vars.example` to `.dev.vars`, fill it in, and run `pnpm functions:dev` alongside `pnpm dev`. The form is always visible in development.
 

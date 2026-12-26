@@ -18,7 +18,10 @@ export interface VolunteerApplication {
 	country: string;
 	role: string;
 	hours: string;
+	/** What they would like to help with. */
 	experience: string;
+	/** Relevant experience, if they gave any. */
+	background: string;
 	discord: string;
 	linkedin: string;
 	github: string;
@@ -40,6 +43,7 @@ export const MAX_LENGTHS = {
 	fullName: 100,
 	email: 254,
 	experience: 2000,
+	background: 2000,
 	discord: 60,
 } as const;
 
@@ -90,6 +94,7 @@ export function validateApplication(input: unknown): Result {
 		role: text("role"),
 		hours: text("hours"),
 		experience: text("experience"),
+		background: text("background"),
 		discord: text("discord"),
 		linkedin: text("linkedin"),
 		github: text("github"),

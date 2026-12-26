@@ -30,6 +30,11 @@ on:
         required: false
         type: string
         default: 'false'
+      turnstile-site-key:
+        description: 'Public Cloudflare Turnstile key for the volunteer form'
+        required: false
+        type: string
+        default: ''
     secrets:
       VITE_API_BASE_URL:
         required: true
@@ -74,6 +79,7 @@ jobs:
         env:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
           VITE_VOLUNTEER_APPLICATIONS_OPEN: ${{ inputs.volunteer-applications-open }}
+          VITE_TURNSTILE_SITE_KEY: ${{ inputs.turnstile-site-key }}
         run: pnpm build
 
       - name: Upload Build Artifacts
