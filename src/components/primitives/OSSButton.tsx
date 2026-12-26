@@ -51,6 +51,8 @@ type AsAnchor = BaseProps &
 
 type AsLink = BaseProps & {
 	to: string;
+	/** The id of the part of the page to open at. */
+	hash?: string;
 	href?: never;
 	onClick?: () => void;
 	className?: string;

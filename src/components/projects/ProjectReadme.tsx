@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
+import Highlight from "@/components/primitives/Highlight";
 import { highlightCodeBlock, highlightCss } from "@/lib/highlight";
 
 const MermaidDiagram = lazy(() => import("./MermaidDiagram"));
@@ -137,7 +138,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 		pre: ({ children }: { children?: ReactNode }) => <>{children}</>,
 		table: ({ children }: { children?: ReactNode }) => (
 			<div className="max-w-full overflow-x-auto my-6">
-				<table className="w-full border-collapse font-inter text-sm text-text-primary">
+				<table className="w-full min-w-md border-collapse wrap-normal font-inter text-sm text-text-primary">
 					{children}
 				</table>
 			</div>
@@ -216,7 +217,9 @@ export default function ProjectReadme({
 			className="mt-4 min-w-0 max-w-full [overflow-wrap:anywhere]"
 		>
 			<style>{highlightCss}</style>
-			<h2 className="type-heading text-dirt-color mb-6">README</h2>
+			<h2 className="type-heading text-dirt-color mb-6">
+				Project <Highlight>README</Highlight>
+			</h2>
 			<ReactMarkdown
 				remarkPlugins={[remarkGfm]}
 				rehypePlugins={[rehypeRaw, [rehypeSanitize, readmeSchema]]}

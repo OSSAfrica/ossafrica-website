@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import transparentLogo from "@/assets/images/logo-transparent.png";
 import OSSButton from "@/components/primitives/OSSButton";
-import { DISCORD_URL } from "@/data/community";
 
 const NavLinks = [
 	{ name: "About Us", href: "/about-us" },
@@ -17,7 +16,8 @@ const NavLinks = [
 function JoinOurNetwork({ onClick }: { onClick?: () => void }) {
 	return (
 		<OSSButton
-			href={DISCORD_URL}
+			to="/community"
+			hash="get-involved"
 			onClick={onClick}
 			variant="outline"
 			size="small"

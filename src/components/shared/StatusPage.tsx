@@ -1,15 +1,19 @@
 import { ArrowLeft, Home } from "lucide-react";
 import OSSAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 
 /** The full-page message behind the 404 and error pages. */
 export default function StatusPage({
 	code,
 	title,
+	highlight,
 	message,
 }: {
 	code: string;
 	title: string;
+	/** The end of the title, shown in the brown box. */
+	highlight: string;
 	message: string;
 }) {
 	return (
@@ -60,7 +64,7 @@ export default function StatusPage({
 					</div>
 
 					<h2 className="type-heading text-dirt-color mt-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
-						{title}
+						{title} <Highlight>{highlight}</Highlight>
 					</h2>
 
 					<p className="type-lead text-text-primary max-w-lg mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">

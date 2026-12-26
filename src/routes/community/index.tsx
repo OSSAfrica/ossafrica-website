@@ -96,10 +96,10 @@ function CommunityPage() {
       />
 
       {/* Get Involved */}
-      <section className="section">
+      <section id="get-involved" className="section scroll-mt-20">
         <Container>
           <SectionHeading
-            title="Get Involved"
+            title={<>Get <Highlight>Involved</Highlight></>}
             description="There are many ways to be part of OSSAfrica. Find the one that fits you."
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">

@@ -54,7 +54,8 @@ export default function Footer() {
               Building a Secure and Open Future for Africa.
             </p>
             <OSSButton
-              href={DISCORD_URL}
+              to="/community"
+              hash="get-involved"
               variant="outlineLight"
             >
               Join Us

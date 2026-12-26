@@ -10,6 +10,7 @@ import {
 } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { cardClass } from "@/components/primitives/Card";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import JoinButtons from "@/components/shared/JoinButtons";
 import { Button } from "@/components/ui/button";
@@ -182,7 +183,7 @@ function Sent({ role, email }: { role: string; email: string }) {
 					tabIndex={-1}
 					className="type-heading scroll-mt-40 text-dirt-color outline-none"
 				>
-					Application received
+					Application <Highlight>received</Highlight>
 				</h2>
 				<p className="type-lead mt-3 wrap-anywhere text-text-primary">
 					{role === UNDECIDED
@@ -417,15 +418,19 @@ export default function ApplicationForm({
 
 	if (status === "sent") return <Sent role={draft.role} email={draft.email} />;
 
-	const titles: Record<number, [title: string, hint: string]> = {
+	const titles: Record<
+		number,
+		[title: string, highlight: string, hint: string]
+	> = {
 		1: [
-			"How would you like to help?",
+			"How would you like",
+			"to help?",
 			"You don't need to be a developer, and beginners are welcome.",
 		],
-		2: ["Tell us about yourself", "We only use this to review and reply."],
-		3: ["Check your answers", "You can still change anything."],
+		2: ["Tell us", "about yourself", "We only use this to review and reply."],
+		3: ["Check your", "answers", "You can still change anything."],
 	};
-	const [title, hint] = titles[current];
+	const [title, highlight, hint] = titles[current];
 
 	return (
 		<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
@@ -437,7 +442,7 @@ export default function ApplicationForm({
 						tabIndex={-1}
 						className="type-heading scroll-mt-40 text-dirt-color outline-none"
 					>
-						{title}
+						{title} <Highlight>{highlight}</Highlight>
 					</h2>
 					<p className="type-lead mt-2 text-text-primary">{hint}</p>
 				</div>
