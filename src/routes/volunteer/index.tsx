@@ -92,7 +92,11 @@ function VolunteerPage() {
 			<section className="section pt-0">
 				<Container>
 					<SectionHeading
-						title="Roles"
+						title={
+							<>
+								Volunteer <Highlight>Roles</Highlight>
+							</>
+						}
 						description="You don't need to be a developer to help. If you're not sure where you fit, we'll work it out together."
 					/>
 					<div className="space-y-12">
@@ -137,7 +141,7 @@ function VolunteerPage() {
 				<Container className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 					<div>
 						<h2 className="type-heading text-dirt-color mb-6">
-							What you'll get
+							What <Highlight>You'll Get</Highlight>
 						</h2>
 						<ul className="list-disc pl-5 space-y-3 type-body text-text-primary">
 							{BENEFITS.map((benefit) => (
@@ -147,7 +151,7 @@ function VolunteerPage() {
 					</div>
 					<div>
 						<h2 className="type-heading text-dirt-color mb-6">
-							What happens next
+							What <Highlight>Happens Next</Highlight>
 						</h2>
 						<ol className="space-y-5">
 							{VOLUNTEER_STEPS.map((step, index) => (
@@ -173,7 +177,9 @@ function VolunteerPage() {
 
 			<section className="section">
 				<Container>
-					<h2 className="type-heading text-dirt-color mb-4">Ready to help?</h2>
+					<h2 className="type-heading text-dirt-color mb-4">
+						Ready to <Highlight>Help?</Highlight>
+					</h2>
 					<p className="type-body text-text-primary mb-8 max-w-2xl">
 						Volunteer roles are unpaid, and all volunteers follow our{" "}
 						<Link

@@ -1,7 +1,9 @@
 // import { Play } from "lucide-react";
 // import { useState } from "react";
 // import communityImage2 from "@/assets/community/images/image-2.jpg";
+
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 
 export default function WhoWeAre() {
@@ -14,7 +16,9 @@ export default function WhoWeAre() {
 				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
 					{/* Left - text content */}
 					<div className="flex w-full flex-col gap-8">
-						<h2 className="type-heading text-dirt-color">Who We Are</h2>
+						<h2 className="type-heading text-dirt-color">
+							Who <Highlight>We Are</Highlight>
+						</h2>
 
 						<div className="type-lead flex max-w-4xl flex-col gap-4 text-text-primary">
 							<p>

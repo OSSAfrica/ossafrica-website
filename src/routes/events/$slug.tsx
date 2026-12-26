@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Clock, MapPin } from "lucide-react";
 import Card from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
 import { DISCORD_URL } from "@/data/community";
@@ -62,7 +63,7 @@ function EventDetail() {
               <div>
                 <h2
                   className="type-heading text-dirt-color mb-4">
-                  About This Event
+                  About This <Highlight>Event</Highlight>
                 </h2>
                 <EventDescription
                   markdown={event.description || "More details coming soon."}

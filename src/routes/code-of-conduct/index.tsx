@@ -156,13 +156,16 @@ function CodeOfConductPage() {
                     // Skip the h1 - PageHeader already shows it
                     h1: () => null,
                     h2: ({ children }) => {
-                      const id = slugify(String(children));
+                      const text = String(children);
+                      const id = slugify(text);
+                      const words = text.split(" ");
+                      const last = words.pop();
                       return (
                         <h2
                           id={id}
-                          className="type-subheading text-dirt-color mt-14 mb-5 pb-3 border-b-2 border-border first:mt-0 scroll-mt-28"
+                          className="type-heading text-dirt-color mt-14 mb-6 pt-12 border-t border-border first:mt-0 first:pt-0 first:border-t-0 scroll-mt-20"
                         >
-                          {children}
+                          {words.join(" ")} <Highlight>{last}</Highlight>
                         </h2>
                       );
                     },

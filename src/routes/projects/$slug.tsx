@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { cardClass } from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import {
 	Badge,
@@ -107,7 +108,7 @@ function ProjectDetail() {
 
 							<div>
 								<h2 className="type-heading text-dirt-color mb-4">
-									About This Project
+									About This <Highlight>Project</Highlight>
 								</h2>
 								<p className="type-lead max-w-3xl text-text-primary">
 									{a.long_description || a.description}
