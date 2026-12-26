@@ -5,12 +5,15 @@ import {
   BsLinkedin,
   BsTiktok,
   BsTwitterX,
+  BsWhatsapp,
   BsYoutube,
 } from "react-icons/bs";
 import ossAfricaLogo from "@/assets/images/ossafrica-logo-main-transparent.png";
 import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
+import JoinButtons from "@/components/shared/JoinButtons";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/community";
 
 export default function Footer() {
   return (
@@ -27,12 +30,10 @@ export default function Footer() {
 
           <div className="flex flex-col gap-4 max-w-md">
             <p className="type-body text-white/85">
-              Join our Discord to hear about new events, projects, and ways to
-              contribute.
+              Join us on Discord or WhatsApp to hear about new events, projects,
+              and ways to contribute.
             </p>
-            <OSSButton href="https://discord.gg/PfqjfXxYzh" variant="light">
-              Join the Discord
-            </OSSButton>
+            <JoinButtons variant="light"/>
           </div>
         </div>
 
@@ -53,7 +54,7 @@ export default function Footer() {
               Building a Secure and Open Future for Africa.
             </p>
             <OSSButton
-              href="https://discord.gg/PfqjfXxYzh"
+              href={DISCORD_URL}
               variant="outlineLight"
             >
               Join Us
@@ -79,12 +80,22 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://discord.gg/PfqjfXxYzh"
+                    href={DISCORD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-white transition-colors"
                   >
                     Discord Server
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    WhatsApp Community
                   </a>
                 </li>
                 <li>
@@ -158,15 +169,24 @@ export default function Footer() {
           <p className="type-small text-white/75">
             Site Developed with Caution by OSSAfrica
           </p>
-          <div className="flex items-center gap-2 text-white/85">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-white/85">
             <a
-              href="https://discord.gg/xKaFkRGvxq"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="OSSAfrica on Discord"
               className="p-2 hover:text-white transition-colors"
             >
               <BsDiscord className="w-5 h-5"/>
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="OSSAfrica on WhatsApp"
+              className="p-2 hover:text-white transition-colors"
+            >
+              <BsWhatsapp className="w-5 h-5"/>
             </a>
             <a
               href="https://x.com/ossafrica_org"

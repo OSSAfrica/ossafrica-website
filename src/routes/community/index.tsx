@@ -8,6 +8,7 @@ import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import SectionHeading from "@/components/primitives/SectionHeading";
 import PageHeader from "@/components/shared/PageHeader";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/community";
 
 export const Route = createFileRoute("/community/")({
   component: CommunityPage,
@@ -37,7 +38,7 @@ const WAYS_TO_JOIN: WayToJoin[] = [
     title: "Join the Discord",
     description:
       "Connect with developers, security researchers, and open source enthusiasts across Africa in real time.",
-    href: "https://discord.gg/PfqjfXxYzh",
+    href: DISCORD_URL,
     label: "Join Discord",
   },
   {
@@ -45,7 +46,7 @@ const WAYS_TO_JOIN: WayToJoin[] = [
     title: "Join the WhatsApp Community",
     description:
       "Stay connected on WhatsApp - get announcements, share opportunities, and chat with members across Africa.",
-    href: "https://chat.whatsapp.com/JebLoR0Me5gGurkr9yDEVJ",
+    href: WHATSAPP_URL,
     label: "Join WhatsApp",
   },
   {
@@ -69,7 +70,7 @@ const WAYS_TO_JOIN: WayToJoin[] = [
     title: "Mentor or Be Mentored",
     description:
       "Share your expertise or find a guide. Our mentorship programme connects experience with ambition.",
-    href: "https://discord.gg/PfqjfXxYzh",
+    href: DISCORD_URL,
     label: "Get Involved",
   },
   {

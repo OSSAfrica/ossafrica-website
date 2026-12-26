@@ -4,6 +4,7 @@ import Card from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
+import { DISCORD_URL } from "@/data/community";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { eventStatus } from "@/lib/events";
@@ -126,7 +127,7 @@ function EventDetail() {
                   </p>
                 </div>
                 {!ended && <OSSButton
-                  href={event.registration_link ?? "https://discord.gg/PfqjfXxYzh"}
+                  href={event.registration_link ?? DISCORD_URL}
                   icon={false}
                   variant="light" size="small"
                   className="w-full"

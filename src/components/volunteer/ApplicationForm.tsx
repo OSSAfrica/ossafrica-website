@@ -11,6 +11,7 @@ import {
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { cardClass } from "@/components/primitives/Card";
 import OSSButton from "@/components/primitives/OSSButton";
+import JoinButtons from "@/components/shared/JoinButtons";
 import { Button } from "@/components/ui/button";
 import {
 	Combobox,
@@ -61,7 +62,6 @@ import {
 import RolePicker from "./RolePicker";
 import Turnstile from "./Turnstile";
 
-const DISCORD_URL = "https://discord.gg/PfqjfXxYzh";
 const STEPS = ["Your role", "About you", "Review and send"];
 const LAST_STEP = STEPS.length;
 
@@ -192,9 +192,12 @@ function Sent({ role, email }: { role: string; email: string }) {
 				</p>
 			</div>
 			<NextSteps />
-			<OSSButton href={DISCORD_URL} className="w-full sm:w-fit">
-				Say Hello on Discord
-			</OSSButton>
+			<div className="flex flex-col gap-3">
+				<p className="type-body text-text-primary">
+					While you wait, come and say hello.
+				</p>
+				<JoinButtons />
+			</div>
 		</div>
 	);
 }
@@ -401,7 +404,7 @@ export default function ApplicationForm({
 			}
 			if (body.closed)
 				problem =
-					"Applications have just closed, so we couldn't accept this one. Join our Discord to hear when they open again.";
+					"Applications have just closed, so we couldn't accept this one. Join us on Discord or WhatsApp to hear when they open again.";
 			if (body.spam)
 				problem = `The spam check didn't pass. Refresh the page and send again; your answers are saved. If it keeps failing, email ${VOLUNTEER_CONTACT_EMAIL}.`;
 		} catch {
