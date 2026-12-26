@@ -163,7 +163,7 @@ function CodeOfConductPage() {
                       return (
                         <h2
                           id={id}
-                          className="type-heading text-dirt-color mt-14 mb-6 pt-12 border-t border-border first:mt-0 first:pt-0 first:border-t-0 scroll-mt-20"
+                          className="type-heading max-[359px]:text-2xl text-dirt-color mt-14 mb-6 pt-12 border-t border-border first:mt-0 first:pt-0 first:border-t-0 scroll-mt-20"
                         >
                           {words.join(" ")} <Highlight>{last}</Highlight>
                         </h2>

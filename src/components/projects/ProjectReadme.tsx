@@ -138,7 +138,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 		pre: ({ children }: { children?: ReactNode }) => <>{children}</>,
 		table: ({ children }: { children?: ReactNode }) => (
 			<div className="max-w-full overflow-x-auto my-6">
-				<table className="w-full border-collapse font-inter text-sm text-text-primary">
+				<table className="w-full min-w-md border-collapse wrap-normal font-inter text-sm text-text-primary">
 					{children}
 				</table>
 			</div>
