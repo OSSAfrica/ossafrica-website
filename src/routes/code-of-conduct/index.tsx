@@ -1,12 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
+import { useMemo } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
+import TableOfContents from "@/components/shared/TableOfContents";
 
 export const Route = createFileRoute("/code-of-conduct/")({
   component: CodeOfConductPage,
@@ -49,45 +51,16 @@ function extractH2s(markdown: string) {
     .map((line) => line.replace("## ", "").trim());
 }
 
-function TableOfContents({ sections }: { sections: string[] }) {
-  return (
-    <nav className="hidden lg:block w-64 shrink-0 sticky top-24 self-start">
-      <div>
-        <p
-          className="type-card text-dirt-color mb-4">
-          On this page
-        </p>
-        <ul className="space-y-1">
-          {sections.map((section) => (
-            <li key={section}>
-              <a
-                href={`#${slugify(section)}`}
-                className="block font-inter text-sm text-text-primary hover:text-primary-strong transition-colors duration-150 py-1 border-l-2 border-transparent hover:border-primary pl-3"
-              >
-                {section}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 pt-6 border-t border-border">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 type-small text-primary-strong hover:text-dirt-color transition-colors duration-150"
-          >
-            <ExternalLink size={12}/>
-            View on GitHub
-          </a>
-        </div>
-      </div>
-    </nav>
-  );
-}
-
 function CodeOfConductPage() {
   const { data: markdown, isLoading, isError } = useCodeOfConduct();
-  const sections = markdown ? extractH2s(markdown) : [];
+  const sections = useMemo(
+    () =>
+      (markdown ? extractH2s(markdown) : []).map((label) => ({
+        id: slugify(label),
+        label,
+      })),
+    [markdown],
+  );
 
   return (
     <div>
@@ -113,7 +86,21 @@ function CodeOfConductPage() {
 
           <div className="flex gap-16">
             {/* Sidebar TOC */}
-            {sections.length > 0 && <TableOfContents sections={sections}/>}
+            {sections.length > 0 && (
+              <TableOfContents sections={sections}>
+                <div className="mt-8 pt-6 border-t border-border">
+                  <a
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 type-small text-primary-strong hover:text-dirt-color transition-colors duration-150"
+                  >
+                    <ExternalLink size={12}/>
+                    View on GitHub
+                  </a>
+                </div>
+              </TableOfContents>
+            )}
 
             {/* Main content */}
             <div className="max-w-3xl min-w-0 flex-1">
