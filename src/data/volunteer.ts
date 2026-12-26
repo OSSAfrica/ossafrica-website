@@ -1,8 +1,10 @@
 // Content for the /volunteer pages.
 //
-// Set this to true to open applications, or false to close them; the pages then
-// point people to Discord. Set up the Google Sheet before opening (see README).
-export const VOLUNTEER_APPLICATIONS_OPEN: boolean = true;
+// Vite reads this when it builds the site. Missing or non-true values keep the
+// applications closed and point people to Discord.
+export const VOLUNTEER_APPLICATIONS_OPEN =
+	import.meta.env.VITE_VOLUNTEER_APPLICATIONS_OPEN?.trim().toLowerCase() ===
+	"true";
 
 /** Where applicants can ask for help or for their details to be deleted. */
 export const VOLUNTEER_CONTACT_EMAIL = "hello@ossafrica.org";

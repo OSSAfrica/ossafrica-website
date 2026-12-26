@@ -41,6 +41,7 @@ The app will be available at `http://localhost:3000`.
 | Variable | Description | Example |
 |---|---|---|
 | `VITE_API_BASE_URL` | Required. The OSSAfrica API, read at build time for events | `https://ossafrica.org/api/v1` |
+| `VITE_VOLUNTEER_APPLICATIONS_OPEN` | Shows or hides the application form at build time. Only the exact value `true` opens it. | `false` |
 | `GITHUB_TOKEN` | Optional for a manual project refresh; used only by the Node script, never exposed to the browser. Ordinary CI builds do not fetch GitHub data. | - |
 
 Production builds require a public HTTPS API URL and reject missing values and
@@ -49,6 +50,12 @@ itself (not a `VITE_API_BASE_URL=...` assignment). It is read when the site is
 built, so changing a Pages runtime variable alone has no effect.
 For local development, set `http://localhost:8787/api/v1` in `.env` (the API's
 `pnpm dev`).
+
+To control volunteer applications in production, set the GitHub Actions
+repository variable `VITE_VOLUNTEER_APPLICATIONS_OPEN` to `true` or `false`.
+Then run **Main Workflow** from the `main` branch in GitHub Actions to rebuild
+and deploy the selected value. Local `.env` changes take effect on the next
+Vite build.
 
 ## Partners
 
@@ -62,7 +69,7 @@ Up to six partners show as a row; from seven they scroll in a carousel.
 
 ## Volunteer Applications
 
-Roles, the contact email and the open/closed switch are in [`src/data/volunteer.ts`](src/data/volunteer.ts). Applications stay closed until `VOLUNTEER_APPLICATIONS_OPEN` is `true`.
+Roles and the contact email are in [`src/data/volunteer.ts`](src/data/volunteer.ts). Application visibility is controlled by `VITE_VOLUNTEER_APPLICATIONS_OPEN` at build time.
 
 The form at `/volunteer/apply` posts to a Cloudflare Pages Function, [`functions/api/volunteer.ts`](functions/api/volunteer.ts). It checks the answers and passes them to a Google Apps Script web app, which adds a row to the Sheet. Nothing is stored on Cloudflare.
 
