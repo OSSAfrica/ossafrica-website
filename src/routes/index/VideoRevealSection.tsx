@@ -4,165 +4,177 @@ import {
 	useScroll,
 	useTransform,
 } from "framer-motion";
-import { Play, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { currentPromo } from "@/data/promo";
+import { cn } from "@/lib/utils";
 
-interface VideoData {
-	videoId: string;
-	title?: string;
-	subtitle?: string;
-}
+const controlClass =
+	"inline-flex min-h-11 cursor-pointer items-center gap-2 bg-dirt-color px-4 font-ibm-plex-mono text-sm font-bold text-white transition-colors duration-200 hover:bg-primary-strong";
 
-export interface VideoRevealSectionProps {
-	videoData?: VideoData;
-}
-
-export type { VideoData };
-
-export default function VideoRevealSection({
-	videoData,
-}: VideoRevealSectionProps) {
-	const [isPlaying, setIsPlaying] = useState(false);
-	const containerRef = useRef<HTMLDivElement>(null);
-	const prefersReducedMotion = useReducedMotion();
+/**
+ * The OSSAfrica promo. It grows as you scroll to it, filling the screen on
+ * wide ones and keeping its own shape on tall ones such as phones, and
+ * shrinks as you leave. A still shows until someone presses play, and nothing
+ * downloads before that. It pauses when scrolled away.
+ *
+ * The video is full of text, so it only covers the screen by cropping when the
+ * screen is close to its own shape. On other wide screens all of it shows, and
+ * the space around it takes the colour of the video's edges.
+ *
+ * MainLayout hides the menu while this is on screen, using the id below.
+ */
+export default function VideoRevealSection() {
+	const sectionRef = useRef<HTMLElement>(null);
+	const frameRef = useRef<HTMLDivElement>(null);
+	const videoRef = useRef<HTMLVideoElement>(null);
+	const [promo] = useState(() => currentPromo());
+	const [playing, setPlaying] = useState(false);
+	const [muted, setMuted] = useState(false);
+	const reducedMotion = useReducedMotion();
 
 	const { scrollYProgress } = useScroll({
-		target: containerRef,
-		offset: ["start end", "end end"],
+		target: sectionRef,
+		offset: ["start end", "end start"],
 	});
-
-	// Three phases: expand (0-0.3), stay full (0.3-0.7), shrink back (0.7-1.0)
-	// Skip scroll-driven transforms for users who prefer reduced motion
-	const rawScale = useTransform(
+	// On wide screens the section is pinned from 1/3 to 2/3.
+	const scale = useTransform(
 		scrollYProgress,
-		[0, 0.3, 0.7, 1],
-		[0.85, 1, 1, 0.85],
+		[0.05, 0.33, 0.55, 0.75],
+		[0.6, 1, 1, 0.75],
 	);
-	const rawBorderRadius = useTransform(
-		scrollYProgress,
-		[0, 0.3, 0.7, 1],
-		[20, 0, 0, 20],
-	);
-	const scale = prefersReducedMotion ? 1 : rawScale;
-	const borderRadius = prefersReducedMotion ? 0 : rawBorderRadius;
 
-	const handlePlay = () => {
-		setIsPlaying(true);
-	};
+	useEffect(() => {
+		const video = videoRef.current;
+		if (!video) return;
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry.isIntersecting) video.pause();
+		});
+		observer.observe(video);
+		return () => observer.disconnect();
+	}, []);
 
-	const handleClose = (e: React.MouseEvent) => {
-		e.stopPropagation();
-		setIsPlaying(false);
-	};
+	// Match the space around the video to its top and bottom edges as it plays.
+	useEffect(() => {
+		const video = videoRef.current;
+		const context = document
+			.createElement("canvas")
+			.getContext("2d", { willReadFrequently: true });
+		if (!playing || !video || !context) return;
+		context.imageSmoothingEnabled = false;
+		let frame = 0;
+		const paint = () => {
+			if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+				for (const [name, y] of [
+					["--video-top", 4],
+					["--video-bottom", video.videoHeight - 5],
+				] as const) {
+					// Nine spots along the edge. The middle one by brightness is the
+					// background, even with confetti passing over some of them.
+					context.drawImage(video, 0, y, video.videoWidth, 1, 0, 0, 9, 1);
+					const { data } = context.getImageData(0, 0, 9, 1);
+					const [red, green, blue] = Array.from({ length: 9 }, (_, spot) =>
+						Array.from(data.slice(spot * 4, spot * 4 + 3)),
+					).sort((a, b) => a[0] + a[1] + a[2] - (b[0] + b[1] + b[2]))[4];
+					frameRef.current?.style.setProperty(
+						name,
+						`rgb(${red} ${green} ${blue})`,
+					);
+				}
+			}
+			frame = requestAnimationFrame(paint);
+		};
+		paint();
+		return () => cancelAnimationFrame(frame);
+	}, [playing]);
 
-	// Default values if no videoData is provided
-	const videoId = videoData?.videoId || "EdbWL9yeP9Y";
-	const title = videoData?.title || "What we are about";
-	const subtitle = videoData?.subtitle || "Watch the film";
+	function togglePlay() {
+		const video = videoRef.current;
+		if (!video) return;
+		if (video.paused) video.play().catch(() => {});
+		else video.pause();
+	}
+
+	/** Back to the still, ready to play again. */
+	function reset() {
+		videoRef.current?.load();
+		frameRef.current?.style.removeProperty("--video-top");
+		frameRef.current?.style.removeProperty("--video-bottom");
+		setPlaying(false);
+	}
 
 	return (
-		<div
+		<section
 			id="video-reveal-section"
-			ref={containerRef}
-			className="relative h-[200vh] md:h-[300vh]"
+			ref={sectionRef}
+			aria-label="About OSSAfrica"
+			className={cn(
+				"relative",
+				reducedMotion ? "landscape:h-svh" : "landscape:h-[200svh]",
+			)}
 		>
-			<div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-background">
+			<div className="overflow-hidden bg-background portrait:pb-20 landscape:sticky landscape:top-0 landscape:h-svh">
 				<motion.div
-					style={{
-						scale,
-						borderRadius,
-						width: "100%",
-						height: "100%",
-						maxHeight: "100vh",
-					}}
-					className={`relative overflow-hidden w-full h-full shadow-2xl ${isPlaying ? "z-50" : "z-10"}`}
+					ref={frameRef}
+					style={{ scale: reducedMotion ? 1 : scale }}
+					className="relative w-full portrait:aspect-video landscape:h-full bg-[linear-gradient(var(--video-top,#fbf4da)_50%,var(--video-bottom,#fbf4da)_50%)]"
 				>
-					{/* Video Container */}
-					<div className="absolute inset-0 w-full h-full bg-black">
-						{isPlaying ? (
-							// ACTIVE PLAYER: Unmuted, Controls, Interactive
-							<div className="w-full h-full relative animate-in fade-in duration-700">
-								<iframe
-									className="w-full h-full"
-									src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${videoId}&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
-									allow="autoplay; encrypted-media; gyroscope; picture-in-picture"
-									allowFullScreen
-									title="OSSAfrica Video"
-								/>
-								{/* Close Button */}
-								<button
-									type="button"
-									onClick={handleClose}
-									className="absolute top-4 right-4 md:top-8 md:right-8 z-50 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-colors duration-300 hover:scale-110 cursor-pointer"
-									aria-label="Close Video"
-								>
-									<X className="w-8 h-8" />
-								</button>
-							</div>
-						) : (
-							// BACKGROUND LOOP: Muted, No Controls, Pointer Events None
-							<div className="relative w-full h-full">
-								<div className="absolute inset-0 overflow-hidden">
-									<div
-										className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-										style={{
-											aspectRatio: "16/9",
-											width: "max(100vw, calc(100vh * 16 / 9))",
-											height: "max(100vh, calc(100vw * 9 / 16))",
-										}}
-									>
-										<iframe
-											className="absolute inset-0 w-full h-full pointer-events-none"
-											src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&modestbranding=1&playsinline=1`}
-											allow="autoplay; encrypted-media"
-											title="OSSAfrica Background Video"
-											style={{ filter: "brightness(0.6)" }}
-										/>
-									</div>
-								</div>
-
-								{/* Dark overlay for text contrast */}
-								<div className="absolute inset-0 bg-linear-to-b from-black/40 via-black/50 to-black/40 pointer-events-none" />
-
-								{/* Content Overlay (Title + Play Button) */}
-								<div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center px-4 max-w-4xl mx-auto">
-									<h2
-										className="font-ibm-plex-mono text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight"
-										style={{
-											textShadow:
-												"0 4px 12px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 0, 0, 0.5)",
-										}}
-									>
-										{title}
-									</h2>
-
-									<button
-										type="button"
-										onClick={handlePlay}
-										className="group relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-white/10 hover:bg-collab-heading-color backdrop-blur-sm rounded-full border border-white/30 transition-colors duration-300 hover:scale-110 cursor-pointer shadow-2xl"
-										aria-label="Play Video"
-									>
-										<div className="absolute inset-0 rounded-full bg-collab-heading-color opacity-0 group-hover:animate-ping" />
-										<Play className="w-8 h-8 md:w-10 md:h-10 text-white fill-current ml-1" />
-									</button>
-
-									<p
-										className="mt-6 text-white/90 font-inter text-sm md:text-base tracking-widest uppercase opacity-0 animate-pulse"
-										style={{
-											animationDelay: "1s",
-											animationFillMode: "forwards",
-											textShadow:
-												"0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9)",
-										}}
-									>
-										{subtitle}
-									</p>
-								</div>
-							</div>
-						)}
-					</div>
+					{/* Woven edges, just outside the frame: they leave the screen as it fills. */}
+					<div
+						aria-hidden="true"
+						className="woven-band absolute inset-y-0 right-full w-6 md:w-10"
+					/>
+					<div
+						aria-hidden="true"
+						className="woven-band absolute inset-y-0 left-full w-6 md:w-10"
+					/>
+					<video
+						ref={videoRef}
+						src={promo.src}
+						poster={promo.poster}
+						width={1920}
+						height={1080}
+						muted={muted}
+						playsInline
+						preload="none"
+						aria-label={promo.label}
+						onPlay={() => setPlaying(true)}
+						onPause={() => setPlaying(false)}
+						onEnded={reset}
+						onClick={togglePlay}
+						className="size-full cursor-pointer object-contain [@media(min-aspect-ratio:5/3)_and_(max-aspect-ratio:2/1)]:object-cover"
+					/>
+					{playing ? (
+						<div className="absolute right-6 flex gap-2 portrait:top-full portrait:mt-3 landscape:bottom-6">
+							<button
+								type="button"
+								onClick={togglePlay}
+								className={controlClass}
+							>
+								<Pause size={16} />
+								Pause
+							</button>
+							<button
+								type="button"
+								onClick={() => setMuted(!muted)}
+								className={controlClass}
+							>
+								{muted ? <Volume2 size={16} /> : <VolumeX size={16} />}
+								{muted ? "Unmute" : "Mute"}
+							</button>
+						</div>
+					) : (
+						<button
+							type="button"
+							onClick={togglePlay}
+							aria-label="Play video"
+							className="absolute top-1/2 left-1/2 grid size-14 -translate-1/2 cursor-pointer place-content-center rounded-full bg-dirt-color text-white shadow-lg transition-[background-color,scale] duration-200 hover:scale-105 hover:bg-primary-strong md:size-24"
+						>
+							<Play className="ml-0.5 size-6 fill-current md:ml-1 md:size-9" />
+						</button>
+					)}
 				</motion.div>
 			</div>
-		</div>
+		</section>
 	);
 }
