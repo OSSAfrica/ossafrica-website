@@ -6,8 +6,8 @@ import OSSButton from "@/components/primitives/OSSButton";
 export default function HeroSection() {
 	return (
 		<section>
-			<Container className="grid items-center gap-x-6 gap-y-10 py-10 lg:min-h-[calc(100svh-5rem-4rem)] lg:grid-cols-2">
-				<div className="flex flex-col items-start gap-8">
+			<Container className="relative grid items-center gap-x-6 py-12 lg:min-h-[calc(100svh-5rem-4rem)] lg:grid-cols-2 lg:py-10">
+				<div className="relative z-10 flex flex-col items-start gap-8">
 					<h1 className="type-display text-dirt-color">
 						The Open Source & Security Standard{" "}
 						<Highlight>for Africa</Highlight>
@@ -17,21 +17,27 @@ export default function HeroSection() {
 						come to build real projects, sharpen their skills, and raise the bar
 						for open source across the continent.
 					</p>
-					<div className="flex flex-wrap gap-3">
-						<OSSButton to="/volunteer" icon={false}>
+					<div className="grid w-full gap-3 sm:flex">
+						<OSSButton to="/volunteer" icon={false} className="w-full sm:w-fit">
 							Start Contributing
 						</OSSButton>
-						<OSSButton to="/projects" variant="outline" icon={false}>
+						<OSSButton
+							to="/projects"
+							variant="outline"
+							icon={false}
+							className="w-full sm:w-fit"
+						>
 							See Our Projects
 						</OSSButton>
 					</div>
 				</div>
+				{/* On small screens it fills the space behind the text, faded. */}
 				<img
 					src={logo}
 					alt=""
 					width={886}
 					height={1024}
-					className="mx-auto h-auto w-full max-w-lg lg:mr-0 lg:max-w-[calc(max(34rem,100svh-14.5rem)*0.865)]"
+					className="absolute inset-0 size-full object-contain p-4 opacity-15 md:object-right lg:static lg:ml-auto lg:h-auto lg:max-w-[calc(max(34rem,100svh-14.5rem)*0.865)] lg:p-0 lg:opacity-100"
 				/>
 			</Container>
 			<div aria-hidden="true" className="weave h-10 md:h-16" />

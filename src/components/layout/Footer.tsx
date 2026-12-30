@@ -64,8 +64,8 @@ export default function Footer() {
           </div>
 
           {/* Links Columns Wrapper */}
-          <div className="flex flex-wrap gap-12 lg:gap-24">
-            <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:flex sm:gap-12 lg:gap-24">
+            <div className="row-span-2 space-y-6">
               <h3 className="type-card">
                 Community
               </h3>
@@ -171,7 +171,7 @@ export default function Footer() {
           <p className="type-small text-white/75">
             Site Developed with Caution by OSSAfrica
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-white/85">
+          <div className="flex flex-wrap items-center justify-center text-white/85 sm:gap-2">
             <a
               href={DISCORD_URL}
               target="_blank"

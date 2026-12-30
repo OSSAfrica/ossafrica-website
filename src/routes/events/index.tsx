@@ -44,7 +44,7 @@ function EventsPage() {
 					<EventList events={coming} />
 				) : (
 					<div className="flex flex-col items-start gap-6">
-						<p className="type-subheading text-pretty text-dirt-color">
+						<p className="type-subheading font-medium text-pretty text-dirt-color">
 							There are no upcoming events right now. Join us on Discord or
 							WhatsApp to hear about the next one.
 						</p>

@@ -22,7 +22,7 @@ export const socialPages: SocialPage[] = [
 		cta: "Join the community",
 		title: "OSSAfrica — Open Source & Security Africa",
 		description:
-			"A community growing open source and software security across Africa. Discover projects, meet contributors, and build with us.",
+			"A community growing open source and security across Africa. Discover projects, meet contributors, and build with us.",
 		category: "Open Source & Security Africa",
 		headline: "Open source.\nStronger security.\nBuilt in Africa.",
 		caption: "A community building what comes next.",
@@ -34,7 +34,7 @@ export const socialPages: SocialPage[] = [
 		cta: "Meet OSSAfrica",
 		title: "About Us | OSSAfrica",
 		description:
-			"Meet OSSAfrica: our mission, our values, and the people growing a culture of open collaboration and secure software across Africa.",
+			"Meet OSSAfrica: our mission, our values, and the people growing a culture of open collaboration and security across Africa.",
 		category: "About OSSAfrica",
 		headline: "African talent.\nShared purpose.\nGlobal impact.",
 		caption: "Get to know the community behind the code.",
@@ -82,7 +82,7 @@ export const socialPages: SocialPage[] = [
 		cta: "See the roles",
 		title: "Volunteer With Us | OSSAfrica",
 		description:
-			"Help grow open source and software security across Africa. Explore volunteer roles in events, community, projects, security, content, and operations.",
+			"Help grow open source and security across Africa. Explore volunteer roles in events, community, projects, security, content, and operations.",
 		category: "Volunteer with us",
 		headline: "Give your time.\nGrow open source.",
 		caption: "Roles for developers and non-developers.",
@@ -106,7 +106,7 @@ export const socialPages: SocialPage[] = [
 		cta: "Explore events",
 		title: "Events & Conversations | OSSAfrica",
 		description:
-			"Explore OSSAfrica events and conversations about open source, software security, and the communities shaping technology across Africa.",
+			"Explore OSSAfrica events and conversations about open source, security, and the communities shaping technology across Africa.",
 		category: "Events & conversations",
 		headline: "Good conversations.\nStronger connections.",
 		caption: "Where open source and security come together.",
@@ -150,7 +150,7 @@ export const socialPages: SocialPage[] = [
 			key: `event-${event.slug}`,
 			cta: "View event details",
 			title: `${event.title} | OSSAfrica Events`,
-			description: `An OSSAfrica conversation on open source and software security. ${event.date}, ${event.time}. ${event.venue}.`,
+			description: `An OSSAfrica conversation on open source and security. ${event.date}, ${event.time}. ${event.venue}.`,
 			category: "OSSAfrica event",
 			headline: event.title,
 			caption: `${event.date}  /  ${event.time}  /  ${event.venue}`,

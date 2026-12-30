@@ -92,7 +92,7 @@ function VolunteerPage() {
 						Volunteer <Highlight>With Us</Highlight>
 					</>
 				}
-				description="OSSAfrica is growing open source and software security across Africa, and volunteers help make that happen."
+				description="OSSAfrica is growing open source and security across Africa, and volunteers help make that happen."
 				action={<ApplyCta />}
 				symbol={ADINKRA.warHorn}
 			/>
