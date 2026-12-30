@@ -232,3 +232,32 @@ code {
 		background-position: right 0.5rem bottom 0.5rem;
 	}
 }
+
+/*
+ * A strip of the OSSAfrica logo's diamonds and chevrons, like the edge of a
+ * woven cloth. Neighbouring strips start at different shapes. In a `group`,
+ * hovering slides it along by one repeat.
+ */
+@utility woven-band {
+	--band-start: 0rem;
+	background: url("../assets/images/woven-band.svg") repeat-y;
+	background-size: 100% auto;
+	background-position-y: var(--band-start);
+
+	li:nth-child(4n + 2) & {
+		--band-start: -5rem;
+	}
+	li:nth-child(4n + 3) & {
+		--band-start: -2.5rem;
+	}
+	li:nth-child(4n + 4) & {
+		--band-start: -7.5rem;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		transition: background-position-y 700ms ease-out;
+
+		.group:hover & {
+			background-position-y: calc(var(--band-start) - 10rem);
+		}
+	}
+}

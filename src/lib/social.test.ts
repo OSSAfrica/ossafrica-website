@@ -19,6 +19,7 @@ describe("page social previews", () => {
 		for (const path of [
 			"/",
 			"/about-us",
+			"/team",
 			"/community",
 			"/volunteer",
 			"/volunteer/apply",
