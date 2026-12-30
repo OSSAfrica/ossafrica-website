@@ -213,6 +213,11 @@ code {
 	background: url("../assets/images/weave.svg") repeat-x center / auto 100%;
 }
 
+/* Two strips of a kente cloth, laid flat. Used like `weave`. */
+@utility kente {
+	background: url("../assets/images/kente.svg") repeat-x center / auto 100%;
+}
+
 /* An Adinkra symbol being stamped, once, when it is seen. */
 @media (prefers-reduced-motion: no-preference) {
 	.adinkra-print {
