@@ -20,7 +20,7 @@ export default function PageHeader({
 }) {
 	return (
 		<header>
-			<Container className="flex flex-col-reverse justify-between gap-8 py-12 md:flex-row md:items-center md:py-16">
+			<Container className="flex flex-col justify-between gap-8 py-12 md:flex-row md:items-center md:py-16">
 				<div className="flex min-w-0 flex-col items-start gap-6">
 					<h1 className="type-title max-w-5xl text-dirt-color wrap-anywhere">
 						{title}
@@ -33,12 +33,12 @@ export default function PageHeader({
 					{action}
 				</div>
 				{symbol && (
-					<figure className="flex shrink-0 items-center gap-4 md:w-56 md:flex-col md:items-start md:gap-5">
-						<div className="size-20 shrink-0 md:size-48">
+					<div className="flex shrink-0 items-center gap-4 md:w-56 md:flex-col md:items-start md:gap-5">
+						<div className="size-16 shrink-0 md:size-48">
 							<AdinkraImage symbol={symbol} />
 						</div>
 						<AdinkraLabel symbol={symbol} />
-					</figure>
+					</div>
 				)}
 			</Container>
 			<div aria-hidden="true" className="weave h-6 md:h-10" />

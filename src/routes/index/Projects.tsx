@@ -76,24 +76,34 @@ function Contributors() {
 	return (
 		<div className="mt-10 flex flex-col gap-x-8 gap-y-4 md:flex-row md:items-center">
 			<h3 className="type-card text-dirt-color">Built by</h3>
-			<ul className="flex flex-wrap gap-2">
+			{/* Overlapping faces. Pointing at one lifts it out and shows its name. */}
+			<ul className="flex flex-wrap pl-4">
 				{people.map((person) => (
-					<li key={person.login}>
+					<li
+						key={person.login}
+						className="relative -ml-4 focus-within:z-10 hover:z-10"
+					>
 						<a
 							href={person.html_url}
 							target="_blank"
 							rel="noopener noreferrer"
-							title={person.login}
-							className="block border-2 border-transparent transition-colors duration-200 hover:border-primary-strong"
+							aria-label={`${person.login} on GitHub`}
+							className="group block rounded-full"
 						>
 							<img
-								src={`${person.avatar_url}&s=112`}
-								alt={`${person.login} on GitHub`}
-								width={56}
-								height={56}
+								src={`${person.avatar_url}&s=128`}
+								alt=""
+								width={64}
+								height={64}
 								loading="lazy"
-								className="size-12 object-cover md:size-14"
+								className="size-11 rounded-full border-2 border-background bg-background object-cover transition duration-200 group-hover:-translate-y-2 group-hover:scale-115 group-hover:border-primary-strong group-focus-visible:-translate-y-2 group-focus-visible:scale-115 md:size-16 md:border-3"
 							/>
+							<span
+								aria-hidden="true"
+								className="pointer-events-none absolute bottom-full hidden md:block left-1/2 mb-4 -translate-x-1/2 translate-y-1 whitespace-nowrap bg-dirt-color px-2.5 py-1 font-ibm-plex-mono text-sm text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+							>
+								{person.login}
+							</span>
 						</a>
 					</li>
 				))}

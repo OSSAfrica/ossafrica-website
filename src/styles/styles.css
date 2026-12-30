@@ -115,26 +115,29 @@ code {
  */
 @utility type-display {
 	font-family: var(--font-ibm-plex-mono);
-	font-size: clamp(2.5rem, 4.8vw, 5rem);
-	font-weight: 500;
+	font-size: clamp(2.25rem, 4.8vw, 5rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
 	line-height: 1.1;
 }
 @utility type-title {
 	font-family: var(--font-ibm-plex-mono);
 	font-size: clamp(2.25rem, 5vw, 3.75rem);
-	font-weight: 500;
+	font-weight: 700;
+	letter-spacing: -0.03em;
 	line-height: 1.15;
 }
 @utility type-heading {
 	font-family: var(--font-ibm-plex-mono);
 	font-size: clamp(1.875rem, 4vw, 3rem);
-	font-weight: 500;
+	font-weight: 700;
+	letter-spacing: -0.02em;
 	line-height: 1.2;
 }
 @utility type-subheading {
 	font-family: var(--font-ibm-plex-mono);
 	font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-	font-weight: 500;
+	font-weight: 600;
 	line-height: 1.35;
 }
 @utility type-card {

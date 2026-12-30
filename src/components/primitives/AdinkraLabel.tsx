@@ -10,7 +10,7 @@ export default function AdinkraLabel({
 	short?: boolean;
 }) {
 	return (
-		<figcaption className="border-l-2 border-primary pl-3 text-sm leading-snug italic">
+		<p className="border-l-2 border-primary pl-3 text-sm leading-snug italic">
 			<a
 				href={symbol.url}
 				target="_blank"
@@ -23,6 +23,6 @@ export default function AdinkraLabel({
 			<span className="mt-1 block text-text-primary">
 				“{symbol.translation}”{!short && `, for ${symbol.meaning}`}
 			</span>
-		</figcaption>
+		</p>
 	);
 }

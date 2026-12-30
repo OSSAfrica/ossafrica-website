@@ -46,16 +46,16 @@ function AboutPage() {
 						About <Highlight>Us</Highlight>
 					</>
 				}
-				description="OSSAfrica (Open Source and Security Africa) is a pan-African community focused on advancing open source collaboration and secure software practices."
+				description="OSSAfrica (Open Source and Security Africa) is a pan-African community focused on advancing open source collaboration and security."
 				symbol={ADINKRA.sankofa}
 			/>
 
 			<Section title="Who We Are">
-				<p className="type-subheading text-pretty text-dirt-color">
-					OSSAfrica is dedicated to advancing open-source software and secure
-					development practices on the continent. We believe in the power of
-					collaboration, knowledge sharing, and building technology solutions
-					that address real African challenges.
+				<p className="type-lead text-pretty text-text-primary md:type-subheading md:font-medium md:text-dirt-color">
+					OSSAfrica is dedicated to advancing open source and security on the
+					continent. We believe in the power of collaboration, knowledge
+					sharing, and building technology solutions that address real African
+					challenges.
 				</p>
 			</Section>
 
@@ -75,7 +75,7 @@ function AboutPage() {
 			<Section
 				tone="dark"
 				title="Our Values"
-				description="These values shape how OSSAfrica collaborates, builds open technologies, and promotes secure software practices across Africa."
+				description="These values shape how OSSAfrica collaborates, builds open technologies, and promotes security across Africa."
 			>
 				<ul>
 					{VALUES.map(({ title, text }) => (
