@@ -74,7 +74,7 @@ export default function RolePicker({
 								className={cn(
 									cardClass,
 									choiceCard,
-									"scroll-mt-40 gap-3 p-4 md:p-6 [--card-art-scale:0.65]",
+									"scroll-mt-40 gap-3 p-4 md:p-6",
 								)}
 							>
 								<input
@@ -99,7 +99,7 @@ export default function RolePicker({
 						className={cn(
 							cardClass,
 							choiceCard,
-							"col-span-full gap-1 p-4 md:p-6 [--card-art-scale:0.65]",
+							"col-span-full gap-1 p-4 md:p-6",
 						)}
 					>
 						<input

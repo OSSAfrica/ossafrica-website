@@ -1,14 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import Card, { cardClass } from "@/components/primitives/Card";
-import Container from "@/components/primitives/Container";
+import { ArrowRight } from "lucide-react";
 import Highlight from "@/components/primitives/Highlight";
+import LinkList from "@/components/primitives/LinkList";
 import OSSButton from "@/components/primitives/OSSButton";
-import SectionHeading from "@/components/primitives/SectionHeading";
+import Section from "@/components/primitives/Section";
 import JoinButtons from "@/components/shared/JoinButtons";
 import PageHeader from "@/components/shared/PageHeader";
-import { VOLUNTEER_STEPS, VOLUNTEER_TEAMS } from "@/data/volunteer";
-import { cn } from "@/lib/utils";
+import { ADINKRA } from "@/data/adinkra";
+import {
+	VOLUNTEER_STEPS,
+	VOLUNTEER_TEAMS,
+	type VolunteerRole,
+} from "@/data/volunteer";
 import { VOLUNTEER_APPLICATIONS_OPEN } from "@/lib/volunteer-config";
 
 export const Route = createFileRoute("/volunteer/")({
@@ -37,10 +40,46 @@ function ApplyCta() {
 	}
 
 	return (
-		<div className="flex flex-col gap-3">
-			<OSSButton to="/volunteer/apply">Apply to Volunteer</OSSButton>
+		<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+			<OSSButton to="/volunteer/apply" icon={false}>
+				Apply to Volunteer
+			</OSSButton>
 			<p className="type-small text-text-primary">Takes about two minutes.</p>
 		</div>
+	);
+}
+
+/** A role. While applications are open, the whole row opens the form for it. */
+function RoleRow({ role }: { role: VolunteerRole }) {
+	const rowClass =
+		"group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-4 md:grid-cols-[3fr_5fr_auto]";
+	const content = (
+		<>
+			<span className="type-card text-dirt-color group-hover:text-primary-strong">
+				{role.title}
+			</span>
+			<span className="type-body col-start-1 text-text-primary md:col-start-2">
+				{role.description}
+			</span>
+		</>
+	);
+	if (!canApply) return <div className={rowClass}>{content}</div>;
+	return (
+		<Link
+			to="/volunteer/apply"
+			search={{ role: role.title }}
+			className={rowClass}
+		>
+			{content}
+			<span className="col-start-2 row-span-2 row-start-1 inline-flex items-center gap-2 font-ibm-plex-mono text-sm font-bold text-primary-strong md:col-start-3 md:row-span-1">
+				Apply
+				<ArrowRight
+					size={16}
+					aria-hidden="true"
+					className="transition-transform duration-200 group-hover:translate-x-1"
+				/>
+			</span>
+		</Link>
 	);
 }
 
@@ -53,146 +92,83 @@ function VolunteerPage() {
 						Volunteer <Highlight>With Us</Highlight>
 					</>
 				}
+				description="OSSAfrica is growing open source and software security across Africa, and volunteers help make that happen."
+				action={<ApplyCta />}
+				symbol={ADINKRA.warHorn}
 			/>
 
-			<section className="section">
-				<Container>
-					<p className="type-lead text-text-primary mb-8 max-w-2xl">
-						OSSAfrica is growing open source and software security across
-						Africa, and volunteers help make that happen. There are two ways to
-						get involved.
-					</p>
-					<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-						<Card>
-							<h2 className="type-subheading text-dirt-color">
-								Volunteer for a role
-							</h2>
-							<p className="type-body flex-1 text-text-primary">
-								Join one of our teams and help run events, support members, or
-								create content.
-							</p>
-							<ApplyCta />
-						</Card>
-						<Card>
-							<h2 className="type-subheading text-dirt-color">
-								Contribute to a project
-							</h2>
-							<p className="type-body flex-1 text-text-primary">
-								Pick an open source project, then fix a bug, improve the docs,
-								or review a pull request. You don't need to apply.
-							</p>
-							<OSSButton to="/projects" variant="outline">
-								Browse Projects
-							</OSSButton>
-						</Card>
-					</div>
-				</Container>
-			</section>
+			<Section
+				title="Roles"
+				description="You don't need to be a developer to help. If you're not sure where you fit, we'll work it out together."
+			>
+				<div className="flex flex-col gap-12">
+					{VOLUNTEER_TEAMS.map((team) => (
+						<div key={team.name}>
+							<h3 className="type-subheading mb-4 text-dirt-color">
+								{team.name}
+							</h3>
+							<ul>
+								{team.roles.map((role) => (
+									<li
+										key={role.title}
+										className="border-t border-input last:border-b"
+									>
+										<RoleRow role={role} />
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+			</Section>
 
-			<section className="section pt-0">
-				<Container>
-					<SectionHeading
-						title={
-							<>
-								Volunteer <Highlight>Roles</Highlight>
-							</>
-						}
-						description="You don't need to be a developer to help. If you're not sure where you fit, we'll work it out together."
-					/>
-					<div className="space-y-12">
-						{VOLUNTEER_TEAMS.map((team) => (
-							<div key={team.name}>
-								<h3 className="type-subheading text-dirt-color mb-6">
-									{team.name}
-								</h3>
-								<ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-									{team.roles.map((role) => (
-										<li
-											key={role.title}
-											className={cn(cardClass, "gap-2 [--card-art-scale:0.65]")}
-										>
-											<h4 className="type-card text-dirt-color">
-												{role.title}
-											</h4>
-											<p className="type-body flex-1 text-text-primary">
-												{role.description}
-											</p>
-											{canApply && (
-												<Link
-													to="/volunteer/apply"
-													search={{ role: role.title }}
-													aria-label={`Apply for ${role.title}`}
-													className="inline-flex min-h-11 w-fit items-center gap-2 font-ibm-plex-mono text-sm font-bold text-primary-strong hover:underline"
-												>
-													Apply
-													<ArrowUpRight size={16} aria-hidden="true" />
-												</Link>
-											)}
-										</li>
-									))}
-								</ul>
-							</div>
+			<Section
+				tone="dark"
+				title="How It Works"
+				description="Volunteer roles are unpaid. This is what you get from it, and what happens after you apply."
+			>
+				<div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
+					<ol className="flex flex-col gap-6">
+						{VOLUNTEER_STEPS.map((step, index) => (
+							<li key={step.title} className="flex gap-4">
+								<span aria-hidden="true" className="type-card text-primary">
+									{index + 1}
+								</span>
+								<div>
+									<h3 className="type-card">{step.title}</h3>
+									<p className="type-body text-white/85">{step.description}</p>
+								</div>
+							</li>
 						))}
-					</div>
-				</Container>
-			</section>
-
-			<section className="section bg-primary/10">
-				<Container className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+					</ol>
 					<div>
-						<h2 className="type-heading text-dirt-color mb-6">
-							What <Highlight>You'll Get</Highlight>
-						</h2>
-						<ul className="list-disc pl-5 space-y-3 type-body text-text-primary">
+						<h3 className="type-card">What you'll get</h3>
+						<ul className="type-body mt-2 flex list-disc flex-col gap-2 pl-5 text-white/85 marker:text-primary">
 							{BENEFITS.map((benefit) => (
 								<li key={benefit}>{benefit}</li>
 							))}
 						</ul>
 					</div>
-					<div>
-						<h2 className="type-heading text-dirt-color mb-6">
-							What <Highlight>Happens Next</Highlight>
-						</h2>
-						<ol className="space-y-5">
-							{VOLUNTEER_STEPS.map((step, index) => (
-								<li key={step.title} className="flex gap-4">
-									<span
-										aria-hidden="true"
-										className="type-card text-dirt-color"
-									>
-										{index + 1}.
-									</span>
-									<div>
-										<h3 className="type-card text-dirt-color">{step.title}</h3>
-										<p className="type-body text-text-primary">
-											{step.description}
-										</p>
-									</div>
-								</li>
-							))}
-						</ol>
-					</div>
-				</Container>
-			</section>
+				</div>
+			</Section>
 
-			<section className="section">
-				<Container>
-					<h2 className="type-heading text-dirt-color mb-4">
-						Ready to <Highlight>Help?</Highlight>
-					</h2>
-					<p className="type-body text-text-primary mb-8 max-w-2xl">
-						Volunteer roles are unpaid, and all volunteers follow our{" "}
-						<Link
-							to="/code-of-conduct"
-							className="text-dirt-color underline underline-offset-2 hover:text-primary-strong transition-colors"
-						>
-							Code of Conduct
-						</Link>
-						.
-					</p>
-					<ApplyCta />
-				</Container>
-			</section>
+			<Section title="Before You Apply">
+				<LinkList
+					items={[
+						{
+							title: "Read our Code of Conduct",
+							description: "All volunteers follow it.",
+							to: "/code-of-conduct",
+						},
+						{
+							title: "Rather contribute to a project?",
+							description:
+								"Pick an open source project, then fix a bug, improve the docs, or review a pull request. You don't need to apply.",
+							to: "/projects",
+						},
+					]}
+				/>
+			</Section>
 		</div>
 	);
 }

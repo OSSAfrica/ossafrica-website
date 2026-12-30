@@ -1,41 +1,47 @@
-import logoBg from "@/assets/images/ossafrica-logo.png";
+import type { ReactNode } from "react";
+import AdinkraImage from "@/components/primitives/AdinkraImage";
+import AdinkraLabel from "@/components/primitives/AdinkraLabel";
 import Container from "@/components/primitives/Container";
-import { cn } from "@/lib/utils";
+import type { AdinkraSymbol } from "@/data/adinkra";
 
-interface PageHeaderProps {
-  title: React.ReactNode;
-  className?: string;
-}
-
-export default function PageHeader({ title, className }: PageHeaderProps) {
-  return (
-    <div
-      className={cn(
-        "py-16 md:py-20 relative overflow-hidden bg-stone-50/50",
-        className,
-      )}
-    >
-      {/* Gradient Fade */}
-      <div
-        className="absolute inset-0 bg-linear-to-t from-primary/20 to-transparent pointer-events-none"/>
-
-      {/* Decorative Background */}
-      <div
-        className={cn(
-          "absolute inset-y-0 right-0 w-full pointer-events-none opacity-30 mix-blend-multiply bg-no-repeat",
-          "bg-size-[80%] sm:bg-size-[80%] md:bg-size-[80%] xl:bg-size-[60%]",
-        )}
-        style={{
-          backgroundImage: `url(${logoBg})`,
-          backgroundPosition: "right -15% top 30%",
-        }}
-      />
-
-      <Container className="relative z-10">
-        <h1 className="type-title max-w-5xl text-dirt-color">
-          {title}
-        </h1>
-      </Container>
-    </div>
-  );
+/** The top of every page except the home page. */
+export default function PageHeader({
+	title,
+	description,
+	action,
+	symbol,
+}: {
+	title: ReactNode;
+	description?: ReactNode;
+	/** The main thing to do on this page. */
+	action?: ReactNode;
+	/** An Adinkra symbol that says what the page is about. */
+	symbol?: AdinkraSymbol;
+}) {
+	return (
+		<header>
+			<Container className="flex flex-col-reverse justify-between gap-8 py-12 md:flex-row md:items-center md:py-16">
+				<div className="flex min-w-0 flex-col items-start gap-6">
+					<h1 className="type-title max-w-5xl text-dirt-color wrap-anywhere">
+						{title}
+					</h1>
+					{description && (
+						<p className="type-lead max-w-2xl text-pretty text-text-primary">
+							{description}
+						</p>
+					)}
+					{action}
+				</div>
+				{symbol && (
+					<figure className="flex shrink-0 items-center gap-4 md:w-56 md:flex-col md:items-start md:gap-5">
+						<div className="size-20 shrink-0 md:size-48">
+							<AdinkraImage symbol={symbol} />
+						</div>
+						<AdinkraLabel symbol={symbol} />
+					</figure>
+				)}
+			</Container>
+			<div aria-hidden="true" className="weave h-6 md:h-10" />
+		</header>
+	);
 }

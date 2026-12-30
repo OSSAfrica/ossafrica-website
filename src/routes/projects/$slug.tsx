@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { cardClass } from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
-import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import {
 	Badge,
@@ -24,6 +23,7 @@ import ErrorPage from "@/components/shared/ErrorPage";
 import { ExternalProjectNotice } from "@/components/shared/ExternalProjectNotice";
 import NotFound from "@/components/shared/NotFound";
 import PageHeader from "@/components/shared/PageHeader";
+import { FEATURED_PROJECTS } from "@/data/featured-projects";
 import { useProject } from "@/hooks/useProjects";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -72,6 +72,8 @@ function ProjectDetail() {
 	const a = project.attributes;
 
 	const [owner, repo] = project.id.split("/");
+	const name =
+		FEATURED_PROJECTS.find(({ id }) => id === project.id)?.name ?? a.title;
 
 	const pushedDate = a.last_pushed_at
 		? new Date(a.last_pushed_at).toLocaleDateString("en-GB", {
@@ -83,7 +85,7 @@ function ProjectDetail() {
 
 	return (
 		<div>
-			<PageHeader title={a.title} />
+			<PageHeader title={name} />
 
 			<section className="section">
 				<Container>
@@ -108,7 +110,7 @@ function ProjectDetail() {
 
 							<div>
 								<h2 className="type-heading text-dirt-color mb-4">
-									About This <Highlight>Project</Highlight>
+									About This Project
 								</h2>
 								<p className="type-lead max-w-3xl text-text-primary">
 									{a.long_description || a.description}

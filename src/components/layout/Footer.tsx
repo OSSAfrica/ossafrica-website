@@ -17,8 +17,9 @@ import { DISCORD_URL, WHATSAPP_URL } from "@/data/community";
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-white pt-16 md:pt-24 pb-10">
-      <Container>
+    <footer className="bg-secondary text-white pb-10">
+      <div aria-hidden="true" className="weave h-6"/>
+      <Container className="pt-16 md:pt-24">
         {/* Stay in touch */}
         <div
           className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-16 gap-8">
