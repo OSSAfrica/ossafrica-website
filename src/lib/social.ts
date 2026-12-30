@@ -41,6 +41,18 @@ export const socialPages: SocialPage[] = [
 		theme: "light",
 	},
 	{
+		path: "/team",
+		key: "team",
+		cta: "Meet the team",
+		title: "Our Team | OSSAfrica",
+		description:
+			"Meet the people who lead OSSAfrica and keep its open source projects and community running across Africa.",
+		category: "Our team",
+		headline: "Meet the\npeople behind\nOSSAfrica.",
+		caption: "The people leading the community.",
+		theme: "light",
+	},
+	{
 		path: "/projects",
 		key: "projects",
 		cta: "Explore projects",
