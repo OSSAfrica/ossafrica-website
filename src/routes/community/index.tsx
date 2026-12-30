@@ -67,6 +67,20 @@ function CommunityPage() {
 				}
 				description="Developers, security researchers, and open source enthusiasts from across Africa, learning and building together."
 				symbol={ADINKRA.chain}
+				cloth={
+					<>
+						<i lang="ak">Baako Mmu Man</i>, “one person does not govern a
+						nation”. A kente cloth from Ghana, later named Fathia Fata Nkrumah.{" "}
+						<a
+							href="https://www.adinkrasymbols.org/pages/kente-cloth/"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-primary-strong underline underline-offset-4"
+						>
+							About kente
+						</a>
+					</>
+				}
 			/>
 
 			{/* The site's "Join Us" buttons open the page here. */}

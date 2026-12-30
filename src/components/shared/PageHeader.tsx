@@ -10,6 +10,7 @@ export default function PageHeader({
 	description,
 	action,
 	symbol,
+	cloth,
 }: {
 	title: ReactNode;
 	description?: ReactNode;
@@ -17,6 +18,8 @@ export default function PageHeader({
 	action?: ReactNode;
 	/** An Adinkra symbol that says what the page is about. */
 	symbol?: AdinkraSymbol;
+	/** Shows a kente strip in place of the logo one, with this text about it. */
+	cloth?: ReactNode;
 }) {
 	return (
 		<header>
@@ -41,7 +44,16 @@ export default function PageHeader({
 					</div>
 				)}
 			</Container>
-			<div aria-hidden="true" className="weave h-6 md:h-10" />
+			{cloth ? (
+				<>
+					<div aria-hidden="true" className="kente h-16 md:h-24" />
+					<Container>
+						<p className="type-small mt-4 text-text-primary">{cloth}</p>
+					</Container>
+				</>
+			) : (
+				<div aria-hidden="true" className="weave h-6 md:h-10" />
+			)}
 		</header>
 	);
 }
