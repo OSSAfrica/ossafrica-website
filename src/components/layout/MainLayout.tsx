@@ -1,4 +1,4 @@
-import { Outlet } from "@tanstack/react-router";
+import { Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -7,15 +7,27 @@ import Container from "@/components/primitives/Container";
 
 export default function MainLayout() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  // The page on screen, not the one still loading.
+  const pathname = useRouterState({
+    select: (state) => state.resolvedLocation?.pathname,
+  });
 
+  // Each page has its own sections, so look again after moving to another one
   useEffect(() => {
+    setIsHeaderVisible(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Hide header when video section is intersecting (visible)
-        setIsHeaderVisible(!entry.isIntersecting);
+        // Hide header while the video section fills the screen. On phones it's
+        // shorter than the screen, so the header stays.
+        setIsHeaderVisible(
+          !entry.isIntersecting ||
+            entry.boundingClientRect.height < window.innerHeight,
+        );
       },
       {
-        threshold: 0.3, // Trigger when 30% of the video section is visible
+        // 30% of the video section is visible. 90% notices a rotated screen,
+        // where the section changes height without leaving the view.
+        threshold: [0.3, 0.9],
       },
     );
 
@@ -29,7 +41,7 @@ export default function MainLayout() {
         observer.unobserve(videoSection);
       }
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <div className="">

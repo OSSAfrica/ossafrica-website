@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="160" viewBox="0 0 40 160">
+  <title>Woven band of diamonds and chevrons</title>
+  <path fill="#5f3737" d="M0 0h40v160H0z"/>
+  <path fill="#d78941" fill-rule="evenodd" d="M20 4l16 16-16 16L4 20zM20 14l-6 6 6 6 6-6z"/>
+  <path fill="#fedfb5" d="M4 44l16 16 16-16v12L20 72 4 56z"/>
+  <path fill="#d78941" d="M4 62l14 14H4zM36 62v14H22z"/>
+  <path fill="#dadcc6" fill-rule="evenodd" d="M20 84l16 16-16 16L4 100zM20 94l-6 6 6 6 6-6z"/>
+  <path fill="#fedfb5" d="M4 156l16-16 16 16v-12L20 128 4 144z"/>
+  <path fill="#d78941" d="M4 138l14-14H4zM36 138v-14H22z"/>
+</svg>
