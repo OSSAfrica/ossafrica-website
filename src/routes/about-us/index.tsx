@@ -91,7 +91,7 @@ function AboutPage() {
 			</Section>
 
 			<Section
-				title="Our Team"
+				title="The Team"
 				description="Meet the people who lead OSSAfrica and keep its projects and community running."
 				action={
 					<OSSButton to="/team" variant="outline" icon={false}>
