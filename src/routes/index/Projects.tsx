@@ -1,85 +1,136 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/primitives/Container";
-import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
-import SectionHeading from "@/components/primitives/SectionHeading";
-import ProjectCard from "@/components/projects/ProjectCard";
-import ProjectsRefreshNotice from "@/components/shared/ProjectsRefreshNotice";
 import {
-	Carousel,
-	type CarouselApi,
-	CarouselContent,
-	CarouselItem,
-} from "@/components/ui/carousel";
+	FEATURED_PROJECTS,
+	type FeaturedProject,
+} from "@/data/featured-projects";
 import { useProjects } from "@/hooks/useProjects";
+import { projectContributors } from "@/lib/contributors";
+import { cn } from "@/lib/utils";
 
-const arrowClass =
-	"grid size-11 cursor-pointer place-content-center border border-primary-strong text-primary-strong transition-colors hover:bg-primary-strong hover:text-white";
+function ProjectLink({
+	project,
+	large = false,
+}: {
+	project: FeaturedProject;
+	large?: boolean;
+}) {
+	return (
+		<Link
+			to="/projects/$slug"
+			params={{ slug: project.id }}
+			className="group flex h-full flex-col border border-input bg-white transition-colors duration-200 hover:border-primary-strong"
+		>
+			<div className={cn("flex-1 p-6", large && "md:p-10")}>
+				<p className="type-small flex items-center justify-between gap-4 text-text-primary">
+					{project.kind}
+					<ArrowUpRight
+						size={20}
+						aria-hidden="true"
+						className="shrink-0 text-primary-strong transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+					/>
+				</p>
+				<h3
+					className={cn(
+						"mt-2 text-dirt-color",
+						large ? "type-heading md:mt-6" : "type-subheading",
+					)}
+				>
+					{project.name}
+				</h3>
+				<p
+					className={cn(
+						"mt-2 max-w-lg text-text-primary",
+						large ? "type-lead md:mt-4" : "type-body",
+					)}
+				>
+					{project.summary}
+				</p>
+			</div>
+			{large && project.commands && (
+				<pre className="whitespace-pre-wrap wrap-anywhere bg-code-background p-6 text-sm leading-loose text-code-foreground md:px-10 md:py-8">
+					<code>
+						{project.commands.map((command) => (
+							<span key={command} className="block">
+								<span aria-hidden="true" className="text-primary select-none">
+									${" "}
+								</span>
+								{command}
+							</span>
+						))}
+					</code>
+				</pre>
+			)}
+		</Link>
+	);
+}
 
-export default function Projects() {
-	const [api, setApi] = React.useState<CarouselApi>();
-	const { data, isError, isFetching, refetch } = useProjects();
+/** The faces of the people behind the projects, from GitHub. */
+function Contributors() {
+	const { data } = useProjects();
+	const people = projectContributors(data.data);
+	if (!people.length) return null;
 
 	return (
-		<section className="section relative z-10 overflow-hidden bg-background">
-			<div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-				<div className="absolute top-1/2 left-1/2 h-3/4 w-3/4 -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-full bg-ring/15 blur-[120px]" />
-			</div>
+		<div className="mt-10 flex flex-col gap-x-8 gap-y-4 md:flex-row md:items-center">
+			<h3 className="type-card text-dirt-color">Built by</h3>
+			<ul className="flex flex-wrap gap-2">
+				{people.map((person) => (
+					<li key={person.login}>
+						<a
+							href={person.html_url}
+							target="_blank"
+							rel="noopener noreferrer"
+							title={person.login}
+							className="block border-2 border-transparent transition-colors duration-200 hover:border-primary-strong"
+						>
+							<img
+								src={`${person.avatar_url}&s=112`}
+								alt={`${person.login} on GitHub`}
+								width={56}
+								height={56}
+								loading="lazy"
+								className="size-12 object-cover md:size-14"
+							/>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+}
 
+export default function Projects() {
+	const [main, ...others] = FEATURED_PROJECTS;
+	return (
+		<section className="section pt-0 md:pt-0">
 			<Container>
-				<SectionHeading
-					title={
-						<>
-							<Highlight>Open Source</Highlight> Projects
-						</>
-					}
-					description="Some of the open source projects our community is actively working on."
-					action={
-						<div className="flex flex-wrap gap-3">
-							<button
-								type="button"
-								aria-label="Previous project"
-								className={arrowClass}
-								onClick={() => api?.scrollPrev()}
-							>
-								<ArrowLeft size={18} />
-							</button>
-							<button
-								type="button"
-								aria-label="Next project"
-								className={arrowClass}
-								onClick={() => api?.scrollNext()}
-							>
-								<ArrowRight size={18} />
-							</button>
-							<OSSButton to="/projects">See More</OSSButton>
-						</div>
-					}
-				/>
-				{isError && (
-					<ProjectsRefreshNotice
-						retry={() => void refetch()}
-						refreshing={isFetching}
-					/>
-				)}
+				<div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+					<div className="flex flex-col gap-4">
+						<h2 className="type-heading text-dirt-color">Projects</h2>
+						<p className="type-body max-w-xl text-text-primary">
+							Open source tools our community builds and maintains. Use them, or
+							help improve them.
+						</p>
+					</div>
+					<OSSButton to="/projects" variant="outline" icon={false}>
+						All Projects
+					</OSSButton>
+				</div>
+				<ul className="grid gap-6 lg:grid-cols-12 lg:grid-rows-3">
+					<li className="min-w-0 lg:col-span-7 lg:row-span-3">
+						<ProjectLink project={main} large />
+					</li>
+					{others.map((project) => (
+						<li key={project.id} className="lg:col-span-5">
+							<ProjectLink project={project} />
+						</li>
+					))}
+				</ul>
+				<Contributors />
 			</Container>
-
-			{/* Starts level with the page content and runs off the right edge. */}
-			<div className="pl-page">
-				<Carousel setApi={setApi} opts={{ align: "start", loop: true }}>
-					<CarouselContent className="-ml-6">
-						{data.data.map((project) => (
-							<CarouselItem
-								key={project.id}
-								className="basis-[90%] pl-6 md:basis-110"
-							>
-								<ProjectCard project={project} />
-							</CarouselItem>
-						))}
-					</CarouselContent>
-				</Carousel>
-			</div>
 		</section>
 	);
 }

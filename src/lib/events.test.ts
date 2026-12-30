@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { type ApiEvent, toEvent } from "@/data/events";
-import { eventStatus, hasEventEnded } from "./events";
+import {
+	eventStatus,
+	hasEventEnded,
+	nextOrLatestEvent,
+	splitEvents,
+} from "./events";
 
 const at = (iso: string) => Date.parse(iso);
 
@@ -60,5 +65,38 @@ describe("toEvent", () => {
 		expect(event.image_alt).toBe("Meetup");
 		expect(event.registration_link).toBeUndefined();
 		expect(event.map_url).toBeUndefined();
+	});
+});
+
+describe("the event on the home page", () => {
+	const event = (starts_at: string, ends_at: string) => ({
+		starts_at,
+		ends_at,
+	});
+	const march = event("2026-03-27T20:00:00Z", "2026-03-27T21:00:00Z");
+	const june = event("2026-06-01T20:00:00Z", "2026-06-01T21:00:00Z");
+	const july = event("2026-07-01T20:00:00Z", "2026-07-01T21:00:00Z");
+
+	it("is the soonest one that hasn't ended", () => {
+		const events = [july, march, june];
+		expect(nextOrLatestEvent(events, at("2026-05-01T00:00:00Z"))).toBe(june);
+		expect(nextOrLatestEvent(events, at("2026-06-01T20:30:00Z"))).toBe(june);
+	});
+
+	it("is the most recent one when all have ended", () => {
+		const events = [july, march, june];
+		expect(nextOrLatestEvent(events, at("2027-01-01T00:00:00Z"))).toBe(july);
+		expect(nextOrLatestEvent([])).toBeUndefined();
+	});
+
+	it("splits into coming, soonest first, and past, latest first", () => {
+		const { coming, past } = splitEvents(
+			[july, march, june],
+			at("2026-06-01T20:30:00Z"),
+		);
+		expect(coming).toEqual([june, july]);
+		expect(past).toEqual([march]);
+		const later = splitEvents([march, july, june], at("2027-01-01T00:00:00Z"));
+		expect(later.past).toEqual([july, june, march]);
 	});
 });

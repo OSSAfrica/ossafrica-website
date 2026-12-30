@@ -10,7 +10,6 @@ import {
 } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { cardClass } from "@/components/primitives/Card";
-import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import JoinButtons from "@/components/shared/JoinButtons";
 import { Button } from "@/components/ui/button";
@@ -183,7 +182,7 @@ function Sent({ role, email }: { role: string; email: string }) {
 					tabIndex={-1}
 					className="type-heading scroll-mt-40 text-dirt-color outline-none"
 				>
-					Application <Highlight>received</Highlight>
+					Application received
 				</h2>
 				<p className="type-lead mt-3 wrap-anywhere text-text-primary">
 					{role === UNDECIDED
@@ -442,7 +441,7 @@ export default function ApplicationForm({
 						tabIndex={-1}
 						className="type-heading scroll-mt-40 text-dirt-color outline-none"
 					>
-						{title} <Highlight>{highlight}</Highlight>
+						{title} {highlight}
 					</h2>
 					<p className="type-lead mt-2 text-text-primary">{hint}</p>
 				</div>

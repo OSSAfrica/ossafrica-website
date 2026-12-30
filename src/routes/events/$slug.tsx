@@ -2,14 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Clock, MapPin } from "lucide-react";
 import Card from "@/components/primitives/Card";
 import Container from "@/components/primitives/Container";
-import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 import PageHeader from "@/components/shared/PageHeader";
 import { DISCORD_URL } from "@/data/community";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { eventStatus } from "@/lib/events";
-import { EVENTS_DATA, EventStatusBadge } from "@/routes/index/Events";
+import EventStatusBadge from "@/components/events/EventStatusBadge";
+import { EVENTS_DATA } from "@/data/events";
 
 export const Route = createFileRoute("/events/$slug")({
   loader: ({ params }) => {
@@ -63,7 +63,7 @@ function EventDetail() {
               <div>
                 <h2
                   className="type-heading text-dirt-color mb-4">
-                  About This <Highlight>Event</Highlight>
+                  About This Event
                 </h2>
                 <EventDescription
                   markdown={event.description || "More details coming soon."}
