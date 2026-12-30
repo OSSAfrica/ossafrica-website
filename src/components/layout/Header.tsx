@@ -7,6 +7,7 @@ import OSSButton from "@/components/primitives/OSSButton";
 
 const NavLinks = [
 	{ name: "About Us", href: "/about-us" },
+	{ name: "Team", href: "/team" },
 	{ name: "Projects", href: "/projects" },
 	{ name: "Community", href: "/community" },
 	// { name: "Resources", href: "/resources" },
