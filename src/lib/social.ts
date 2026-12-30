@@ -44,10 +44,10 @@ export const socialPages: SocialPage[] = [
 		path: "/team",
 		key: "team",
 		cta: "Meet the team",
-		title: "Our Team | OSSAfrica",
+		title: "The Team | OSSAfrica",
 		description:
 			"Meet the people who lead OSSAfrica and keep its open source projects and community running across Africa.",
-		category: "Our team",
+		category: "The team",
 		headline: "Meet the\npeople behind\nOSSAfrica.",
 		caption: "The people leading the community.",
 		theme: "light",

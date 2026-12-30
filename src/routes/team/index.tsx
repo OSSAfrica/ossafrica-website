@@ -96,7 +96,7 @@ function TeamPage() {
 			<PageHeader
 				title={
 					<>
-						Our <Highlight>Team</Highlight>
+						The <Highlight>Team</Highlight>
 					</>
 				}
 				description="The people who lead OSSAfrica and keep its projects and community running."
