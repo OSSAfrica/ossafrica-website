@@ -63,4 +63,22 @@ describe("project README rendering", () => {
 			screen.getByRole("link", { name: "Read" }).getAttribute("href"),
 		).toBe("https://github.com/OSSAfrica/skillguard/blob/main/docs/guide.md");
 	});
+
+	it("shows em dashes as hyphens, except in code", () => {
+		const { container } = render(
+			<ProjectReadme
+				{...props}
+				markdown={
+					"# Tool — a guide\n\n- **Proxy** — routes `a — b` traffic\n\n```\nApp.kt — screen\n```"
+				}
+			/>,
+		);
+		expect(container.querySelector("h1")?.textContent).toBe("Tool - a guide");
+		expect(container.querySelector("li")?.textContent).toBe(
+			"Proxy - routes a — b traffic",
+		);
+		expect(container.querySelector("pre")?.textContent).toContain(
+			"App.kt — screen",
+		);
+	});
 });

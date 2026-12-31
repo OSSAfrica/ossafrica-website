@@ -11,6 +11,24 @@ const readmeSchema = {
 	attributes: { ...defaultSchema.attributes, details: ["open"] },
 };
 
+interface ReadmeNode {
+	type: string;
+	tagName?: string;
+	value?: string;
+	children?: ReadmeNode[];
+}
+
+/** Shows em dashes in a README's text as hyphens. Code stays as written. */
+function plainDashes() {
+	return function visit(node: ReadmeNode) {
+		if (node.tagName === "code" || node.tagName === "pre") return;
+		if (node.type === "text" && node.value) {
+			node.value = node.value.replace(/[ \t]*—[ \t]*/g, " - ");
+		}
+		node.children?.forEach(visit);
+	};
+}
+
 function toRawImageUrl(
 	owner: string,
 	repo: string,
@@ -219,7 +237,7 @@ export default function ProjectReadme({
 			<h2 className="type-heading text-dirt-color mb-6">Project README</h2>
 			<ReactMarkdown
 				remarkPlugins={[remarkGfm]}
-				rehypePlugins={[rehypeRaw, [rehypeSanitize, readmeSchema]]}
+				rehypePlugins={[rehypeRaw, [rehypeSanitize, readmeSchema], plainDashes]}
 				components={components}
 			>
 				{markdown}

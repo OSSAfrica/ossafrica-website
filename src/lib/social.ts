@@ -20,7 +20,7 @@ export const socialPages: SocialPage[] = [
 		path: "/",
 		key: "home",
 		cta: "Join the community",
-		title: "OSSAfrica — Open Source & Security Africa",
+		title: "OSSAfrica | Open Source & Security Africa",
 		description:
 			"A community growing open source and security across Africa. Discover projects, meet contributors, and build with us.",
 		category: "Open Source & Security Africa",
@@ -199,7 +199,7 @@ export function socialMeta(page: SocialPage) {
 		{ property: "og:image:height", content: "630" },
 		{
 			property: "og:image:alt",
-			content: `${page.headline.replace(/\n/g, " ")} — ${page.category}, with the OSSAfrica logo`,
+			content: `${page.headline.replace(/\n/g, " ")} | ${page.category}, with the OSSAfrica logo`,
 		},
 		{ name: "twitter:card", content: "summary_large_image" },
 		{ name: "twitter:site", content: "@ossafrica_org" },
@@ -208,7 +208,7 @@ export function socialMeta(page: SocialPage) {
 		{ name: "twitter:image", content: image },
 		{
 			name: "twitter:image:alt",
-			content: `${page.headline.replace(/\n/g, " ")} — OSSAfrica`,
+			content: `${page.headline.replace(/\n/g, " ")} | OSSAfrica`,
 		},
 	];
 }
