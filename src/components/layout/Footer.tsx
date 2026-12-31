@@ -1,4 +1,5 @@
 import {
+  BsBluesky,
   BsDiscord,
   BsGithub,
   BsInstagram,
@@ -198,6 +199,15 @@ export default function Footer() {
               className="p-2 hover:text-white transition-colors"
             >
               <BsTwitterX className="w-5 h-5"/>
+            </a>
+            <a
+              href="https://bsky.app/profile/ossafrica.bsky.social"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="OSSAfrica on Bluesky"
+              className="p-2 hover:text-white transition-colors"
+            >
+              <BsBluesky className="w-5 h-5"/>
             </a>
             <a
               href="https://github.com/OSSAfrica"
