@@ -1,129 +1,129 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Code2, GitPullRequest, HandHeart, MessageCircle, Users } from "lucide-react";
-import type React from "react";
-import { FaWhatsapp } from "react-icons/fa";
-import { IconCard } from "@/components/primitives/Card";
-import Container from "@/components/primitives/Container";
+import { ArrowUpRight } from "lucide-react";
+import { FaDiscord, FaWhatsapp } from "react-icons/fa";
 import Highlight from "@/components/primitives/Highlight";
-import OSSButton from "@/components/primitives/OSSButton";
-import SectionHeading from "@/components/primitives/SectionHeading";
+import LinkList from "@/components/primitives/LinkList";
+import Section from "@/components/primitives/Section";
 import PageHeader from "@/components/shared/PageHeader";
+import { ADINKRA } from "@/data/adinkra";
 import { DISCORD_URL, WHATSAPP_URL } from "@/data/community";
 
 export const Route = createFileRoute("/community/")({
-  component: CommunityPage,
+	component: CommunityPage,
 });
 
-type WayToJoin =
-  | {
-  Icon: React.ElementType;
-  title: string;
-  description: string;
-  label: string;
-  href: string;
-  to?: never;
-}
-  | {
-  Icon: React.ElementType;
-  title: string;
-  description: string;
-  label: string;
-  to: string;
-  href?: never;
-};
+const PLACES = [
+	{
+		name: "Discord",
+		description:
+			"Talk with developers, security researchers, and open source enthusiasts in real time.",
+		href: DISCORD_URL,
+		Icon: FaDiscord,
+	},
+	{
+		name: "WhatsApp",
+		description:
+			"Get announcements, share opportunities, and chat with members.",
+		href: WHATSAPP_URL,
+		Icon: FaWhatsapp,
+	},
+];
 
-const WAYS_TO_JOIN: WayToJoin[] = [
-  {
-    Icon: MessageCircle,
-    title: "Join the Discord",
-    description:
-      "Connect with developers, security researchers, and open source enthusiasts across Africa in real time.",
-    href: DISCORD_URL,
-    label: "Join Discord",
-  },
-  {
-    Icon: FaWhatsapp,
-    title: "Join the WhatsApp Community",
-    description:
-      "Stay connected on WhatsApp - get announcements, share opportunities, and chat with members across Africa.",
-    href: WHATSAPP_URL,
-    label: "Join WhatsApp",
-  },
-  {
-    Icon: GitPullRequest,
-    title: "Contribute to Projects",
-    description:
-      "Pick up an issue, review a PR, or start a new project. All skill levels welcome.",
-    to: "/projects",
-    label: "Browse Projects",
-  },
-  {
-    Icon: Users,
-    title: "Attend Events",
-    description:
-      "Join meetups, hackathons, and workshops happening across the continent.",
-    to: "/events",
-    label: "See Events",
-  },
-  {
-    Icon: Code2,
-    title: "Mentor or Be Mentored",
-    description:
-      "Share your expertise or find a guide. Our mentorship programme connects experience with ambition.",
-    href: DISCORD_URL,
-    label: "Get Involved",
-  },
-  {
-    Icon: HandHeart,
-    title: "Volunteer With Us",
-    description:
-      "Help run events, support members, or work on projects. There are roles for developers and non-developers.",
-    to: "/volunteer",
-    label: "See Roles",
-  },
+const WAYS = [
+	{
+		title: "Contribute to projects",
+		description:
+			"Pick up an issue, review a PR, or start a new project. All skill levels welcome.",
+		to: "/projects",
+	},
+	{
+		title: "Volunteer with us",
+		description:
+			"Help run events, support members, or work on projects. There are roles for developers and non-developers.",
+		to: "/volunteer",
+	},
+	{
+		title: "Attend events",
+		description:
+			"Join meetups, hackathons, and workshops happening across the continent.",
+		to: "/events",
+	},
+	{
+		title: "Mentor or be mentored",
+		description:
+			"Share your expertise or find a guide. Ask for either on Discord.",
+		href: DISCORD_URL,
+	},
 ];
 
 function CommunityPage() {
-  return (
-    <div>
-      <PageHeader
-        title={
-          <>
-            Our{" "}
-            <Highlight>Community</Highlight>
-          </>
-        }
-      />
+	return (
+		<div>
+			<PageHeader
+				title={
+					<>
+						Our <Highlight>Community</Highlight>
+					</>
+				}
+				description="Developers, security researchers, and open source enthusiasts from across Africa, learning and building together."
+				symbol={ADINKRA.chain}
+				cloth={
+					<>
+						<i lang="ak">Baako Mmu Man</i>, “one person does not govern a
+						nation”. A kente cloth from Ghana, later named Fathia Fata Nkrumah.{" "}
+						<a
+							href="https://www.adinkrasymbols.org/pages/kente-cloth/"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-primary-strong underline underline-offset-4"
+						>
+							About kente
+						</a>
+					</>
+				}
+			/>
 
-      {/* Get Involved */}
-      <section id="get-involved" className="section scroll-mt-20">
-        <Container>
-          <SectionHeading
-            title={<>Get <Highlight>Involved</Highlight></>}
-            description="There are many ways to be part of OSSAfrica. Find the one that fits you."
-          />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {WAYS_TO_JOIN.map(({ Icon, title, description, label, ...link }) => (
-              <IconCard
-                key={title}
-                Icon={Icon}
-                title={title}
-                description={description}
-              >
-                {link.href ? (
-                  <OSSButton href={link.href} variant="outline" size="small">
-                    {label}
-                  </OSSButton>
-                ) : (
-                  <OSSButton to={link.to ?? ""} variant="outline" size="small">
-                    {label}
-                  </OSSButton>
-                )}
-              </IconCard>
-            ))}
-          </div>
-        </Container>
-      </section>
-    </div>
-  );
+			{/* The site's "Join Us" buttons open the page here. */}
+			<Section
+				id="get-involved"
+				title="Join Us"
+				description="Pick the one you already use. You can join both."
+			>
+				<ul className="grid gap-6 sm:grid-cols-2">
+					{PLACES.map(({ name, description, href, Icon }) => (
+						<li key={name}>
+							<a
+								href={href}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group flex h-full flex-col border border-input bg-white p-6 transition-colors duration-200 hover:border-primary-strong md:p-8"
+							>
+								<span className="flex items-start justify-between text-primary-strong">
+									<Icon size={40} aria-hidden="true" />
+									<ArrowUpRight
+										size={20}
+										aria-hidden="true"
+										className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+									/>
+								</span>
+								<h3 className="type-subheading mt-8 text-dirt-color">{name}</h3>
+								<p className="type-body mt-2 text-text-primary">
+									{description}
+								</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</Section>
+
+			<div className="[&>.section]:pt-0">
+				<Section
+					title="Take Part"
+					description="There are many ways to be part of OSSAfrica. Find the one that fits you."
+				>
+					<LinkList items={WAYS} />
+				</Section>
+			</div>
+		</div>
+	);
 }

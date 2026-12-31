@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="80" viewBox="0 0 480 80">
+  <title>Woven strip of the diamonds and chevrons in the OSSAfrica logo</title>
+  <path fill="#5f3737" d="M0 0h80v80H0zM240 0h80v80h-80z"/>
+  <path fill="#fedfb5" d="M80 0h80v80H80z"/>
+  <path fill="#d78941" d="M160 0h80v80h-80zM400 0h80v80h-80z"/>
+  <path fill="#dadcc6" d="M320 0h80v80h-80z"/>
+  <path fill="#d78941" fill-rule="evenodd" d="M40 8l32 32-32 32L8 40zM40 28L28 40l12 12 12-12z"/>
+  <path fill="#5f3737" d="M80 0h20l40 40-40 40H80l40-40z"/>
+  <path fill="#d78941" d="M120 0h20l20 20v40l-20 20h-20l40-40z"/>
+  <path fill="#fedfb5" d="M160 0h28l-28 28zM240 0v28L212 0zM160 80V52l28 28zM240 80h-28l28-28z"/>
+  <path fill="#5f3737" fill-rule="evenodd" d="M200 16l24 24-24 24-24-24zM200 31l-9 9 9 9 9-9z"/>
+  <path fill="#dadcc6" d="M240 0l40 40 40-40v20l-40 40-40-40z"/>
+  <path fill="#d78941" d="M240 40l40 40h-20l-20-20zM320 40v20l-20 20h-20z"/>
+  <path fill="#5f3737" fill-rule="evenodd" d="M360 8l32 32-32 32-32-32zM360 28l-12 12 12 12 12-12z"/>
+  <path fill="#5f3737" d="M480 0h-20l-40 40 40 40h20l-40-40z"/>
+  <path fill="#fedfb5" d="M440 0h-20l-20 20v40l20 20h20l-40-40z"/>
+</svg>

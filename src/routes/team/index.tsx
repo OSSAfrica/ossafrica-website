@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BsGithub, BsGlobe2, BsLinkedin, BsTwitterX } from "react-icons/bs";
 import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
-import OSSButton from "@/components/primitives/OSSButton";
+import LinkList from "@/components/primitives/LinkList";
+import Section from "@/components/primitives/Section";
 import PageHeader from "@/components/shared/PageHeader";
+import { ADINKRA } from "@/data/adinkra";
 import { initials, TEAM, type TeamMember } from "@/data/team";
 
 export const Route = createFileRoute("/team/")({
@@ -25,7 +27,7 @@ function memberLinks({ github, linkedin, x, website }: TeamMember) {
 
 function TeamCard({ member }: { member: TeamMember }) {
 	return (
-		<li className="group flex flex-col border border-border bg-primary-soft transition-colors duration-300 hover:border-primary sm:max-lg:flex-row">
+		<li className="group flex flex-col border border-input bg-white transition-colors duration-200 hover:border-primary-strong sm:max-lg:flex-row">
 			<div className="flex shrink-0 sm:max-lg:w-72">
 				<div className="aspect-square min-w-0 flex-1">
 					{member.photo ? (
@@ -94,17 +96,15 @@ function TeamPage() {
 			<PageHeader
 				title={
 					<>
-						Our <Highlight>Team</Highlight>
+						The <Highlight>Team</Highlight>
 					</>
 				}
+				description="The people who lead OSSAfrica and keep its projects and community running."
+				symbol={ADINKRA.crocodiles}
 			/>
 
 			<section className="section">
 				<Container>
-					<p className="type-lead mb-12 max-w-2xl text-text-primary">
-						The people who lead OSSAfrica and keep its projects and community
-						running.
-					</p>
 					<ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-4">
 						{TEAM.map((member) => (
 							<TeamCard key={member.github} member={member} />
@@ -113,23 +113,29 @@ function TeamPage() {
 				</Container>
 			</section>
 
-			<section className="section bg-primary/10">
-				<Container>
-					<h2 className="type-heading mb-4 text-dirt-color">
-						Work <Highlight>With Us</Highlight>
-					</h2>
-					<p className="type-lead mb-8 max-w-2xl text-text-primary">
-						Volunteers help run events, support members, and build our projects.
-						You don't need to be a developer.
-					</p>
-					<div className="flex flex-wrap gap-4">
-						<OSSButton to="/volunteer">See Volunteer Roles</OSSButton>
-						<OSSButton to="/projects" variant="outline">
-							Browse Projects
-						</OSSButton>
-					</div>
-				</Container>
-			</section>
+			<div className="[&>.section]:pt-0">
+				<Section
+					title="Work With Us"
+					description="You don't need to be a developer."
+				>
+					<LinkList
+						items={[
+							{
+								title: "Volunteer for a role",
+								description:
+									"Volunteers help run events, support members, and build our projects.",
+								to: "/volunteer",
+							},
+							{
+								title: "Contribute to a project",
+								description:
+									"Pick an open source project, then fix a bug, improve the docs, or review a pull request.",
+								to: "/projects",
+							},
+						]}
+					/>
+				</Section>
+			</div>
 		</div>
 	);
 }

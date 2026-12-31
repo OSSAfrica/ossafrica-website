@@ -1,25 +1,46 @@
+import logo from "@/assets/images/ossafrica-logo.png";
+import Container from "@/components/primitives/Container";
+import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
 
 export default function HeroSection() {
 	return (
-		<section className="flex flex-col justify-center gap-8 py-12 lg:min-h-[calc(100vh-5rem)]">
-			<div className="relative">
-				<div className="pointer-events-none absolute -inset-x-20 top-1/2 -z-10 h-full -translate-y-1/2 rounded-full bg-primary opacity-20 blur-[100px]" />
-				<h1 className="type-display max-w-280 text-balance">
-					The Open Source & Security{" "}
-					<span className="bg-linear-to-b from-(--primary-600) to-(--primary-900) bg-clip-text font-medium text-transparent">
-						Standard for Africa
-					</span>
-				</h1>
-			</div>
-			<p className="type-lead max-w-2xl text-text-primary">
-				OSSAfrica is where Africa's developers and security professionals come
-				to build real projects, sharpen their skills, and raise the bar for open
-				source across the continent.
-			</p>
-			<OSSButton to="/volunteer" icon={false}>
-				Start Contributing
-			</OSSButton>
+		<section>
+			<Container className="relative grid items-center gap-x-6 py-12 lg:min-h-[calc(100svh-5rem-4rem)] lg:grid-cols-2 lg:py-10">
+				<div className="relative z-10 flex flex-col items-start gap-8">
+					<h1 className="type-display text-dirt-color">
+						The Open Source & Security Standard{" "}
+						<Highlight>for Africa</Highlight>
+					</h1>
+					<p className="type-lead max-w-xl text-text-primary">
+						OSSAfrica is where Africa's developers and security professionals
+						come to build real projects, sharpen their skills, and raise the bar
+						for open source across the continent.
+					</p>
+					<div className="grid w-full gap-3 sm:flex">
+						<OSSButton to="/volunteer" icon={false} className="w-full sm:w-fit">
+							Start Contributing
+						</OSSButton>
+						<OSSButton
+							to="/projects"
+							variant="outline"
+							icon={false}
+							className="w-full sm:w-fit"
+						>
+							See Our Projects
+						</OSSButton>
+					</div>
+				</div>
+				{/* On small screens it fills the space behind the text, faded. */}
+				<img
+					src={logo}
+					alt=""
+					width={886}
+					height={1024}
+					className="absolute inset-0 size-full object-contain p-4 opacity-15 md:object-right lg:static lg:ml-auto lg:h-auto lg:max-w-[calc(max(34rem,100svh-14.5rem)*0.865)] lg:p-0 lg:opacity-100"
+				/>
+			</Container>
+			<div aria-hidden="true" className="weave h-10 md:h-16" />
 		</section>
 	);
 }

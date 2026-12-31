@@ -5,7 +5,6 @@ import { VOLUNTEER_ROLES } from "@/lib/volunteer-application";
 
 export interface VolunteerDraft {
 	id: string;
-	team: string;
 	role: string;
 	hours: string;
 	fullName: string;
@@ -13,7 +12,6 @@ export interface VolunteerDraft {
 	country: string;
 	discord: string;
 	experience: string;
-	background: string;
 	linkedin: string;
 	github: string;
 	links: { key: number; value: string }[];
@@ -26,7 +24,6 @@ const KEY = "volunteer-draft";
 
 const emptyDraft = (): VolunteerDraft => ({
 	id: crypto.randomUUID(),
-	team: "",
 	role: "",
 	hours: "",
 	fullName: "",
@@ -34,7 +31,6 @@ const emptyDraft = (): VolunteerDraft => ({
 	country: "",
 	discord: "",
 	experience: "",
-	background: "",
 	linkedin: "",
 	github: "",
 	links: [],
@@ -66,7 +62,6 @@ export function loadDraft(linkedRole?: string): VolunteerDraft {
 	}
 	if (linkedRole && VOLUNTEER_ROLES.includes(linkedRole)) {
 		draft.role = linkedRole;
-		draft.team = teamOf(linkedRole);
 	}
 	return draft;
 }

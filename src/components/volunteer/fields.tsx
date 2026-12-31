@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -116,6 +117,23 @@ export function Agreement({
 				</FieldError>
 			</FieldContent>
 		</Field>
+	);
+}
+
+/** The browser's own dropdown, which phones show as a full-size list. */
+export function SelectInput(props: ComponentProps<"select">) {
+	return (
+		<div className="relative">
+			<select
+				className={`${outlineClass} h-12 w-full cursor-pointer appearance-none rounded-none border pr-12 pl-4 font-inter text-base text-dirt-color outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive`}
+				{...props}
+			/>
+			<ChevronDown
+				size={16}
+				aria-hidden="true"
+				className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-text-primary"
+			/>
+		</div>
 	);
 }
 

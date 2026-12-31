@@ -17,8 +17,9 @@ import { DISCORD_URL, WHATSAPP_URL } from "@/data/community";
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-white pt-16 md:pt-24 pb-10">
-      <Container>
+    <footer className="bg-secondary text-white pb-10">
+      <div aria-hidden="true" className="weave h-6"/>
+      <Container className="pt-16 md:pt-24">
         {/* Stay in touch */}
         <div
           className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-16 gap-8">
@@ -63,8 +64,8 @@ export default function Footer() {
           </div>
 
           {/* Links Columns Wrapper */}
-          <div className="flex flex-wrap gap-12 lg:gap-24">
-            <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:flex sm:gap-12 lg:gap-24">
+            <div className="row-span-2 space-y-6">
               <h3 className="type-card">
                 Community
               </h3>
@@ -170,7 +171,7 @@ export default function Footer() {
           <p className="type-small text-white/75">
             Site Developed with Caution by OSSAfrica
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-white/85">
+          <div className="flex flex-wrap items-center justify-center text-white/85 sm:gap-2">
             <a
               href={DISCORD_URL}
               target="_blank"

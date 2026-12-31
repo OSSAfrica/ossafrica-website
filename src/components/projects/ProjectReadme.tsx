@@ -3,7 +3,6 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import Highlight from "@/components/primitives/Highlight";
 import { highlightCodeBlock, highlightCss } from "@/lib/highlight";
 
 const MermaidDiagram = lazy(() => import("./MermaidDiagram"));
@@ -217,9 +216,7 @@ export default function ProjectReadme({
 			className="mt-4 min-w-0 max-w-full [overflow-wrap:anywhere]"
 		>
 			<style>{highlightCss}</style>
-			<h2 className="type-heading text-dirt-color mb-6">
-				Project <Highlight>README</Highlight>
-			</h2>
+			<h2 className="type-heading text-dirt-color mb-6">Project README</h2>
 			<ReactMarkdown
 				remarkPlugins={[remarkGfm]}
 				rehypePlugins={[rehypeRaw, [rehypeSanitize, readmeSchema]]}
