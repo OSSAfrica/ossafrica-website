@@ -26,93 +26,110 @@ const fontFiles = ["Medium", "Bold", "ExtraBold"].map((weight) =>
 	join(root, `src/assets/fonts/BricolageGrotesque-${weight}.ttf`),
 );
 
-function wrap(text: string, columns: number, maxLines: number): string[] {
+const weave = Buffer.from(
+	await readFile(join(root, "src/assets/images/woven-band.svg")),
+).toString("base64");
+const font = { fontFiles, loadSystemFonts: false };
+
+type Weight = 500 | 700 | 800;
+
+function textTag(
+	value: string,
+	x: number,
+	y: number,
+	size: number,
+	color: string,
+	weight: Weight,
+): string {
+	// The heaviest weight is drawn for large text, so it is set a little tighter.
+	const [family, spacing] =
+		weight === 800
+			? ["Bricolage Grotesque 48pt", size * -0.015]
+			: ["Bricolage Grotesque 24pt", 0];
+	return `<text x="${x}" y="${y}" font-family="${family}" font-size="${size}" font-weight="${weight}" letter-spacing="${spacing}" fill="${color}">${escapeHtml(value)}</text>`;
+}
+
+function textWidth(value: string, size: number, weight: Weight): number {
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="300">${textTag(value, 0, 150, size, "#000", weight)}</svg>`;
+	return new Resvg(svg, { font }).getBBox()?.width ?? 0;
+}
+
+/** Breaks text into lines that fit. Cut text ends in an ellipsis. */
+function wrap(
+	text: string,
+	size: number,
+	weight: Weight,
+	maxWidth: number,
+	maxLines = Number.POSITIVE_INFINITY,
+): string[] {
+	const fits = (value: string) => textWidth(value, size, weight) <= maxWidth;
 	const lines: string[] = [];
-	let remaining = text.replace(/\s+/g, " ").trim();
-	while (remaining && lines.length < maxLines) {
-		if (remaining.length <= columns) {
-			lines.push(remaining);
-			break;
-		}
-		if (lines.length === maxLines - 1) {
-			lines.push(`${remaining.slice(0, columns - 1).trimEnd()}…`);
-			break;
-		}
-		let split = remaining.lastIndexOf(" ", columns);
-		if (split < columns / 3) split = remaining.lastIndexOf("-", columns) + 1;
-		if (split < columns / 3) split = columns;
-		lines.push(remaining.slice(0, split).trim());
-		remaining = remaining.slice(split).trim();
+	for (const word of text.trim().split(/\s+/)) {
+		const last = lines.at(-1);
+		if (last !== undefined && fits(`${last} ${word}`))
+			lines[lines.length - 1] = `${last} ${word}`;
+		else lines.push(word);
+	}
+	if (lines.length <= maxLines) return lines;
+	const kept = lines.slice(0, maxLines);
+	let end = kept[maxLines - 1];
+	while (!fits(`${end}…`)) end = end.slice(0, end.lastIndexOf(" "));
+	kept[maxLines - 1] = `${end.replace(/[.,;:]$/, "")}…`;
+	return kept;
+}
+
+const LEFT = 64;
+const TEXT_WIDTH = 690;
+
+/** Evens out the lines, so none is left with a single word. */
+function balance(text: string, size: number, maxLines: number): string[] {
+	let lines = wrap(text, size, 500, TEXT_WIDTH);
+	if (lines.length > maxLines)
+		return wrap(text, size, 500, TEXT_WIDTH, maxLines);
+	const count = lines.length;
+	for (let width = TEXT_WIDTH - 20; width > 200; width -= 20) {
+		const narrower = wrap(text, size, 500, width);
+		if (narrower.length > count) break;
+		lines = narrower;
 	}
 	return lines;
 }
 
-function card(page: SocialPage): string {
-	const dark = page.theme === "dark";
-	const orange = page.theme === "orange";
-	const background = dark ? "#452828" : orange ? "#d78941" : "#fbf8f3";
-	const ink = dark ? "#fbf8f3" : "#452828";
-	const secondary = dark ? "#dec6c6" : orange ? "#452828" : "#694b36";
-	const accent = dark ? "#e7b88d" : orange ? "#452828" : "#a15f22";
-	let size = 64;
-	let headlines = page.headline.includes("\n")
-		? page.headline.split("\n")
-		: wrap(page.headline, 19, 3);
-	while (headlines.some((line) => line.length * size * 0.6 > 714)) size -= 2;
-	if (size < 50) {
-		size = 58;
-		headlines = wrap(page.headline, 20, 3);
+/** The largest headline that fits in three lines. */
+function fitHeadline(headline: string): { size: number; lines: string[] } {
+	for (let size = 96; ; size -= 4) {
+		const lines = headline.includes("\n")
+			? headline.split("\n")
+			: wrap(headline, size, 800, TEXT_WIDTH);
+		const fits =
+			lines.length <= 3 &&
+			lines.every((line) => textWidth(line, size, 800) <= TEXT_WIDTH);
+		if (fits || size <= 48) return { size, lines };
 	}
-	const start = headlines.length > 2 ? 259 : headlines.length === 2 ? 280 : 310;
-	const caption = wrap(page.caption, 52, 2);
-	const text = (
-		value: string,
-		x: number,
-		y: number,
-		fontSize: number,
-		color: string,
-		bold = false,
-		extra = "",
-	) =>
-		`<text x="${x}" y="${y}" font-family="Bricolage Grotesque 24pt" font-size="${fontSize}" font-weight="${bold ? 700 : 500}" fill="${color}" ${extra}>${escapeHtml(value)}</text>`;
-	/** In the site's heading font. */
-	const heading = (
-		value: string,
-		x: number,
-		y: number,
-		fontSize: number,
-		spacing: number,
-	) =>
-		`<text x="${x}" y="${y}" font-family="Bricolage Grotesque 48pt" font-size="${fontSize}" font-weight="800" letter-spacing="${spacing}" fill="${ink}">${escapeHtml(value)}</text>`;
-	// An opaque backing and dark keyline keep the pale logo shapes distinct
-	// on every card theme without changing the original brand colours.
+}
+
+function card(page: SocialPage): string {
+	const [background, ink, accent] = {
+		light: ["#f7e7d9", "#452828", "#8a4f1a"],
+		orange: ["#d78941", "#331b1b", "#331b1b"],
+		dark: ["#452828", "#fbf4da", "#e7b88d"],
+	}[page.theme];
+	const { size, lines } = fitHeadline(page.headline);
+	const lineHeight = size * 1.06;
+	const caption = balance(page.caption, 32, lines.length === 1 ? 3 : 2);
+	// The headline and caption sit together, centred between the label and the address.
+	const height = lines.length * lineHeight + 24 + caption.length * 42;
+	const top = 118 + (408 - height) / 2;
+	const captionTop = top + lines.length * lineHeight + 24;
 	return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
-	<defs>
-        <filter id="logo-keyline" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="expanded"/>
-            <feFlood flood-color="#452828" result="outline-color"/>
-            <feComposite in="outline-color" in2="expanded" operator="in" result="outline"/>
-            <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-    </defs>
-    <rect width="1200" height="630" fill="${background}"/>
-	<rect width="9" height="630" fill="${dark ? "#d78941" : "#5f3737"}"/>
-	<path d="M800 0V630" stroke="${ink}" stroke-opacity=".12"/>
-	<path d="M817 104H1138M817 528H1138" stroke="${ink}" stroke-opacity=".13"/>
-	<circle cx="821" cy="104" r="4" fill="${accent}"/><circle cx="1134" cy="528" r="4" fill="${accent}"/>
-	${heading("OSSAfrica", 64, 79, 36, -0.5)}
-	${text("OPEN SOURCE & SECURITY AFRICA", 66, 106, 12, secondary, false, 'letter-spacing="1.6"')}
-	${text(page.category.toUpperCase(), 64, 177, 15, accent, true, 'letter-spacing="1.5"')}
-	${headlines.map((line, i) => heading(line, 60, start + i * (size + 10), size, -1)).join("")}
-	${caption.map((line, i) => text(line, 65, 475 + i * 29, 20, secondary)).join("")}
-	<ellipse cx="984" cy="317" rx="158" ry="194" fill="#ffffff"/>
-	<image x="837" y="144" width="294" height="340" filter="url(#logo-keyline)" xlink:href="data:image/png;base64,${logo}"/>
-	<path d="M64 540H1136" stroke="${ink}" stroke-opacity=".2"/>
-	<rect x="64" y="558" width="330" height="52" rx="4" fill="${ink}"/>
-    ${text(page.cta, 87, 591, 20, background, true)}
-    <path d="M353 584H371M364 577L371 584L364 591" fill="none" stroke="${background}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    ${text("ossafrica.org", 425, 592, 18, ink, true)}
-	${text("BUILD IN THE OPEN.", 897, 591, 15, ink, false, 'letter-spacing="1"')}
+	<rect width="1200" height="630" fill="${background}"/>
+	${textTag(page.category, LEFT, 90, 30, accent, 700)}
+	${lines.map((line, i) => textTag(line, LEFT - size * 0.04, top + size * 0.82 + i * lineHeight, size, ink, 800)).join("")}
+	${caption.map((line, i) => textTag(line, LEFT, captionTop + 30 + i * 42, 32, ink, 500)).join("")}
+	${textTag(`${page.cta} at ossafrica.org`, LEFT, 572, 30, accent, 700)}
+	<rect x="844" width="356" height="630" fill="#fbfbf9"/>
+	${[0, 1, 2, 3].map((i) => `<image x="804" y="${i * 160}" width="40" height="160" xlink:href="data:image/svg+xml;base64,${weave}"/>`).join("")}
+	<image x="877" y="148" width="290" height="335" xlink:href="data:image/png;base64,${logo}"/>
 	</svg>`;
 }
 
@@ -121,7 +138,7 @@ let template = "";
 if (!imagesOnly) template = await readFile(join(output, "index.html"), "utf8");
 for (const page of socialPages) {
 	const image = new Resvg(card(page), {
-		font: { fontFiles, loadSystemFonts: false },
+		font,
 	})
 		.render()
 		.asPng();

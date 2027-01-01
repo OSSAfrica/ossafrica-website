@@ -1,8 +1,9 @@
 import { EVENTS_DATA } from "../data/events.ts";
+import { FEATURED_PROJECTS } from "../data/featured-projects.ts";
 import snapshot from "../data/projects-snapshot.json" with { type: "json" };
 
 export const SITE_URL = "https://ossafrica.org";
-export const OG_IMAGE_VERSION = "4";
+export const OG_IMAGE_VERSION = "5";
 export interface SocialPage {
 	path: string;
 	key: string;
@@ -13,6 +14,41 @@ export interface SocialPage {
 	caption: string;
 	cta: string;
 	theme: "light" | "dark" | "orange";
+}
+
+/** Our names for projects, which read better than their repository names. */
+const projectNames = new Map(
+	FEATURED_PROJECTS.flatMap((project) => [
+		[project.id, project.name] as const,
+		...(project.related ?? []).map(
+			({ id, label }) => [id, `${project.name} ${label}`] as const,
+		),
+	]),
+);
+const projectSummaries = new Map(
+	FEATURED_PROJECTS.map(({ id, summary }) => [id, summary]),
+);
+
+function projectPage(project: (typeof snapshot.data)[number]): SocialPage {
+	const name = projectNames.get(project.id) ?? project.attributes.title;
+	const summary =
+		projectSummaries.get(project.id) || project.attributes.description;
+	return {
+		path: `/projects/${encodeURIComponent(project.id)}`,
+		key: `project-${project.id.toLowerCase().replace(/[^a-z0-9.-]+/g, "-")}`,
+		cta: "View project",
+		title: `${name} | OSSAfrica Projects`,
+		description: (
+			summary ||
+			`Explore ${name}, an open source project in the OSSAfrica community.`
+		).slice(0, 200),
+		category: project.attributes.is_external
+			? "Community project"
+			: "OSSAfrica project",
+		headline: name,
+		caption: summary || "Discover the code. Make a contribution.",
+		theme: "orange",
+	};
 }
 
 export const socialPages: SocialPage[] = [
@@ -124,26 +160,7 @@ export const socialPages: SocialPage[] = [
 		caption: "The foundation of a welcoming community.",
 		theme: "light",
 	},
-	...snapshot.data.map(
-		(project): SocialPage => ({
-			path: `/projects/${encodeURIComponent(project.id)}`,
-			key: `project-${project.id.toLowerCase().replace(/[^a-z0-9.-]+/g, "-")}`,
-			cta: "View project",
-			title: `${project.attributes.title} | OSSAfrica Projects`,
-			description: (
-				project.attributes.description ||
-				`Explore ${project.attributes.title}, an open source project in the OSSAfrica community.`
-			).slice(0, 200),
-			category: project.attributes.is_external
-				? "Community project"
-				: "OSSAfrica project",
-			headline: project.attributes.title,
-			caption:
-				project.attributes.description ||
-				"Discover the code. Make a contribution.",
-			theme: "orange",
-		}),
-	),
+	...snapshot.data.map(projectPage),
 	...EVENTS_DATA.map(
 		(event): SocialPage => ({
 			path: `/events/${event.slug}`,
