@@ -37,6 +37,14 @@ describe("page social previews", () => {
 			});
 		}
 	});
+	it("uses our names for projects instead of their repository names", () => {
+		expect(getSocialPage("/projects/OSSAfrica%2Ffunkwiz").headline).toBe(
+			"Funkwiz",
+		);
+		expect(
+			getSocialPage("/projects/OSSAfrica%2Fhomebrew-skillguard").headline,
+		).toBe("SkillGuard Homebrew installer");
+	});
 	it("normalizes encoded slashes, path casing, and trailing slashes", () => {
 		const canonical = getSocialPage("/projects/OSSAfrica%2Fskillguard");
 		expect(getSocialPage("/projects/ossafrica%2fskillguard/")).toBe(canonical);
