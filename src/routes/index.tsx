@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import GetInvolved from "@/routes/index/GetInvolved";
 import HeroSection from "@/routes/index/HeroSection";
 import LatestEvent from "@/routes/index/LatestEvent";
@@ -12,12 +13,24 @@ export const Route = createFileRoute("/")({
 });
 
 function Homepage() {
+	const [filmOpen, setFilmOpen] = useState(false);
+
+	function watchFilm() {
+		setFilmOpen(true);
+		const reducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		document.getElementById("video-reveal-section")?.scrollIntoView({
+			behavior: reducedMotion ? "instant" : "smooth",
+		});
+	}
+
 	return (
 		<>
-			<HeroSection />
+			<HeroSection onWatchFilm={watchFilm} />
 			<WhatWeDo />
 			<Projects />
-			<VideoRevealSection />
+			<VideoRevealSection open={filmOpen} onOpenChange={setFilmOpen} />
 			<GetInvolved />
 			<LatestEvent />
 			<PartnersCollaborators />
