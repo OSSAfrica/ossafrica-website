@@ -11,7 +11,7 @@ export default function EventStatusBadge({ status }: { status: EventStatus }) {
 	return (
 		<span
 			className={cn(
-				"inline-flex w-fit items-center gap-2 px-3 py-1 font-ibm-plex-mono text-sm font-bold text-white",
+				"inline-flex w-fit items-center gap-2 px-3 py-1 font-display text-sm font-bold text-white",
 				STATUS_COLORS[status],
 			)}
 		>

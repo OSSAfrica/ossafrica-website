@@ -79,7 +79,7 @@ export default function OSSButton(props: OSSButtonProps) {
 	} = props;
 
 	const baseClass = cn(
-		"inline-flex w-fit cursor-pointer items-center justify-center gap-2 border font-ibm-plex-mono text-sm font-bold transition-colors duration-200 active:scale-[0.98]",
+		"inline-flex w-fit cursor-pointer items-center justify-center gap-2 border font-display text-sm font-bold transition-colors duration-200 active:scale-[0.98]",
 		SIZES[size],
 		VARIANTS[variant],
 		className,

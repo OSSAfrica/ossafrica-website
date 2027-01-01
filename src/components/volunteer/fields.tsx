@@ -30,7 +30,7 @@ export const itemClass =
 export const checkClass =
 	"scroll-mt-40 border-field-border bg-white text-dirt-color [&_svg]:fill-none data-[state=checked]:border-dirt-color";
 export const labelClass =
-	"font-ibm-plex-mono text-base font-bold text-dirt-color";
+	"font-display text-base font-bold text-dirt-color";
 export const choiceClass = "font-inter text-base font-normal text-text-primary";
 
 export function describe(name: string, error?: string, hint?: boolean) {

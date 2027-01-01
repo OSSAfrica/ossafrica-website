@@ -75,7 +75,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 			<h3 className="type-card text-dirt-color mt-8 mb-3">{children}</h3>
 		),
 		h4: ({ children }: { children?: ReactNode }) => (
-			<h4 className="font-ibm-plex-mono text-base font-semibold text-dirt-color mt-6 mb-2">
+			<h4 className="font-display text-base font-semibold text-dirt-color mt-6 mb-2">
 				{children}
 			</h4>
 		),
@@ -161,7 +161,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 			</div>
 		),
 		th: ({ children }: { children?: ReactNode }) => (
-			<th className="text-left font-ibm-plex-mono font-semibold text-dirt-color py-2 pr-4">
+			<th className="text-left font-display font-semibold text-dirt-color py-2 pr-4">
 				{children}
 			</th>
 		),
@@ -177,7 +177,7 @@ function readmeComponents(owner: string, repo: string, defaultBranch: string) {
 			</details>
 		),
 		summary: ({ children }: { children?: ReactNode }) => (
-			<summary className="cursor-pointer py-4 font-ibm-plex-mono font-semibold text-dirt-color focus-visible:outline-2 focus-visible:outline-primary">
+			<summary className="cursor-pointer py-4 font-display font-semibold text-dirt-color focus-visible:outline-2 focus-visible:outline-primary">
 				{children}
 			</summary>
 		),
