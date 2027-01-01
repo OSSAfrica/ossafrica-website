@@ -617,7 +617,7 @@ function AddButton({
 			// Stays focusable at the limit, so removing a link can return here.
 			aria-disabled={full}
 			onClick={() => !full && onClick()}
-			className="w-full h-12 rounded-none border-dashed border-dirt-color bg-transparent shadow-none font-ibm-plex-mono font-bold text-dirt-color hover:bg-dirt-color/5 hover:text-dirt-color aria-disabled:opacity-60 aria-disabled:cursor-not-allowed"
+			className="w-full h-12 rounded-none border-dashed border-dirt-color bg-transparent shadow-none font-display font-bold text-dirt-color hover:bg-dirt-color/5 hover:text-dirt-color aria-disabled:opacity-60 aria-disabled:cursor-not-allowed"
 		>
 			{full ? (
 				`That's the most you can add (${MAX_EXTRA_LINKS})`

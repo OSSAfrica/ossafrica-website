@@ -91,7 +91,7 @@ function ProjectDetail() {
 				<Container>
 					<Link
 						to="/projects"
-						className="-mt-3 mb-9 inline-flex min-h-11 items-center gap-2 font-ibm-plex-mono text-sm text-primary-strong hover:underline"
+						className="-mt-3 mb-9 inline-flex min-h-11 items-center gap-2 font-display text-sm text-primary-strong hover:underline"
 					>
 						<ArrowLeft size={16} />
 						Back to Projects
@@ -187,7 +187,7 @@ function ProjectDetail() {
 								{a.license && (
 									<div className="flex items-center gap-2">
 										<Scale size={14} className="shrink-0" />
-										<span className="font-ibm-plex-mono text-sm">
+										<span className="font-display text-sm">
 											{a.license}
 										</span>
 									</div>
@@ -243,7 +243,7 @@ function ProjectDetail() {
 										{a.language_breakdown.map((lang, i) => (
 											<span
 												key={lang.name}
-												className="flex items-center gap-1.5 font-ibm-plex-mono text-sm text-text-primary"
+												className="flex items-center gap-1.5 font-display text-sm text-text-primary"
 											>
 												<span
 													className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
@@ -278,7 +278,7 @@ function ProjectDetail() {
 														className="w-10 h-10 rounded-full object-cover border border-border"
 													/>
 													<div className="flex-1 min-w-0">
-														<p className="font-ibm-plex-mono text-sm font-semibold text-dirt-color group-hover:text-primary-strong transition-colors truncate">
+														<p className="font-display text-sm font-semibold text-dirt-color group-hover:text-primary-strong transition-colors truncate">
 															{c.login}
 														</p>
 														<p className="type-small text-text-primary">

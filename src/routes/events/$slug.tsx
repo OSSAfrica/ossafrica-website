@@ -23,7 +23,7 @@ export const Route = createFileRoute("/events/$slug")({
 /** The description is Markdown written in the admin. Raw HTML isn't rendered. */
 function EventDescription({ markdown }: { markdown: string }) {
   return (
-    <div className="type-body max-w-3xl text-text-primary [&_p+p]:mt-4 [&_a]:text-primary-strong [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5 [&_h2]:mt-8 [&_h2]:font-ibm-plex-mono [&_h2]:text-2xl [&_h2]:font-medium [&_h3]:mt-6 [&_h3]:font-ibm-plex-mono [&_h3]:text-lg [&_h3]:font-semibold">
+    <div className="type-body max-w-3xl text-text-primary [&_p+p]:mt-4 [&_a]:text-primary-strong [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5 [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
     </div>
   );
@@ -44,7 +44,7 @@ function EventDetail() {
         <Container>
           <Link
             to="/events"
-            className="-mt-3 mb-9 inline-flex min-h-11 items-center gap-2 font-ibm-plex-mono text-sm text-primary-strong hover:underline"
+            className="-mt-3 mb-9 inline-flex min-h-11 items-center gap-2 font-display text-sm text-primary-strong hover:underline"
           >
             <ArrowLeft size={16}/>
             Back to Events
@@ -80,7 +80,7 @@ function EventDetail() {
                     {event.agenda.map((item) => (
                       <div key={item.time} className="flex gap-6 py-4">
 												<span
-                          className="font-ibm-plex-mono text-sm text-primary-strong w-24 shrink-0 pt-0.5">
+                          className="font-display text-sm text-primary-strong w-24 shrink-0 pt-0.5">
 													{item.time}
 												</span>
                         <span className="type-body text-text-primary">
@@ -102,7 +102,7 @@ function EventDetail() {
                 <div className="flex items-start gap-3">
                   <Clock size={18} className="opacity-80 mt-0.5 shrink-0"/>
                   <div>
-                    <p className="font-ibm-plex-mono font-semibold">
+                    <p className="font-display font-semibold">
                       {event.date}
                     </p>
                     <p className="type-small text-white/85">

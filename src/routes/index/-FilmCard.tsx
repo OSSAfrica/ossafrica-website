@@ -43,10 +43,10 @@ export default function FilmCard({ onWatch }: FilmCardProps) {
 				</span>
 			</span>
 			<span className="flex min-w-0 flex-col justify-center gap-1 px-4 py-3 sm:px-5 sm:py-4 short:py-3">
-				<span className="font-ibm-plex-mono text-xs sm:text-sm">
+				<span className="font-display text-xs sm:text-sm">
 					Watch · 2 min
 				</span>
-				<span className="text-balance font-ibm-plex-mono text-base leading-snug font-bold sm:text-xl short:text-base">
+				<span className="text-balance font-display text-base leading-snug font-bold sm:text-xl short:text-base">
 					There's room for you in open source
 				</span>
 			</span>

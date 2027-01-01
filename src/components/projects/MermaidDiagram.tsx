@@ -54,7 +54,7 @@ export default function MermaidDiagram({ code }: { code: string }) {
 				/>
 			)}
 			<details className="mt-3">
-				<summary className="cursor-pointer py-2 text-sm font-ibm-plex-mono text-primary-strong focus-visible:outline-2 focus-visible:outline-primary">
+				<summary className="cursor-pointer py-2 text-sm font-display text-primary-strong focus-visible:outline-2 focus-visible:outline-primary">
 					View diagram source
 				</summary>
 				<pre className="max-w-full overflow-x-auto bg-code-background p-4 text-sm text-white">

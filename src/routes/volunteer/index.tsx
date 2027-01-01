@@ -71,7 +71,7 @@ function RoleRow({ role }: { role: VolunteerRole }) {
 			className={rowClass}
 		>
 			{content}
-			<span className="col-start-2 row-span-2 row-start-1 inline-flex items-center gap-2 font-ibm-plex-mono text-sm font-bold text-primary-strong md:col-start-3 md:row-span-1">
+			<span className="col-start-2 row-span-2 row-start-1 inline-flex items-center gap-2 font-display text-sm font-bold text-primary-strong md:col-start-3 md:row-span-1">
 				Apply
 				<ArrowRight
 					size={16}

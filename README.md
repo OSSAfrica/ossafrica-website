@@ -148,7 +148,7 @@ Each current main page, project, and event has a branded 1200×630 PNG under `pu
 
 `pnpm build` creates HTML for these routes with metadata already in the response, so sharing crawlers do not need JavaScript. Client navigation updates those same tags. The app entry point and background project refresh remain independent of this build step.
 
-Use `pnpm social:images` to regenerate the committed PNGs after editing preview copy or design. The renderer and layout are in `scripts/generate-social.ts`. It uses the original logo and bundled, licensed IBM Plex Mono fonts, with no external API or font download during builds. Individual cards for newly discovered projects are generated when the bundled project catalog is next updated and deployed.
+Use `pnpm social:images` to regenerate the committed PNGs after editing preview copy or design. The renderer and layout are in `scripts/generate-social.ts`. It uses the original logo and bundled, licensed Bricolage Grotesque fonts, with no external API or font download during builds. Individual cards for newly discovered projects are generated when the bundled project catalog is next updated and deployed.
 
 ## Scripts
 

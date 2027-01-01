@@ -2,7 +2,7 @@ import { EVENTS_DATA } from "../data/events.ts";
 import snapshot from "../data/projects-snapshot.json" with { type: "json" };
 
 export const SITE_URL = "https://ossafrica.org";
-export const OG_IMAGE_VERSION = "3";
+export const OG_IMAGE_VERSION = "4";
 export interface SocialPage {
 	path: string;
 	key: string;
