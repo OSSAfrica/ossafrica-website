@@ -15,6 +15,9 @@ code {
 	font-family: var(--font-ibm-plex-mono);
 }
 
+/* Laptops, where the home page hero has little height to fit in. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
+
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -216,6 +219,50 @@ code {
 /* Two strips of a kente cloth, laid flat. Used like `weave`. */
 @utility kente {
 	background: url("../assets/images/kente.svg") repeat-x center / auto 100%;
+}
+
+/* The home page card for the documentary: it rises in, its woven edge keeps
+   moving, and a ring spreads from its play button. */
+@media (prefers-reduced-motion: no-preference) {
+	.film-card {
+		animation: film-card-in 600ms ease-out both;
+	}
+	.film-card-band {
+		/* One repeat of the pattern is four times as tall as it is wide. */
+		--band-repeat: 4rem;
+		animation: film-card-band 8s linear infinite;
+		@media (min-width: 40rem) {
+			--band-repeat: 6rem;
+		}
+	}
+	.film-card-pulse {
+		animation: film-card-pulse 2.4s ease-out 600ms infinite;
+	}
+}
+@keyframes film-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+}
+@keyframes film-card-band {
+	from {
+		background-position-y: 0;
+	}
+	to {
+		background-position-y: calc(var(--band-repeat) * -1);
+	}
+}
+@keyframes film-card-pulse {
+	from {
+		opacity: 0.9;
+		transform: scale(1);
+	}
+	70%,
+	to {
+		opacity: 0;
+		transform: scale(1.7);
+	}
 }
 
 /* An Adinkra symbol being stamped, once, when it is seen. */

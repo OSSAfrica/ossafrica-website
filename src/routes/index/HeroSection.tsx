@@ -2,12 +2,19 @@ import logo from "@/assets/images/ossafrica-logo.png";
 import Container from "@/components/primitives/Container";
 import Highlight from "@/components/primitives/Highlight";
 import OSSButton from "@/components/primitives/OSSButton";
+import FilmCard from "@/routes/index/-FilmCard";
 
-export default function HeroSection() {
+interface HeroSectionProps {
+	/** Goes to the documentary further down the page and plays it. */
+	onWatchFilm: () => void;
+}
+
+export default function HeroSection({ onWatchFilm }: HeroSectionProps) {
 	return (
 		<section>
-			<Container className="relative grid items-center gap-x-6 py-12 lg:min-h-[calc(100svh-5rem-4rem)] lg:grid-cols-2 lg:py-10">
-				<div className="relative z-10 flex flex-col items-start gap-8">
+			<Container className="relative grid items-center gap-x-6 py-12 lg:min-h-[calc(100svh-5rem-4rem)] lg:grid-cols-2 lg:py-10 short:py-6">
+				<div className="relative z-10 flex flex-col items-start gap-8 short:gap-5">
+					<FilmCard onWatch={onWatchFilm} />
 					<h1 className="type-display text-dirt-color">
 						The Open Source & Security Standard{" "}
 						<Highlight>for Africa</Highlight>
