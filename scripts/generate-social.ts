@@ -22,8 +22,8 @@ const logo = Buffer.from(
 		join(root, "src/assets/images/ossafrica-logo-main-transparent.png"),
 	),
 ).toString("base64");
-const fontFiles = ["Regular", "Bold"].map((weight) =>
-	join(root, `src/assets/fonts/IBMPlexMono-${weight}.ttf`),
+const fontFiles = ["Medium", "Bold", "ExtraBold"].map((weight) =>
+	join(root, `src/assets/fonts/BricolageGrotesque-${weight}.ttf`),
 );
 
 function wrap(text: string, columns: number, maxLines: number): string[] {
@@ -74,7 +74,16 @@ function card(page: SocialPage): string {
 		bold = false,
 		extra = "",
 	) =>
-		`<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${fontSize}" font-weight="${bold ? 700 : 400}" fill="${color}" ${extra}>${escapeHtml(value)}</text>`;
+		`<text x="${x}" y="${y}" font-family="Bricolage Grotesque 24pt" font-size="${fontSize}" font-weight="${bold ? 700 : 500}" fill="${color}" ${extra}>${escapeHtml(value)}</text>`;
+	/** In the site's heading font. */
+	const heading = (
+		value: string,
+		x: number,
+		y: number,
+		fontSize: number,
+		spacing: number,
+	) =>
+		`<text x="${x}" y="${y}" font-family="Bricolage Grotesque 48pt" font-size="${fontSize}" font-weight="800" letter-spacing="${spacing}" fill="${ink}">${escapeHtml(value)}</text>`;
 	// An opaque backing and dark keyline keep the pale logo shapes distinct
 	// on every card theme without changing the original brand colours.
 	return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
@@ -91,10 +100,10 @@ function card(page: SocialPage): string {
 	<path d="M800 0V630" stroke="${ink}" stroke-opacity=".12"/>
 	<path d="M817 104H1138M817 528H1138" stroke="${ink}" stroke-opacity=".13"/>
 	<circle cx="821" cy="104" r="4" fill="${accent}"/><circle cx="1134" cy="528" r="4" fill="${accent}"/>
-	${text("OSSAfrica", 64, 79, 34, ink, true)}
+	${heading("OSSAfrica", 64, 79, 36, -0.5)}
 	${text("OPEN SOURCE & SECURITY AFRICA", 66, 106, 12, secondary, false, 'letter-spacing="1.6"')}
 	${text(page.category.toUpperCase(), 64, 177, 15, accent, true, 'letter-spacing="1.5"')}
-	${headlines.map((line, i) => text(line, 60, start + i * (size + 10), size, ink, true, 'letter-spacing="-2.5"')).join("")}
+	${headlines.map((line, i) => heading(line, 60, start + i * (size + 10), size, -1)).join("")}
 	${caption.map((line, i) => text(line, 65, 475 + i * 29, 20, secondary)).join("")}
 	<ellipse cx="984" cy="317" rx="158" ry="194" fill="#ffffff"/>
 	<image x="837" y="144" width="294" height="340" filter="url(#logo-keyline)" xlink:href="data:image/png;base64,${logo}"/>

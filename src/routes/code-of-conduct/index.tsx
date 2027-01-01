@@ -167,7 +167,7 @@ function CodeOfConductPage() {
                     },
                     h4: ({ children }) => (
                       <h4
-                        className="font-ibm-plex-mono text-base font-semibold text-dirt-color mt-6 mb-2">
+                        className="font-display text-base font-semibold text-dirt-color mt-6 mb-2">
                         {children}
                       </h4>
                     ),

@@ -38,7 +38,7 @@ function NavList() {
 					<li key={item.name}>
 						<Link
 							to={item.href}
-							className={`relative text-sm font-medium pb-1 transition-colors duration-200 hover:text-primary-strong ${
+							className={`relative text-base font-medium pb-1 transition-colors duration-200 hover:text-primary-strong ${
 								isActive
 									? "text-primary-strong after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:content-[''] after:rounded-full"
 									: "text-nav-text"
@@ -77,7 +77,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 			aria-modal={open}
 			aria-hidden={!open}
 			aria-label="Navigation menu"
-			className={`fixed top-0 left-0 right-0 z-9999 flex flex-col bg-background shadow-2xl font-ibm-plex-mono transition-[opacity,transform] duration-300 ease-in-out lg:hidden ${
+			className={`fixed top-0 left-0 right-0 z-9999 flex flex-col bg-background shadow-2xl font-display transition-[opacity,transform] duration-300 ease-in-out lg:hidden ${
 				open
 					? "opacity-100 translate-y-0 pointer-events-auto"
 					: "opacity-0 -translate-y-2 pointer-events-none"
@@ -116,7 +116,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 								<Link
 									to={item.href}
 									onClick={onClose}
-									className={`flex items-center justify-between py-5 text-sm tracking-wide transition-colors duration-150 ${
+									className={`flex items-center justify-between py-5 text-base transition-colors duration-150 ${
 										isActive
 											? "text-primary-strong"
 											: "text-nav-text hover:text-primary-strong"
@@ -146,7 +146,7 @@ export default function Header() {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<header className="flex items-center justify-between bg-background text-nav-text font-ibm-plex-mono relative z-50 h-20">
+		<header className="flex items-center justify-between bg-background text-nav-text font-display relative z-50 h-20">
 			{/* Logo */}
 			<Link to="/" className="shrink-0">
 				<img

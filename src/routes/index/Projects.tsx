@@ -100,7 +100,7 @@ function Contributors() {
 							/>
 							<span
 								aria-hidden="true"
-								className="pointer-events-none absolute bottom-full hidden md:block left-1/2 mb-4 -translate-x-1/2 translate-y-1 whitespace-nowrap bg-dirt-color px-2.5 py-1 font-ibm-plex-mono text-sm text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+								className="pointer-events-none absolute bottom-full hidden md:block left-1/2 mb-4 -translate-x-1/2 translate-y-1 whitespace-nowrap bg-dirt-color px-2.5 py-1 font-display text-sm text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
 							>
 								{person.login}
 							</span>
